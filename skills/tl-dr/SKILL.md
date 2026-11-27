@@ -3,7 +3,7 @@ name: tl-dr
 description: >-
   Tells the user in a few lines only what matters to them, in two modes.
   Task glance: one task (its issues, PRs, threads, and agent sessions) in
-  about ten lines, starting with what depends on the user; it owns the task
+  one screen, starting with what depends on the user; it owns the task
   state format other skills reuse. Digest: from an AI answer, a linked
   thread, PR, or document, or pasted text, the bottom line up front (what to
   know, decide, or do) with the one line of context it needs, fact kept apart

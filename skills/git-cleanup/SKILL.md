@@ -129,30 +129,40 @@ Never run `git reset`, `git clean`, `git push --delete`, or any command on the r
 
 ## 6. Report and Offer
 
-Show what was removed and what was kept, splitting the kept rows in two: **kept for safety** holds rows whose work is done (merged, closed PR, or stale) and that stayed only because of an idle or finished Herdr pane or uncommitted changes, so the user can likely close them; **kept** holds the rest. Use **continuous numbering** so the user can refer to rows by number, and the group names and headers in the user's session language:
+Show what was removed and what was kept, splitting the kept rows in two: **kept for safety** holds rows whose work is done (merged, closed PR, or stale) and that stayed only because of an idle or finished Herdr pane or uncommitted changes, so the user can likely close them; **kept** holds the rest. Use **continuous numbering** so the user can refer to rows by number. Each row is two lines in a fixed order, never a space-aligned table: the number, branch, and work; then, indented, its status (or what holds or keeps it), worktree, and last commit, with the labels in the user's session language and an absent field written out ("no worktree"):
 
 ```text
 Default branch master: updated 3 commits (fast-forward) ✓
 
 REMOVED
- #  Branch                     Worktree                          Last commit  Status                            Work
- 1  feat/login-sso             (main) → switched to master       2026-10-13   ✅ merged (#41)                   SSO login via Google
- 2  spike/cache-redis          ../app-redis                      2026-10-10   ⚠️ closed #39, 2 commits, pushed  Redis cache experiment
- 3  chore/old-lint             —                                 2026-05-30   ⚠️ no PR, 1 commit, local only    Stricter lint rules
- 4  (detached)                 ../app-tmp                        2026-06-11   🧹 prunable                       —
+  1. feat/login-sso — SSO login via Google
+     ✅ merged (#41) · worktree: main → switched to master · last commit: 2026-10-13
+  2. spike/cache-redis — Redis cache experiment
+     ⚠️ closed #39, 2 commits, pushed · worktree: ../app-redis · last commit: 2026-10-10
+  3. chore/old-lint — Stricter lint rules
+     ⚠️ no PR, 1 commit, local only · no worktree · last commit: 2026-05-30
+  4. (detached) — no description
+     🧹 prunable · worktree: ../app-tmp · last commit: 2026-06-11
 
 KEPT FOR SAFETY (likely closable)
- #  Branch                     Worktree                          Last commit  Held by                           Work
- 5  fix/date-parse             ../app-date-fix [herdr:t4 "fix"]  2026-10-12   Herdr pane (idle) · merged #44    Date parsing in reports
- 6  chore/tmp-notes            ../app-notes                      2026-08-02   2 uncommitted files · closed #31  Scratch notes for the API
+  5. fix/date-parse — Date parsing in reports
+     Herdr pane (idle) · merged #44 · worktree: ../app-date-fix [herdr:t4 "fix"] · last commit: 2026-10-12
+     closing loses: the pane
+  6. chore/tmp-notes — Scratch notes for the API
+     2 uncommitted files · closed #31 · worktree: ../app-notes · last commit: 2026-08-02
+     closing loses: notes.md, todo.md
 
 KEPT
- #  Branch                     Worktree                          Last commit  Reason                            Work
- 7  fix/null-avatar            —                                 2026-09-01   open PR #57                       Avatar fallback for null
- 8  feat/chips-input           —                                 2026-10-14   merged #49, +4 commits            Chips below the input
- 9  master                     (main)                            2026-10-14   default branch                    —
+  7. fix/null-avatar — Avatar fallback for null
+     open PR #57 · no worktree · last commit: 2026-09-01
+  8. feat/chips-input — Chips below the input
+     merged #49, +4 commits · no worktree · last commit: 2026-10-14
+  9. master — default branch
+     worktree: main · last commit: 2026-10-14
 
-Restore:  git branch spike/cache-redis 4f2a9c1   …
+Restore:
+  git branch spike/cache-redis 4f2a9c1
+  …
 ```
 
 - A row kept for safety names what holds it and what closing it loses (the pane, or the uncommitted files by name).

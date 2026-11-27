@@ -86,10 +86,12 @@ A change that brings in nothing prints only the sentence on what does not change
 Every PR is written the same way, in any message about the work: its steps in the order they happen, each with its mark; the first step that is not ✅ is where the PR stands.
 
 ```text
-<repo>#<number>  <short name>  <mark> CI ─ <mark> agent ─ <mark> proof ─ <mark> you[ ─ ✅ merged]   [<note>]
+• <repo>#<number> — <short name>[ (<note>)]
+  <mark> CI ─ <mark> agent ─ <mark> proof ─ <mark> you[ ─ ✅ merged]
 ```
 
-- **`<repo>`** is the repository name without its owner (`web-app#212`). **`<short name>`** is two to four words naming what the PR changes. Align the steps when several PRs are listed.
+- Two lines per PR, the trail indented under its name; never PRs aligned in space-padded columns.
+- **`<repo>`** is the repository name without its owner (`web-app#212`). **`<short name>`** is two to four words naming what the PR changes.
 - **Marks**: ✅ done · ⏳ running · ❌ failed · ⚠️ outdated (it covers an earlier commit) · ⬜ not yet · 👀 the human's turn.
 - **CI**: the worst state among its checks (a cancelled check is ❌); ⬜ when it has none. A conflict also marks CI ❌, with the note `conflict`, because the PR cannot merge as it is. **agent**: ✅ only for a clean branch-mode `agent-self-review` on the head. **proof**: ✅ only when all six [evidence](../../provide-evidence/references/evidence-dossier.md) lines are ✅ for the head. **you**: 👀 when the human owes the review or ratification, ✅ when approved, ❌ when changes were requested; never 👀 before the proof is ✅.
 - **Merged**: the trail ends in `✅ merged` and keeps the proof's own mark, so a PR merged with ⬜ or ⚠️ proof shows it.
@@ -97,9 +99,12 @@ Every PR is written the same way, in any message about the work: its steps in th
 - A missing note on the head reads ⬜, never "not reviewed": its absence on this machine proves nothing.
 
 ```text
-billing-api#88  invoice PDF export   ⏳ CI ─ ⬜ agent ─ ⬜ proof ─ ⬜ you
-web-app#212     download PDF button  ✅ CI ─ ✅ agent ─ ✅ proof ─ 👀 you
-infra#41        invoice PDF bucket   ✅ CI ─ ✅ agent ─ ⚠️ proof ─ ⬜ you   proof covers an earlier commit
+• billing-api#88 — invoice PDF export
+  ⏳ CI ─ ⬜ agent ─ ⬜ proof ─ ⬜ you
+• web-app#212 — download PDF button
+  ✅ CI ─ ✅ agent ─ ✅ proof ─ 👀 you
+• infra#41 — invoice PDF bucket (proof covers an earlier commit)
+  ✅ CI ─ ✅ agent ─ ⚠️ proof ─ ⬜ you
 ```
 
 ## 5. Success Validation
