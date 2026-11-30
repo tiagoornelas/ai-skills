@@ -1,17 +1,17 @@
 ---
 name: agentic-parallel-work
 description: >-
-  Defines how AI agents run work in parallel without losing quality, tokens,
-  or the user's control: the delivery as the unit of work (one session, one
-  writer, one branch name across one worktree per repository), the seven
-  stages every delivery moves through and where the writer stops, branch naming
-  and base selection, when to open another session or tab versus a subagent
-  versus staying sequential, how a delivery stacks on one not merged yet,
-  how many deliveries to build at once, how many
-  independent review rounds to run, and why no agent talks to another, with
-  the studies and market practice behind each rule. Must be loaded before
-  starting a delivery (creating a branch or worktree), splitting work,
-  opening another session, tab, or subagent, or running anything in parallel.
+  Defines how every code delivery runs, sequential or in parallel: the
+  delivery as the unit of work (one session, one writer, one branch name
+  across one worktree per repository), the seven stages every delivery moves
+  through and where the writer stops, branch naming and base selection, when
+  to open another session or tab versus a subagent versus staying sequential,
+  how a delivery stacks on one not merged yet, how many deliveries to build
+  at once, how many independent review rounds to run, and why no agent talks
+  to another, with the studies and market practice behind each rule. Must be
+  loaded before starting any code delivery, even a single sequential change
+  (creating its branch or worktree), and before splitting work, opening
+  another session, tab, or subagent, or running anything in parallel.
 ---
 
 # Agentic Parallel Work
