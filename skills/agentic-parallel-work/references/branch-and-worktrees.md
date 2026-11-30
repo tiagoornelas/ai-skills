@@ -34,12 +34,12 @@ Never switch the checkout the session was started in: other work may live there.
 
 ```bash
 git -C <repo> fetch origin
-git -C <repo> worktree add --no-track -b <branch> ../<repo>-<short-slug> origin/<default>
+git -C <repo> worktree add --no-track -b <branch> ../worktrees/<repo>-<short-slug> origin/<default>
 ```
 
 - `--no-track` keeps the branch from tracking the default branch, so the first `git push -u origin <branch>` sets its only upstream and no tool reads its pushed commits as `ahead`.
+- Every worktree goes in the `worktrees/` folder beside the repository, never inside it nor loose beside it: tools that scan the repository never see the copies, and the folder holding the repositories lists only repositories.
 - Work inside the new worktree with absolute paths or `git -C <worktree>`.
-- When the harness creates worktrees itself, use that feature and keep the branch name above.
 - When the user asks to work in the current checkout, first confirm `git status` is clean, then `git switch -c <branch> --no-track origin/<default>`.
 
 ## 4. One Delivery, Several Repositories
