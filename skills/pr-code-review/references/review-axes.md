@@ -20,7 +20,7 @@ When Axis 🔧 is requested and will run test and lint tooling, create an isolat
 
 ```bash
 git fetch origin pull/<pr>/head:review/<pr>
-git worktree add ../<repo>-review-<pr> review/<pr>
+git worktree add ../worktrees/<repo>-review-<pr> review/<pr>
 ```
 
 Pass the worktree path to subagents. Upon completing the review, clean it up (`git worktree remove`) and delete the local `review/<pr>` branch.
