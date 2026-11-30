@@ -61,6 +61,7 @@ The one message that hands a delivery to the human when [stage 4](../../agentic-
 Stage 5/7 · ratify · next: ⚖️ you
 ````
 
+- **At any stage, on request**: [`delivery-panel`](../../delivery-panel/SKILL.md) shows this report with the delivery's current state.
 - **Details on request.** The full argument of a proof, a decision's context and options, or a swimlane of a changed flow appear when the human points at them, briefed per [Explaining a change](#explaining-a-change).
 - **One reply covers the delivery.** The closing line names the merge, its order, and the closing steps of [`agentic-parallel-work`](../../agentic-parallel-work/SKILL.md#2-the-stages), so "ratify and merge" authorizes exactly those. A reply that changes something sends the delivery back to building; it returns as a new delivery report, re-proven, without the human asking.
 - **Not proven, not presented as ready.** When two review rounds still leave a ❌, the same message goes out with ⚠️ and the gap in its first line, what is missing and who acts under each ❌, no merge request, and the stage line `Stage 4/7 · blocked: <the gap> · next: <who acts>`.

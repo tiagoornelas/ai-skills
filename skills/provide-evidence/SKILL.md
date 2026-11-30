@@ -33,7 +33,7 @@ Observe in parallel where the harness allows it.
 
 | Fact | Source |
 | :--- | :--- |
-| PR state | `gh pr view <pr> --json number,title,url,state,isDraft,mergeable,statusCheckRollup,headRefOid,baseRefName,author` |
+| PR state | `gh pr view <pr> --json number,title,body,url,state,isDraft,mergeable,statusCheckRollup,headRefOid,baseRefName,author` |
 | Objective | the issue referenced by the branch, the commits, or the conversation; for someone else's PR, the issue its description links; otherwise "not verifiable" |
 | Task status | each task found for the objective, from whatever tracker it points to through the tools the harness reaches; an unreachable tracker reads "status unavailable" |
 | Author's review | `git notes --ref=self-review show <head>`: only a `branch clean` note on the head counts |
