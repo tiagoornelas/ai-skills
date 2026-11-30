@@ -55,6 +55,7 @@ Gather everything up front, in as few calls as possible:
 | Uncommitted changes per worktree | `git -C <path> status --porcelain` |
 | Pull requests in every state | `gh pr list --state all --limit 500 --json number,title,state,headRefName,headRefOid` |
 | Commits not in the default branch | `git log --oneline <remote>/<default>..<branch>` |
+| Commits not on the remote (`pushed` / `local only`) | `git rev-list --count <remote>/<branch>..<branch>` against the same-named remote branch; when the fetch of section 2 left no `<remote>/<branch>`, every commit not in the default branch is `local only`. |
 | Herdr App spaces, tabs, panes & terminals (when the Herdr App is active) | `herdr-app ls`, `hc ls`, `hc get <terminal>` |
 
 When the Herdr App is active, correlate **every** Git worktree path with live terminals from `hc ls`. A terminal uses a worktree as [`herdr`](../herdr/SKILL.md#2-read-the-state) defines it. Record terminal address and name, its pane, tab, and space (from `herdr-app ls`), its program (`foreground.argv`), and `status.state`. Worktrees created by the Herdr App's own worktree feature live under `~/.herdr/worktrees/<repo>/<branch>` and are shown as their own space; they are still plain Git worktrees. When every terminal of such a space uses the worktree, record that space too: removing the checkout leaves the space open, so its closing (`herdr-app do space.close --id <space> --confirmed true`) is shown with the row and done with its panes (section 7).
@@ -78,7 +79,7 @@ A branch counts as **merged** when any of these hold:
    git cherry <remote>/<default> "$probe"   # a leading "-" means already applied
    ```
 
-An upstream marked `[gone]` is only a hint, never proof of merge.
+An upstream marked `[gone]` is only a hint, never proof of merge. Likewise, `%(upstream:track)` is never proof of push: a branch created from `<remote>/<default>` tracks the default branch, so its pushed PR commits show as `ahead`.
 
 ### 3.3. Summary of the Work
 
@@ -98,7 +99,7 @@ The pull request state is the main signal: an open PR keeps the work, a closed P
 | :--- | :--- |
 | **Open PR** | The branch's pull request (3.1) is open. |
 | **Recent work** | The branch has no pull request, is not merged (3.2), and its last commit is within the window (argument, default **14 days**). |
-| **Commits after merged PR** | The branch's PR is merged, but the tip has commits after it (3.1). Show their count and whether they are `pushed` or `local only`. |
+| **Commits after merged PR** | The branch's PR is merged, but the tip has commits after it (3.1). Show their count and whether they are `pushed` or `local only` (section 3). |
 | **PR unknown** | `gh` is unavailable and the branch has commits not in the default branch. |
 | **Uncommitted changes** | The worktree has staged, unstaged, or untracked files. They cannot be recovered after removal. |
 | **Open Herdr pane** | A Herdr App terminal uses this worktree, including the session's own. Removing it would close the pane or pull the directory from under its agent. |
@@ -107,7 +108,7 @@ The pull request state is the main signal: an open PR keeps the work, a closed P
 **Clean** everything else, including recent work whose PR is closed, split by risk so the report shows what was removed:
 
 - ✅ **Merged**: the work is in the default branch (merged PR, ancestry, or squash). Safe.
-- ⚠️ **Closed PR, unmerged**: the PR was closed without merge. Show the count of unique commits and whether they exist on the remote (`pushed` / `local only`).
+- ⚠️ **Closed PR, unmerged**: the PR was closed without merge. Show the count of unique commits and whether they are `pushed` or `local only` (section 3).
 - ⚠️ **Unmerged, no PR**: stale work outside the window. Same details as above.
 - ⚠️ **Detached HEAD**: a worktree with no branch whose HEAD is not in the default branch. Same details as above; use ✅ when it is.
 - 🧹 **Prunable**: a worktree entry whose directory no longer exists.
@@ -167,6 +168,7 @@ Restore:
 
 - A row kept for safety names what holds it and what closing it loses (the pane, or the uncommitted files by name).
 - Every failure appears with its reason.
+- A commit count names what it was compared with: commits not in the default branch are unmerged work, never `local only`. Only the remote check of section 3 may mark commits `local only` with ⚠️, and an open-PR row shows push status only when its tip differs from the PR's `headRefOid`.
 - A kept worktree used by Herdr App terminals shows each terminal's address and tab name, `../path [herdr:<terminal> "<tab>"]`, with its agent state and the PR state the row would have otherwise.
 - The **restore block** holds `git branch <name> <sha>` per removed branch, and `git worktree add <path> <branch>` per removed worktree; a branch stays restorable while its commits are in the reflog (typically 30 to 90 days).
 
