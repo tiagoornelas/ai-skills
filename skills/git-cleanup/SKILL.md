@@ -139,18 +139,18 @@ REMOVED
   1. feat/login-sso — SSO login via Google
      ✅ merged (#41) · worktree: main → switched to master · last commit: 2026-10-13
   2. spike/cache-redis — Redis cache experiment
-     ⚠️ closed #39, 2 commits, pushed · worktree: ../app-redis · last commit: 2026-10-10
+     ⚠️ closed #39, 2 commits, pushed · worktree: ../worktrees/app-redis · last commit: 2026-10-10
   3. chore/old-lint — Stricter lint rules
      ⚠️ no PR, 1 commit, local only · no worktree · last commit: 2026-05-30
   4. (detached) — no description
-     🧹 prunable · worktree: ../app-tmp · last commit: 2026-06-11
+     🧹 prunable · worktree: ../worktrees/app-tmp · last commit: 2026-06-11
 
 KEPT FOR SAFETY (likely closable)
   5. fix/date-parse — Date parsing in reports
-     Herdr pane (idle) · merged #44 · worktree: ../app-date-fix [herdr:t4 "fix"] · last commit: 2026-10-12
+     Herdr pane (idle) · merged #44 · worktree: ../worktrees/app-date-fix [herdr:t4 "fix"] · last commit: 2026-10-12
      closing loses: the pane
   6. chore/tmp-notes — Scratch notes for the API
-     2 uncommitted files · closed #31 · worktree: ../app-notes · last commit: 2026-08-02
+     2 uncommitted files · closed #31 · worktree: ../worktrees/app-notes · last commit: 2026-08-02
      closing loses: notes.md, todo.md
 
 KEPT
