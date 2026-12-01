@@ -29,7 +29,7 @@ Pick a small fixed set of scenarios, all fictitious:
 
 Run each scenario against the prompt before and after the change when a way to run it exists (an eval suite, a playground, a fresh agent given the prompt). Model output varies: repeat runs before calling a difference real. Without a way to run them, say so in the report and do not claim the behavior is fixed.
 
-Create or edit prompt evals only when the user asks; follow the project's testing rules (see [`coding` testing](../../coding/references/testing.md)). Tests never assert prompt wording: they freeze the text and block future pruning.
+Create or edit prompt evals only when the user asks; follow the project's testing rules (see [`testing`](../../testing/SKILL.md)). Tests never assert prompt wording: they freeze the text and block future pruning.
 
 For a skill, list the questions it must answer and the requests that must trigger it, and check that the edited version still answers and triggers on all of them.
 

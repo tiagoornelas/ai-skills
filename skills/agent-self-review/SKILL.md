@@ -95,10 +95,10 @@ Reporting obligations:
 
 ### Phase 3: BDD Definition of Done Coverage (Objective → Blocking)
 For each requirement or acceptance criterion of the task:
-1. **Verified via code**: name the test that verifies the behavior through the public interface (`file::test name`, not just a file), adhering to [testing.md](../coding/references/testing.md), and answer in one line: *if this behavior were removed, which assertion would fail?* Tests verifying internal details, adjacent concerns, or the behavior only indirectly do not qualify as coverage. Reason about it; never run mutation testing.
+1. **Verified via code**: name the test that verifies the behavior through the public interface (`file::test name`, not just a file), adhering to [`testing`](../testing/SKILL.md), and answer in one line: *if this behavior were removed, which assertion would fail?* Tests verifying internal details, adjacent concerns, or the behavior only indirectly do not qualify as coverage. Reason about it; never run mutation testing.
    - **Claims of enforcement** ("at most N", "never", "always", "rejected when"): name the code that enforces the claim (schema, validator, guard). A claim enforced only by prompt prose or documentation is not ✅.
    - **Wiring**: when a behavior exists only because something is registered or composed (plugin list, route table, dependency container, event subscription), ask *if the registration line were deleted, which test would fail?* If none, the behavior lacks coverage: test it through the composed entry point, not the glue in isolation.
-2. **Untestable via code**: if the behavior cannot be code-tested ([testing.md](../coding/references/testing.md), Section 5), explicitly declare the following. A behavior that could be enforced by code (a limit a schema can express, a rule a validator can check) is testable: declaring it untestable is not allowed; if enforcing it requires a contract change, the behavior stays uncovered and the change is **Escalate**.
+2. **Untestable via code**: if the behavior cannot be code-tested ([`testing`](../testing/SKILL.md), Section 5), explicitly declare the following. A behavior that could be enforced by code (a limit a schema can express, a rule a validator can check) is testable: declaring it untestable is not allowed; if enforcing it requires a contract change, the behavior stays uncovered and the change is **Escalate**.
    - what the behavior is;
    - why it cannot be tested via code;
    - how it was verified through alternative means;
@@ -110,22 +110,24 @@ For each requirement or acceptance criterion of the task:
    ```bash
    git diff -U0 <range> | grep -E '^-\s*(it|test|describe)(\.\w+)*\(|^-\s*(async\s+)?def test_'
    ```
-   Each removed case needs a destination: the behavior was removed on purpose (cite the DoD item or decision), a named replacement test covers it, or it is declared per Item 2. A removed test with no destination is **Blocking**. Above 30 removed cases, group them by file.
+   Each removed case needs a destination: the behavior was removed on purpose (cite the DoD item or decision), a named replacement test covers it, it is declared per Item 2, or it was a redundant, tautological, or logic-less test deleted as part of approved cleanup (cite the violated rule in [`testing`](../testing/SKILL.md)). A removed test with no destination is **Blocking**. Above 30 removed cases, group them by file.
 
 > 🚨 Any DoD behavior lacking automated tests and lacking an explicit declaration is **Blocking**.
 
 ### Phase 4: Test Suite Sanity
 
-Apply [testing.md](../coding/references/testing.md) to the tests in scope. Project testing rules (Phase 2 ledger) prevail over `testing.md` where they conflict: cite the project rule and do not "fix" a test toward the general guideline, or the next review reverts it.
+Apply [`testing`](../testing/SKILL.md) to the tests in scope. Project testing rules (Phase 2 ledger) prevail over `testing` where they conflict, **except** for vanity coverage thresholds or stale docs contradicting real test tooling: never write trivial, tautological, or over-mocked tests to satisfy a global coverage threshold—cover the behavior at a higher sociable altitude or **Escalate** the contradictory threshold or stale rule to the human.
 
 **4a. Objective checks (Blocking)**, on test lines added or altered in the range:
 - a production symbol that is private by convention or visibility (`_name`, `#field`, non-exported) imported or accessed by a test;
-- a spy, mock, or monkeypatch replacing an internal collaborator (a module, store method, or class this codebase owns) instead of a boundary listed in `testing.md` Section 3;
-- a sentinel stand-in (`object()`, `{}` cast to a type, bare `MagicMock()`) where the real collaborator or a fake implementing its port could run.
+- a spy, mock, or monkeypatch replacing an internal collaborator (a module, store method, hook, child component, or class this codebase owns) instead of an external boundary listed in `testing` Section 3;
+- a sentinel stand-in (`object()`, `{}` cast to a type, bare `MagicMock()`) where the real collaborator or a thin port fake could run;
+- a tautological test: asserting a mock's configured return value, mirroring implementation branches without verifying an observable effect, or asserting compiled SQL strings on a fake ORM session;
+- a test for compiler-guaranteed types (`expectTypeOf`), static CSS/config files, or logic-less code (getters, pass-through wrappers, constants, trivial 1:1 mappings).
 
-When no public path exists to reach the behavior, the remedy is a module extraction: **Escalate** instead (`testing.md` Section 1). A pattern the range only extends, already present in the file before the range, is pre-existing (Section 3.3).
+When no public path exists to reach the behavior, the remedy is a module extraction: **Escalate** instead (`testing` Section 1). Legacy scaffolding already present in the file stays out of scope (Section 3.3), but every newly added test case must pass all Phase 4a blocking checks.
 
-**4b. Judgment checks (Should fix)**: tests prone to breaking during refactoring without behavior change (asserting copy, markup structure, CSS class names, log text, or collection sizes that are not the contract), subject to the Section 5 budget.
+**4b. Judgment checks (Should fix)**: tests prone to breaking during refactoring without behavior change (asserting copy, markup structure, CSS class names, log text, or non-contract collection sizes) and redundant cases inside an otherwise valid test, subject to the Section 5 budget.
 
 ### Phase 5: Code Quality and Query Performance (Judgment → Blocking or Should fix)
 - **Failure-path questions first.** Before judging style or structure, answer these over the code in scope; each "yes, and nothing handles it" is a candidate finding with a ready-made failure scenario:
