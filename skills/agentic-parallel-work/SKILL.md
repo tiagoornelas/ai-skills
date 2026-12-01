@@ -38,11 +38,17 @@ Every delivery moves through the same seven stages, whoever acts in them, so the
 | **4. PR and proof** | Push, open the draft PRs with [`pull-request`](../pull-request/SKILL.md), and verify the head with [`provide-evidence`](../provide-evidence/SKILL.md). | 🤖 | All six proofs are ✅ for the head, then the [delivery report](../ai-assisted-software-development/references/human-facing-communication.md#3-the-delivery-report) is sent. |
 | **5. Ratify** | The human ratifies or changes the decisions. A change returns the delivery to stage 3, and it comes back as a new delivery report. | ⚖️ | Every decision is ratified. |
 | **6. Merge** | Mark the draft PRs ready and merge them in order, on the human's authorization. | ⚖️ | The PRs are merged. |
-| **7. Close** | Update the issue with [`report-work`](../report-work/SKILL.md); announce it, when the project has a skill for that; clean up worktrees and branches with [`git-cleanup`](../git-cleanup/SKILL.md); end the session, through [`herdr`](../herdr/SKILL.md) in the Herdr App. | 🤖 | Done. |
+| **7. Close** | When proof (f) left a check only the merged version can run, run it there (its logs or a real use) and report whether the problem stopped; update the issue with [`report-work`](../report-work/SKILL.md); announce it, when the project has a skill for that; clean up worktrees and branches with [`git-cleanup`](../git-cleanup/SKILL.md); end the session, through [`herdr`](../herdr/SKILL.md) in the Herdr App. | 🤖 | Done. |
 
-- **At the start of a delivery**, copy the seven stages into the harness's task list, or into the first message when it has none. A stage skipped stays listed as `skip: <reason>`.
-- **The writer ends its turn only** at stage 5 with the delivery report, before an action where the agent [always stops](../ai-assisted-software-development/SKILL.md#where-the-agent-always-stops), or blocked: two review rounds still leave a ❌, or it waits on something only the human can do (💪) or nobody can do now (⏸️), saying what.
-- **Every message where the writer stops ends with the stage line**: `Stage 5/7 · ratify · next: ⚖️ you` (in the human's language).
+- **At the start of a delivery**, copy the seven stages into the harness's task list, or into the first message when it has none. A stage skipped stays listed as `skip: <reason>`; Design is skipped only when the delivery holds no decision to ratify, its reason being the one-line [weight ruler](../ai-assisted-software-development/references/change-card.md#the-weight-ruler): `skip: Design weight ●───○───○───○ local · nothing to ratify`.
+- **The writer ends its turn only** at stage 5 with the delivery report, before an action where the agent [always stops](../ai-assisted-software-development/SKILL.md#where-the-agent-always-stops), or blocked: two review rounds still leave a ❌, or it waits on something only the human can do (💪) or nobody can do now (⏸️), saying what; or while a background subagent of the delivery runs, which resumes the writer when it ends.
+- **Every message where the writer stops carries** one [PR line](../ai-assisted-software-development/references/change-card.md#4-pr-line) per open PR **and ends with the stage line** (in the human's language):
+
+  ```text
+  • web-app#212 — download PDF button (draft)
+    ✅ CI ─ ✅ agent ─ ✅ format ─ ⏳ proof ─ ⬜ you
+  Stage 4/7 · PR and proof · next: 🤖 independent reviewer
+  ```
 - The delivery report's "ratify and merge" authorizes stages 6 and 7 together.
 
 ## 3. Who Talks to Whom
@@ -90,7 +96,7 @@ A large, isolated part of a delivery (a whole frontend built against a mock) may
 ## Success Validation
 
 - [ ] The work in flight is a vertical-slice delivery with one writer; nothing was split by layer or repository.
-- [ ] The seven stages were listed when the delivery started, the writer stopped only where Section 2 allows, and every stop ended with the stage line.
+- [ ] The seven stages were listed when the delivery started, the writer stopped only where Section 2 allows, and every stop carried its PR lines and ended with the stage line.
 - [ ] Every worktree of the delivery uses the same branch name, named and based per [branch-and-worktrees.md](references/branch-and-worktrees.md), and the calling checkout was never switched.
 - [ ] No agent messaged or relayed for another agent, every subagent answered once and ended, and no registry or status file was kept beside the work.
 - [ ] No more than 4 deliveries were being built at once, and a delivery that builds on an unmerged one was stacked on its branch.

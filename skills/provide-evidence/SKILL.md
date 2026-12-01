@@ -61,7 +61,7 @@ For every PR, take the six lines from its evidence note and judge each per the d
 
 Under every ❌, one line says **what is missing and who acts**: 🤖 the agent that closes it, or 💪 the user only when only the user can, with the reason.
 
-**Output**: Markdown with bold, bullets, and links, per [human-facing communication](../ai-assisted-software-development/references/human-facing-communication.md); the change card is its only text block. Every word of it, headings, labels, and the six questions included, is in the user's session language; the `<…>` parts below are placeholders, not text to copy. The layout is an example; the content is mandatory:
+**Output**: Markdown with bold, bullets, and links, per [human-facing communication](../ai-assisted-software-development/references/human-facing-communication.md); the change card tree and its weight line are its only text blocks. Every word of it, headings, labels, and the six questions included, is in the user's session language; the `<…>` parts below are placeholders, not text to copy. The layout is an example; the content is mandatory:
 
 ````markdown
 🧾 **<Evidence> · <delivery name> · <time>**
@@ -72,7 +72,14 @@ Under every ❌, one line says **what is missing and who acts**: 🤖 the agent 
 
 ### <✅ | ⚠️> <short name> · [<repo>#<n>](<url>) · commit `<proven commit>` <(current) | (outdated: the PR is at `<head>`)>
 
-<the change card tree, rebuilt from the diff>
+<the change card tree in a text block, rebuilt from the diff, then the sentences after it>
+
+```text
+<Design weight  ●───○───○───○  local>
+```
+
+⚖️ <N> to ratify
+
 <Matches the card presented | Differs: each item missing from either side> · <Base moved after the proof: no | what, by whom, when>
 <Your review: none | on `<commit>` (current) | outdated: reviewed `<X>`, the PR is at `<Y>`>
 

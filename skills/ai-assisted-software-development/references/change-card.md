@@ -49,7 +49,7 @@ Design weight  ●──────────○─────────�
 Design weight  ○───○───●───○  boundary
 ```
 
-The two-line form opens a direct call of `design-weight` and closes a pull request's What Changes. The one-line form goes where a report already shows what changes: the card's weight line, a decision option, an opportunity of [`improve-architecture`](../../improve-architecture/SKILL.md). A report sent after an estimate, such as the card at delivery, adds it when the result differs: `boundary, estimated local`.
+The two-line form opens a direct call of `design-weight` and closes a pull request's What Changes. The one-line form goes where a report already shows what changes: the card's weight line, a skipped Design stage's reason, a decision option, an opportunity of [`improve-architecture`](../../improve-architecture/SKILL.md). A report sent after an estimate, such as the card at delivery, adds it when the result differs: `boundary, estimated local`.
 
 ## 3. Example
 

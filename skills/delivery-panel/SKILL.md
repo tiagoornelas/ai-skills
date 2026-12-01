@@ -44,7 +44,7 @@ The content of the delivery report, in blocks, each a title with its items inden
 
 1. **Header**: one sentence on what changes, for whom, where in the product, then the status: `✅ proven on the current version`, or ⚠️ with what is still missing.
 2. **What depends on the user**: titled `DEPENDS ON YOU (N)`, or `✅ NOTHING DEPENDS ON YOU` with no items. One item each, with its detail on an indented second line: ⚖️ a decision to ratify (a `?` or `!` item of the card), with its cost to reverse, ordered by it · ⚖️ a question to the user, with its options and the recommendation · 👀 a PR or screen to see with their own eyes · 💪 an agent stopped at a dialog, with the tab to open.
-3. **Change**: the change card tree and its last line, when the delivery has a diff.
+3. **Change**: the whole change card (tree, sentences, weight line, last line), when the delivery has a diff.
 4. **Proofs**: the six lines of the [evidence dossier](../provide-evidence/references/evidence-dossier.md) for the current commit, one line each with its mark, claim, and proof. A line not produced yet reads ⬜; an outdated record reads "outdated: proves X, the head is at Y".
 5. **Progress**: `Issue: key · status · acceptance criteria met` · `Stage: N/7 · <name>` · `Next:` who acts and on what (🤖 the agent's step, ⏸️ with what it waits for, or the user) · `Skipped:` when a source was skipped.
 6. **PRs**: one PR line each.
@@ -64,7 +64,9 @@ DEPENDS ON YOU (2)
      proven on its current commit
 
 CHANGE
-  <change card tree and its last line>
+  <change card tree and the sentences after it>
+  Design weight  ○───○───●───○  boundary
+  ⚖️ 1 to ratify
 
 PROOFS (billing-api#88)
   ✅ (a) Why: customers ask support for invoice copies — BILL-142
