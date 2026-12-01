@@ -60,7 +60,7 @@ user ── writer A ── worktrees ── PR(s)        writer B ── worktr
         no arrow between A and B
 ```
 
-- **The writer talks only to the user.** No agent messages another agent as a work flow, and no agent relays messages between others.
+- **The writer talks only to the user.** No agent messages another agent as a work flow, and no agent relays one agent's messages to another. The one exception is a request the user asks to pass to another session: it goes in the user's words, the sender waits for no reply, and the receiver answers the user.
 - **A subagent answers once and ends**: read-only research, exploration, a hypothesis to check, an isolated review. It never edits the writer's files and never coordinates with other subagents. Brief it per [subagent-delegation.md](../ai-assisted-software-development/references/subagent-delegation.md).
 - **What crosses deliveries is a contract**: the delivery that owns it decides it and presents it for ratification, the dependent delivery stacks on it, and it never travels as a message between agents.
 
@@ -98,6 +98,6 @@ A large, isolated part of a delivery (a whole frontend built against a mock) may
 - [ ] The work in flight is a vertical-slice delivery with one writer; nothing was split by layer or repository.
 - [ ] The seven stages were listed when the delivery started, the writer stopped only where Section 2 allows, and every stop carried its PR lines and ended with the stage line.
 - [ ] Every worktree of the delivery uses the same branch name, named and based per [branch-and-worktrees.md](references/branch-and-worktrees.md), and the calling checkout was never switched.
-- [ ] No agent messaged or relayed for another agent, every subagent answered once and ended, and no registry or status file was kept beside the work.
+- [ ] No agent messaged another except to pass on a request the user asked to pass, none relayed between agents, every subagent answered once and ended, and no registry or status file was kept beside the work.
 - [ ] No more than 4 deliveries were being built at once, and a delivery that builds on an unmerged one was stacked on its branch.
 - [ ] Independent review stopped at 2 rounds, blocked only on 🔴 and behavior-changing 🟡, and the rest went to the follow-up list.

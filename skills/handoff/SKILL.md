@@ -29,7 +29,7 @@ A transit file is necessary strictly when work must **travel**:
 | Switching harnesses (e.g. Claude Code → Codex) | The incoming harness has zero visibility into the prior context window. |
 | Shifting directory or repository | For example, executing a [`prototype`](../prototype/SKILL.md) in a detached scratch workspace. |
 | Handing off to a human teammate | The peer requires a concise briefing they can quickly read. |
-| Forking a parallel delivery | You continue in the current session; a second agent drives the forked delivery in its own worktrees, per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md): it must merge without waiting for this one, and neither agent messages the other. |
+| Forking a parallel delivery | You continue in the current session; a second agent drives the forked delivery in its own worktrees, per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md): it must merge without waiting for this one, and neither agent messages the other unless the user asks it to pass on a request. |
 
 If work remains local (same harness, same directory, merely shifting project phases), state that in a single sentence: cleaning context via harness-native `/compact` or `/clear` commands is more effective. If the user still requests a handoff, proceed.
 
