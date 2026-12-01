@@ -179,6 +179,19 @@ Issue trackers (Jira, GitHub Issues, Linear) are mentioned only as places to ref
 
 Because everything is symlinked, a `git pull` instantly updates skills and instructions across all harnesses. Re-run the script only when skills are added or removed.
 
+#### Personal settings
+
+Skills never hold personal preferences. A skill that has a setting names it at the step that uses it, with a default that works for everyone. To change a default, create `~/.config/ai-skills/settings.toml` with only the lines you change, copied from [`settings.example.toml`](settings.example.toml), which lists every setting at its default:
+
+```toml
+unslop.final_pass.harness = "agy"
+unslop.final_pass.model = "Gemini 4 Hydrogen (Medium)"
+```
+
+Setup tells you whether the file exists, and uninstall never removes it. Every harness reads the same file.
+
+A setting that sends a step to another harness runs that harness's CLI from the agent's shell. Allow that command in the calling harness, or every run is blocked and the agent falls back to doing the step itself. Codex also needs network access in its sandbox.
+
 #### Checking the harnesses
 
 ```bash

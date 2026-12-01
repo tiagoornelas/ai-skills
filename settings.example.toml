@@ -1,0 +1,13 @@
+# ai-skills user settings, with every setting at its default.
+#
+# To change a setting, copy this file to ~/.config/ai-skills/settings.toml
+# and keep only the lines you change. A setting missing from your file uses
+# the default shown here. One dotted key per line; no [table] headers.
+# Each skill explains its settings at the step that uses them.
+
+# unslop: who runs the final review pass of a text.
+# "self" is the agent running unslop; otherwise a harness id from the
+# brainstorm skill's headless run table: claude, codex, cursor, agy.
+unslop.final_pass.harness = "self"
+# Model name for that harness's model flag; "default" passes no flag.
+unslop.final_pass.model = "default"

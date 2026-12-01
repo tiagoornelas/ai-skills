@@ -35,19 +35,27 @@ Create a new folder in the operating system's temporary directory, outside any r
 Participants are the harnesses or models the user names; otherwise three of the installed ones. The caller may add its own answer only if it writes it before reading any other.
 
 - **Herdr App active** (per [`herdr`](../herdr/SKILL.md#1-preconditions)): one collected run per participant in its own tab, per [`herdr`](../herdr/SKILL.md#3-open-a-tab-or-space-with-an-agent), each told to read the brief and write its answer to `<folder>/<participant>/answer.md`.
-- **Otherwise, headless**: all at once in the background, from the folder the question is about, standard input closed, each answer captured from standard output:
-
-  | Harness | Command |
-  | :--- | :--- |
-  | Claude Code | `claude -p "<prompt>" > <folder>/claude/answer.md` |
-  | Codex | `codex exec --skip-git-repo-check --ephemeral -s read-only -o <folder>/codex/answer.md "<prompt>"` |
-  | Cursor | `cursor-agent -p --trust --output-format text "<prompt>" > <folder>/cursor/answer.md` |
-  | Antigravity | `agy -p "<prompt>" > <folder>/agy/answer.md`, through `<user's shell> -ic` when `agy` is a shell alias |
-
-  `<prompt>` is "Read <folder>/brief.md and answer it." Create each participant's folder before its run. Pass a model flag only when the user names a model.
+- **Otherwise, headless**: all at once in the background, from the folder the question is about, one [headless run](#headless-run) per participant with `<prompt>` "Read <folder>/brief.md and answer it." and `<out>` `<folder>/<participant>/answer.md`, each participant's folder created before its run, a 10-minute bound, and a model flag only when the user names a model.
 - **No harness CLI**, or the user prefers it: one subagent per participant, briefed with the same file, answering once.
 
-Wait for every run to end before reading any answer. A run that fails or produces nothing is reported with its error; the others still count. After the runs, check that the project's `git status` is unchanged and report any change to the user.
+Wait for every run to end before reading any answer. A run that fails or produces nothing is reported with its error; the others still count.
+
+### Headless Run
+
+Any skill that runs a task in another harness without interaction uses this table and these rules:
+
+| Harness (id) | Command | Model flag |
+| :--- | :--- | :--- |
+| Claude Code (`claude`) | `claude -p "<prompt>" > <out>` | `--model` |
+| Codex (`codex`) | `codex exec --skip-git-repo-check --ephemeral -s read-only -o <out> "<prompt>"` | `-m` |
+| Cursor (`cursor`) | `cursor-agent -p --trust --output-format text "<prompt>" > <out>` | `--model` |
+| Antigravity (`agy`) | `agy -p "<prompt>" > <out>` | `--model` |
+
+- **No re-delegation**: the run has the same skills and settings as the caller, so it could start another run. Prefix the command with `AI_SKILLS_DELEGATED=1`, and end `<prompt>` with "Do this yourself; do not hand it to another harness."
+- **Shell**: run the CLI through `<user's shell> -ic` when it is a shell alias or function.
+- **Input and time**: close standard input, and bound the run with the time the calling skill sets, as the command tool's timeout or with `timeout <seconds>` where that command exists.
+- **Failure**: a run that is not installed, blocked by a sandbox, permission prompt, or missing network access, timed out, or empty has failed; report which of these it was.
+- **Side effects**: after the run, check that the project's `git status` is unchanged and report any change to the user.
 
 ## 4. Synthesize
 

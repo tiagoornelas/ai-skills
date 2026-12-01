@@ -174,6 +174,16 @@ else
   echo "  Global instructions not linked (existing configurations preserved)."
 fi
 
+# 4. User settings (settings.example.toml)
+echo ""
+echo "🎛️ User settings:"
+if [ -f "$USER_SETTINGS_FILE" ]; then
+  echo "  ✓ Skills read your settings from $USER_SETTINGS_FILE"
+else
+  echo "  Skills use their defaults. To change one, copy the lines you need from"
+  echo "  $REPO_ROOT/settings.example.toml to $USER_SETTINGS_FILE"
+fi
+
 echo ""
 if [ "$AI_SKILLS_BACKED_UP" -eq 1 ]; then
   echo "📦 Replaced content was safely moved to: $AI_SKILLS_BACKUP_DIR"
