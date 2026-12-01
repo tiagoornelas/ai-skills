@@ -10,10 +10,10 @@ description: >-
 # Coding
 
 ## Starting Work
-Before the first edit, work on the delivery's own branch and worktrees, created per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md): one worktree per repository, all with the same branch name.
+Before the first edit, load [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md) and work on the delivery's own branch and worktrees: one worktree per repository, all with the same branch name.
 
 ## Testing
-Implement test-driven development following [test-driven-development.md](../testing/references/test-driven-development.md), governed by [`testing`](../testing/SKILL.md).
+Before writing or modifying any test, load [`testing`](../testing/SKILL.md) in full, then apply [test-driven-development.md](../testing/references/test-driven-development.md).
 
 ## Debugging
 Fix bugs at the root cause following [debugging.md](references/debugging.md).

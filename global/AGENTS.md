@@ -32,6 +32,8 @@
 
 Division of labor follows the `ai-assisted-software-development` skill: the human governs modules, boundaries, dependency direction, contracts, and behaviors (**Human Layer**), which the agent may decide inside a delivery for the human to ratify; the agent is responsible for everything below contracts (**Agent Layer**).
 
+"Load" below means invoking the harness's skill tool or reading the skill's full `SKILL.md` before acting; reading only a file under `references/` or relying on memory does not count.
+
 | Trigger | Mandatory action |
 | :--- | :--- |
 | Before writing the code of a delivery, and before deciding modules, boundaries, interfaces, contracts, or dependency direction | Load `software-designing`. |
