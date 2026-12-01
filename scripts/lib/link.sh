@@ -31,6 +31,7 @@ LEGACY_INSTRUCTION_FILES=(
 )
 # The user's personal settings, read by skills (see settings.example.toml).
 # User data: setup and uninstall only report it, never write or remove it.
+# shellcheck disable=SC2034  # read by setup-global.sh and uninstall-global.sh
 USER_SETTINGS_FILE="$HOME/.config/ai-skills/settings.toml"
 # Cursor CLI reads no global rules file: setup registers a sessionStart hook
 # here that injects global/AGENTS.md into every session.

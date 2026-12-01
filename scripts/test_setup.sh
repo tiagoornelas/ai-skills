@@ -203,6 +203,7 @@ fi
 echo "Test 8: Every user setting a skill names is in settings.example.toml with the same default..."
 SETTINGS_EXAMPLE="$REPO_ROOT/settings.example.toml"
 # Pairs "<key> <default>" from skill text: `<skill>.<key>` (default `<value>`)
+# shellcheck disable=SC2016  # the backticks are literal Markdown, not expansions
 find "$REPO_ROOT/skills" -name '*.md' -exec grep -ohE '`[a-z0-9_-]+(\.[a-z0-9_]+)+` \(default `[^`]*`\)' {} + |
   sed -E 's/^`([^`]+)` \(default `([^`]*)`\)$/\1 \2/' | sort -u > "$TEST_TMP/settings.skills" || true
 # Pairs "<key> <value>" from the example: <key> = "<value>"
