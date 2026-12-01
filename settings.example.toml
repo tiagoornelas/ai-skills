@@ -11,3 +11,6 @@
 unslop.final_pass.harness = "self"
 # Model name for that harness's model flag; "default" passes no flag.
 unslop.final_pass.model = "default"
+# Which texts go to that harness: "all", or "messages" for texts the user
+# sends to another person (chat, replies, emails). The agent reviews the rest.
+unslop.final_pass.texts = "all"
