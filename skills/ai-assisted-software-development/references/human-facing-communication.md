@@ -61,7 +61,7 @@ Design weight  ●───○───○───○  local
 
 <the six proofs, one line each: mark, claim, and its proof (a link, a command with its real output excerpt, screenshots)>
 
-<one PR line per PR, in one text block:>
+<one PR line per PR, in one text block; each PR's link goes on the 👀 line>
 
 ```text
 • web-app#212 — download PDF button
