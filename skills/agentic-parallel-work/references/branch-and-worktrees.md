@@ -39,6 +39,7 @@ git -C <repo> worktree add --no-track -b <branch> ../worktrees/<repo>-<short-slu
 
 - `--no-track` keeps the branch from tracking the default branch, so the first `git push -u origin <branch>` sets its only upstream and no tool reads its pushed commits as `ahead`.
 - Every worktree goes in the `worktrees/` folder beside the repository, never inside it nor loose beside it: tools that scan the repository never see the copies, and the folder holding the repositories lists only repositories.
+- With `-C`, git resolves a relative target from `<repo>`, not from the shell's directory: keep `../worktrees/...` as written, or pass an absolute path.
 - Work inside the new worktree with absolute paths or `git -C <worktree>`.
 - When the user asks to work in the current checkout, first confirm `git status` is clean, then `git switch -c <branch> --no-track origin/<default>`.
 

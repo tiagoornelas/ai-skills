@@ -29,7 +29,9 @@ In the user's language, per [human-facing communication](../ai-assisted-software
 <one sentence: what changes, for whom, in product terms>
 
 <one ⚖️ line per `?` and `!` item of the change card, ordered by cost to reverse>
-<the change card tree>
+<the change card tree and the sentences after it>
+Design weight  ○───●───○───○  internal
+⚖️ <N> to ratify
 
 <Findings>
   🔴 <what goes wrong, for whom, when> → <direction of a fix and its trade-off>

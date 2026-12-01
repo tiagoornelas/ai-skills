@@ -43,18 +43,31 @@ The right column is not forbidden; it is **not self-explanatory**. Every item in
 
 ## 3. The Delivery Report
 
-The one message that hands a delivery to the human when [stage 4](../../agentic-parallel-work/SKILL.md#2-the-stages) ends, so the human can answer once. The layout is an example in the human's language; the content is mandatory, and it fits one screen:
+The one message that hands a delivery to the human when [stage 4](../../agentic-parallel-work/SKILL.md#2-the-stages) ends, so the human can answer once. The layout is an example in the human's language; the content is mandatory, the card and PR lines follow [change-card.md](change-card.md), and it fits one screen:
 
 ````markdown
 <one sentence: what changes, for whom, where in the product> · ✅ proven on the current version
 
-<the change card: the tree of what enters, and its last line>
+<the change card tree in a text block, then its sentences on rules, data, and what does not change>
+
+```text
+Design weight  ●───○───○───○  local
+```
+
+⚖️ <N> to ratify
 
 ⚖️ <each decision to ratify, one line, ordered by cost to reverse>
 👀 <what the human should see with their own eyes, when anything: a screen, a flow, with its link; for each PR they have not reviewed, whether human-review is worth running before they ratify, and why>
 
 <the six proofs, one line each: mark, claim, and its proof (a link, a command with its real output excerpt, screenshots)>
-<one PR line per PR: its link and the human's review state, as provide-evidence shows it>
+
+<one PR line per PR, in one text block:>
+
+```text
+• web-app#212 — download PDF button
+  ✅ CI ─ ✅ agent ─ ✅ format ─ ✅ proof ─ 👀 you
+```
+
 📋 <when no issue holds the objective: an offer to register it with report-work>
 
 ⚖️ Reply "ratify and merge" (merge in <order>, then <closing steps>) or say what to change.
