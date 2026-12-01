@@ -5,9 +5,9 @@ description: >-
   local AI coding agents via the Roostr CLI (`roostr`): inspects active jobs,
   schedules recurring and one-time tasks across Herdr workspaces, dedicated
   terminals, or background processes, triggers immediate runs, and organizes
-  routine folders. Triggered when the user or an agent (reflect)
-  wants to schedule, automate, inspect, or manage recurring or one-time local
-  AI routines.
+  routine folders. Triggered when the user or an agent (improve-skills,
+  improve-tests, improve-product) wants to schedule, automate, inspect, or
+  manage recurring or one-time local AI routines.
 argument-hint: "[routine to schedule, inspect, or run]"
 ---
 
@@ -89,7 +89,7 @@ Execute a routine immediately without waiting for its scheduled time:
 
 ## 5. Integration with Other Agents
 
-Agents acting as coordinators or reviewers ([`reflect`](../reflect/SKILL.md)):
+Agents acting as coordinators or reviewers ([`improve-skills`](../improve-skills/SKILL.md), [`improve-tests`](../improve-tests/SKILL.md), [`improve-product`](../improve-product/SKILL.md)):
 - **Proposing routines**: When a repetitive workflow, morning triage, daily health check, or one-time follow-up (delayed verification, scheduled reminder) is identified, propose creating a Roostr job rather than relying on manual triggering.
 - **Specifying prompt & skills**: Scheduled prompts can invoke skills directly (e.g., `/improve-architecture ...`, `/human-review ...`).
 - **Human approval**: Never create or modify persistent scheduled jobs without presenting the routine (name, schedule, harness, target workspace, and prompt) to the user for explicit approval.

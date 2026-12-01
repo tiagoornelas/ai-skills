@@ -6,7 +6,7 @@
 
 ## When to consult
 
-- Briefing the synthesizer of `reflect`, step 3.
+- Briefing the synthesizer of `improve-skills`, step 3.
 
 ---
 
