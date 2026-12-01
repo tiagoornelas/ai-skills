@@ -13,7 +13,7 @@
 
 ## 1. Find the Root Cause
 
-- **Reproduce first**, as an automated test when the project allows it ([test-driven-development.md](test-driven-development.md), Section 3).
+- **Reproduce first**, as an automated test when the project allows it ([test-driven-development.md](../../testing/references/test-driven-development.md), Section 3).
 - **Instrument instead of guessing.** Read the actual error and the actual state as the code runs; add logging or a probe when state is unclear.
 - **Ask "why" at each step** until the answer is a wrong decision in the code, not a consequence of an earlier one.
 - **Ask whether the triggering state is legitimate.** If the system may be in that state, the code that broke on it is the root cause and handling the state there is the fix. If the state should never exist, a check where it broke hides the bug: find what produced the state. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.
@@ -46,6 +46,6 @@ When two fixes that share one premise have failed the same check, suspect the pr
 
 ## Relationships
 
-- Reproducing a bug as a failing test: [test-driven-development.md](test-driven-development.md).
+- Reproducing a bug as a failing test: [test-driven-development.md](../../testing/references/test-driven-development.md).
 - Not swallowing or masking errors: [error-handling.md](error-handling.md).
 - Partial failures and retries that leave bad state: [retries-and-concurrency.md](retries-and-concurrency.md).

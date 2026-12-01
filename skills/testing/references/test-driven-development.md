@@ -15,9 +15,9 @@
 
 For each behavior in the Definition of Done (DoD), decide upfront:
 
-1. **Is it testable via code?** See [testing.md](testing.md), Section 5.
-2. **At what altitude?** Public interface behavior or component integration ([testing.md](testing.md), Section 1).
-3. **With which infrastructure?** Strictly using what the project already has in place ([testing.md](testing.md), Section 4).
+1. **Is it testable via code?** See [`testing`](../SKILL.md), Section 5.
+2. **At what altitude?** Sociable component test or pure-logic unit test ([`testing`](../SKILL.md), Section 1).
+3. **With which infrastructure?** Strictly using what the project already has in place ([`testing`](../SKILL.md), Section 4).
 
 This step prevents the agent from building unwarranted scaffolding: the testing strategy is locked in beforehand, rather than discovered halfway through attempting to test untestable concerns.
 
@@ -27,7 +27,7 @@ This step prevents the agent from building unwarranted scaffolding: the testing 
 
 1. **Red**: write the test verifying a single behavior and **run it before implementing**. It must fail, and fail for the expected reason (the feature is not yet implemented, rather than a syntax or setup error). A test that has never failed proves nothing.
 2. **Green**: write the minimal code necessary to make the test pass.
-3. **Refactor**: with tests green, clean up the newly added code, adhering to [refactoring-principles.md](refactoring-principles.md).
+3. **Refactor**: with tests green, clean up the newly added code, adhering to [refactoring-principles.md](../../coding/references/refactoring-principles.md).
 
 One behavior per cycle. Tests are authored against public interfaces, as if the internal implementation does not yet exist. Consequently, tests have zero coupling to internal mechanics.
 
@@ -41,7 +41,7 @@ One behavior per cycle. Tests are authored against public interfaces, as if the 
 
 ## 4. Where TDD Does Not Apply
 
-- For concerns not testable via code, implement directly and **write the declaration immediately** ([testing.md](testing.md), Section 5).
+- For concerns not testable via code, implement directly and **write the declaration immediately** ([`testing`](../SKILL.md), Section 5).
 
 ---
 
@@ -57,12 +57,12 @@ One behavior per cycle. Tests are authored against public interfaces, as if the 
 - Implementation code written prior to writing tests for a testable behavior.
 - A test passing on its very first run before any implementation was written.
 - Test infrastructure created merely to enable testing a single task behavior.
-- Tests written for concerns explicitly flagged as untestable in Section 5 of [testing.md](testing.md).
+- Tests written for concerns explicitly flagged as untestable in Section 5 of [`testing`](../SKILL.md).
 - Untestable behaviors left without explicit declarations.
 
 ---
 
 ## Relationships
 
-- What constitutes a high-quality test: [testing.md](testing.md).
-- The refactoring phase: [refactoring-principles.md](refactoring-principles.md).
+- What constitutes a high-quality test: [`testing`](../SKILL.md).
+- The refactoring phase: [refactoring-principles.md](../../coding/references/refactoring-principles.md).

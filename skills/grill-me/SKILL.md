@@ -24,7 +24,7 @@ An interview designed to **rigorously test reasoning before acting**, on behavio
 
 ## 1. Frame the Topic
 
-Confirm in a single line what is being stress-tested. Without an explicit argument, use what is currently under discussion in the conversation; if ambiguous, ask.
+Confirm in a single line what is being stress-tested. Without an explicit argument, use what is currently under discussion in the conversation; if ambiguous, ask. When a prompt combines a research or synthesis request with `/grill-me`, deliver the synthesis and align on shared terminology before opening the first decision round.
 
 If the topic is too broad for a single session (multiple independent streams, each with its own decision tree), state that and propose starting with one stream. Sessions spanning hundreds of questions almost invariably reflect scope overload, and inquiry quality degrades as context windows fill.
 

@@ -38,7 +38,7 @@ Skills are installed outside the project (e.g., `~/.claude/skills/`), whereas th
 Before sending the brief:
 
 1. Locate the **skills directory**: the directory containing the currently executing skill (its parent folder). Relative links between skills (`../<skill>/SKILL.md`) originate from here.
-2. In briefs, `<skills>` represents this folder. Replace `<skills>` with the **absolute path** before sending (e.g., `<skills>/coding/references/testing.md` → `/Users/<user>/.claude/skills/coding/references/testing.md`).
+2. In briefs, `<skills>` represents this folder. Replace `<skills>` with the **absolute path** before sending (e.g., `<skills>/testing/SKILL.md` → `/Users/<user>/.claude/skills/testing/SKILL.md`).
 3. Verify that cited files actually exist at that path. If any file is missing, do not delegate blindly: report which file is missing.
 
 ---

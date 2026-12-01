@@ -13,7 +13,7 @@ description: >-
 Before the first edit, work on the delivery's own branch and worktrees, created per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md): one worktree per repository, all with the same branch name.
 
 ## Testing
-Implement test-driven development following [test-driven-development.md](references/test-driven-development.md), governed by criteria in [testing.md](references/testing.md).
+Implement test-driven development following [test-driven-development.md](../testing/references/test-driven-development.md), governed by [`testing`](../testing/SKILL.md).
 
 ## Debugging
 Fix bugs at the root cause following [debugging.md](references/debugging.md).
@@ -25,8 +25,8 @@ Refactor before modifying code that is difficult to change, and after every pass
 
 | Reference | Load when… |
 | :--- | :--- |
-| [test-driven-development.md](references/test-driven-development.md) | Beginning to implement a task or fix a bug. |
-| [testing.md](references/testing.md) | Writing or reviewing tests. |
+| [`testing`](../testing/SKILL.md) | Writing, reviewing, or refactoring automated tests. |
+| [test-driven-development.md](../testing/references/test-driven-development.md) | Beginning to implement a task or fix a bug. |
 | [refactoring-principles.md](references/refactoring-principles.md) | Refactoring, or evaluating whether a structural improvement is worth the investment now. |
 | [debugging.md](references/debugging.md) | Investigating a bug or a failing test, or when a fix did not work. |
 | [domain-models-and-types.md](references/domain-models-and-types.md) | Writing stateful or branching logic, designing types or signatures, or parsing external data. |
@@ -51,7 +51,7 @@ Upon completing code changes, commit them with [`commit`](../commit/SKILL.md) an
 ## Success Validation
 
 - [ ] Changes were made on the delivery's branch and worktrees per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md), never in a checkout shared with other work.
-- [ ] Implementation was test-driven (TDD) adhering to [test-driven-development.md](references/test-driven-development.md).
-- [ ] Tests verify observable behavior through public interfaces adhering to [testing.md](references/testing.md).
+- [ ] Implementation was test-driven (TDD) adhering to [test-driven-development.md](../testing/references/test-driven-development.md).
+- [ ] Tests verify observable behavior through public interfaces adhering to [`testing`](../testing/SKILL.md).
 - [ ] Refactorings preserved behavior with green tests adhering to [refactoring-principles.md](references/refactoring-principles.md).
 - [ ] All modifications passed [`agent-self-review`](../agent-self-review/SKILL.md) with a clean branch-mode verdict on committed work, and the delivery went on through `pull-request`, `provide-evidence`, and the delivery report.
