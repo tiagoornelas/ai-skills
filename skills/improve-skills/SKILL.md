@@ -1,17 +1,17 @@
 ---
-name: reflect
+name: improve-skills
 description: >-
   Mines the current session for durable learnings and turns them into
   proposed edits to the skills and rules the session used: three independent
   reviewers read the transcript through different lenses (judgment, tooling,
   blind spots), a synthesizer sorts their findings into accepted edits,
   rejections, and items a mechanism should enforce, and nothing is applied
-  without the user's approval. Runs only when the user invokes /reflect,
+  without the user's approval. Runs only when the user invokes /improve-skills,
   typically after a long task, so the next run does not repeat its detours.
 disable-model-invocation: true
 ---
 
-# Reflect
+# Improve Skills
 
 Skip when the session was trivial or followed an existing skill correctly. One-offs are not learnings.
 

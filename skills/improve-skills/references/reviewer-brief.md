@@ -6,7 +6,7 @@
 
 ## When to consult
 
-- Briefing the three reviewers of `reflect`, step 2.
+- Briefing the three reviewers of `improve-skills`, step 2.
 
 ---
 
