@@ -37,7 +37,7 @@ A craft-oriented stylistic review, **never a mechanical checklist of rigid prohi
 
 1. **Understand**: purpose, target audience, intended voice, language, and verified facts. When the user will send the text to someone else, the audience is that recipient: keep what answers their message and drop conclusions that only answered the user's own questions.
 2. **Draft or revise** with clarity and point of view. Favor cohesive paragraphs when prose needs fluidity; use lists strictly when they assist the reader in comparing items or taking action.
-3. **Final pass** through the Section 3 review criteria. Rewrite strictly where text feels automated, bloated, or unnatural. The [user settings](../ai-assisted-software-development/references/user-settings.md) `unslop.final_pass.harness` (default `self`) and `unslop.final_pass.model` (default `default`) choose who runs it: `self` is you; a harness id runs it in that harness, following this skill, per that reference.
+3. **Final pass** through the Section 3 review criteria. Rewrite strictly where text feels automated, bloated, or unnatural. The [user settings](../ai-assisted-software-development/references/user-settings.md) `unslop.final_pass.harness` (default `self`) and `unslop.final_pass.model` (default `default`) choose who runs it: `self` is you; a harness id runs it in that harness, following this skill, per that reference. With `unslop.final_pass.texts` (default `all`) set to `messages`, only a text the user will send to another person (the step 1 audience) goes to that harness; you run the pass on any other text.
 4. **Deliver** the polished text. Explain edits only if requested by the user or if a significant editorial decision warrants disclosure.
 
 ---
