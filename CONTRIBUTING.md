@@ -30,7 +30,6 @@ These rules live in one place each; follow the links instead of relying on a sum
 | Repository principles (single source of truth, harness agnosticism, self-contained skills) | [`AGENTS.md`](AGENTS.md), section 2 |
 | Skill structure, frontmatter, and the mandatory Success Validation checklist | [`AGENTS.md`](AGENTS.md), section 3 |
 | Language: permanent assets in English | [`docs/rules/language.md`](docs/rules/language.md) |
-| User settings: personal preferences out of skills | [`AGENTS.md`](AGENTS.md), section 3.3 |
 
 Two points that are easy to miss:
 
@@ -51,7 +50,7 @@ export HOME="$(mktemp -d)"
 
 - **Keep them compatible with Bash 3.2**, the default on macOS: no associative arrays, `mapfile`, or `${var,,}`.
 - **Never delete or overwrite what the user owns.** Existing content is moved to `~/.ai-skills-backup/` (see `safe_link` in [`scripts/lib/link.sh`](scripts/lib/link.sh)), and uninstall only removes links into this repository or identical copies of it.
-- **Run [ShellCheck](https://www.shellcheck.net/)** on the scripts you touched, and run `./scripts/test_setup.sh`. It also checks that every setting a skill names is in `settings.example.toml` with the same default.
+- **Run [ShellCheck](https://www.shellcheck.net/)** on the scripts you touched, and run `./scripts/test_setup.sh`.
 - **Commit new scripts as executable** with LF line endings. On Windows, add them with `git add --chmod=+x <file>`.
 - Global destinations are listed once, in [`scripts/lib/link.sh`](scripts/lib/link.sh). Setup and uninstall both read them, so a new harness or path goes there.
 
