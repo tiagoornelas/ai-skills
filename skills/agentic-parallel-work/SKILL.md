@@ -11,7 +11,8 @@ description: >-
   to another, with the studies and market practice behind each rule. Must be
   loaded before starting any code delivery, even a single sequential change
   (creating its branch or worktree), and before splitting work, opening
-  another session, tab, or subagent, or running anything in parallel.
+  another session, tab, or subagent, running anything in parallel, or
+  deciding who writes on an existing delivery's branch.
 ---
 
 # Agentic Parallel Work

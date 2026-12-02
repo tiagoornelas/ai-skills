@@ -33,7 +33,7 @@ The Herdr App shows terminals organized in spaces and tabs; herdr-core (`hc`) ru
 | Every live terminal and its agent status | `hc ls --json` (`--label herdr.space=<space-id>` for one space, `--all` to include finished ones) |
 | One terminal | `hc get <t> --json`: `status.state` (`idle`, `working`, `done`, `blocked`, `error`), `foreground.cwd` (current folder), `foreground.argv` (program) |
 | What it shows | `hc read <t> --lines 40` |
-| Until it stops working | `hc wait <t> --timeout 60`, never `sleep` or polling |
+| Until it stops working | `hc wait <t> --timeout 60`, one terminal per command, never `sleep` or polling |
 
 - `<t>` is a terminal address (`t7`) or name.
 - `blocked` means the agent stopped at a dialog (a permission, a folder trust prompt). Tell the user what it asks and in which tab, as an action only they can take; never answer it yourself.
@@ -58,8 +58,15 @@ Only when the user asks, or when a skill the user invoked (such as [`handoff`](.
    - `env TERM=xterm-256color` keeps the harness in color: hc starts terminals with `TERM=dumb`.
    - Put the start prompt in the command itself: a message sent to a booting agent can be dropped. For anything longer than a sentence, write a file and make the prompt "read <path> and resume the work it describes".
    - Add `--label herdr.tab=<tab-id>` only when the user asks for a split pane in an existing tab.
-3. **Name its tab**: find the new terminal's tab in `herdr-app ls` and run `herdr-app do tab.rename --id <tab> --name <name>`. In a new space, then close the initial shell tab with `herdr-app do tab.close --id <tab> --confirmed true`, after checking in `herdr-app ls` that it holds only that shell.
-4. **Check the pick-up**: `hc wait <slug> --timeout 60`, then `hc get <slug>`. `working`, `idle`, or `done` means the agent started. On `blocked` or `error`, read `hc read <slug> --lines 40`, leave the tab open, and report the needed action to the user; never restart or re-prompt automatically. A failed or timed-out command does not prove nothing started: read before retrying.
+3. **Name its tab**: find the tab whose terminals hold the address `hc run` printed, then rename it:
+
+   ```bash
+   tab=$(herdr-app ls | jq -r --arg t <address> '.spaces[].tabs[] | select(any(.terminals[]; .terminal == $t)) | .id')
+   herdr-app do tab.rename --id "$tab" --name <name>
+   ```
+
+   In a new space, then close the initial shell tab with `herdr-app do tab.close --id <tab> --confirmed true`, after checking in `herdr-app ls` that it holds only that shell.
+4. **Check the pick-up**: `hc get <slug> --json` first; `working`, `idle`, or `done` means the agent started. Only when it has not started, `hc wait <slug> --timeout 60`, one terminal at a time: each wait holds the shell for up to its timeout, and several in one command outlast the harness's own command timeout. On `blocked` or `error`, read `hc read <slug> --lines 40`, leave the tab open, and report the needed action to the user; never restart or re-prompt automatically. A failed or timed-out command does not prove nothing started: read before retrying.
 
 **Harness commands.** Use the calling harness (`foreground.argv[0]` of `hc get "$HC_TERMINAL_ID"`) unless the user names another; pass other flags only on request.
 
