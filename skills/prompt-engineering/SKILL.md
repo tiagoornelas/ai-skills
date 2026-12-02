@@ -22,7 +22,7 @@ When the project has its own prompt rules or automated prompt checks (token budg
 ## Workflow
 
 1. **State the target behavior** in one general sentence: "when X, the model does Y". It describes every case of the class, never the case that motivated the request.
-2. **Read the whole prompt the model receives**, not only the file or line in question, and find the text that already governs the behavior.
+2. **Read the whole prompt the model receives**, not only the file or line in question, and find the text that already governs the behavior. Trace how each file you edit reaches the model in this repository and harness: always loaded, loaded by path, or on demand by a trigger; a rule the model never loads changes nothing.
 3. **Rewrite or remove before adding**: change the governing text in place; delete what the change makes obsolete, redundant, or contradictory. Add a sentence only when nothing existing can carry the behavior.
 4. **Write the change** following the [writing rules](references/writing-rules.md).
 5. **Prune the diff**: for each changed sentence, ask whether the model would behave differently without it. If not, delete it.
@@ -47,4 +47,4 @@ A literal request ("change A to B") is satisfied by replacing every occurrence o
 - [ ] Every negative instruction guards against something the model would plausibly do on its own.
 - [ ] Every remaining changed sentence passed the pruning test.
 - [ ] The project's own prompt rules and checks were applied and pass.
-- [ ] The report states the behavior change, the size delta, and what was removed.
+- [ ] The behavior scenarios ran, or the report says why not; the report states the behavior change, the size delta, and what was removed.
