@@ -206,10 +206,5 @@ if [ -d "$AI_SKILLS_BACKUP_ROOT" ]; then
   fi
 fi
 
-if [ -f "$USER_SETTINGS_FILE" ]; then
-  echo ""
-  echo "🎛️ Your settings were kept: $USER_SETTINGS_FILE"
-fi
-
 echo ""
 echo "✅ Done!"

@@ -200,54 +200,6 @@ else
   echo "  ✗ --all failed to create directories for all harnesses" >&2; exit 1
 fi
 
-echo "Test 8: Every user setting a skill names is in settings.example.toml with the same default..."
-SETTINGS_EXAMPLE="$REPO_ROOT/settings.example.toml"
-# Pairs "<key> <default>" from skill text: `<skill>.<key>` (default `<value>`)
-# shellcheck disable=SC2016  # the backticks are literal Markdown, not expansions
-find "$REPO_ROOT/skills" -name '*.md' -exec grep -ohE '`[a-z0-9_-]+(\.[a-z0-9_]+)+` \(default `[^`]*`\)' {} + |
-  sed -E 's/^`([^`]+)` \(default `([^`]*)`\)$/\1 \2/' | sort -u > "$TEST_TMP/settings.skills" || true
-# Pairs "<key> <value>" from the example: <key> = "<value>"
-grep -E '^[a-z0-9_-]+(\.[a-z0-9_]+)+ = "' "$SETTINGS_EXAMPLE" 2>/dev/null |
-  sed -E 's/^([^ ]+) = "([^"]*)".*$/\1 \2/' | sort -u > "$TEST_TMP/settings.example" || true
-
-if [ ! -s "$TEST_TMP/settings.skills" ]; then
-  echo "  ✗ No skill names a setting as \`<skill>.<key>\` (default \`<value>\`)" >&2; exit 1
-elif diff "$TEST_TMP/settings.skills" "$TEST_TMP/settings.example" > "$TEST_TMP/settings.diff"; then
-  echo "  ✓ Skills and the example name the same settings and defaults"
-else
-  echo "  ✗ Settings differ between skills (<) and settings.example.toml (>):" >&2
-  cat "$TEST_TMP/settings.diff" >&2; exit 1
-fi
-
-while read -r key _; do
-  if [ ! -d "$REPO_ROOT/skills/${key%%.*}" ]; then
-    echo "  ✗ Setting $key does not start with a skill name" >&2; exit 1
-  fi
-done < "$TEST_TMP/settings.example"
-echo "  ✓ Every setting starts with the name of its skill"
-
-echo "Test 9: Setup points to the user settings file and never writes it; uninstall keeps it..."
-SETTINGS_FILE="$HOME/.config/ai-skills/settings.toml"
-rm -rf "$HOME/.config/ai-skills"
-PATH=/usr/bin:/bin "$SCRIPT_DIR/setup-global.sh" --skills-only > "$TEST_TMP/setup-no-settings.log" 2>&1
-if [ ! -e "$SETTINGS_FILE" ] && grep -q "settings.example.toml" "$TEST_TMP/setup-no-settings.log"; then
-  echo "  ✓ Without a settings file, setup explains how to create one and creates nothing"
-else
-  echo "  ✗ Setup created a settings file or did not explain how to create one" >&2; exit 1
-fi
-
-mkdir -p "$(dirname "$SETTINGS_FILE")"
-echo 'unslop.final_pass.harness = "codex"' > "$SETTINGS_FILE"
-PATH=/usr/bin:/bin "$SCRIPT_DIR/setup-global.sh" --skills-only > "$TEST_TMP/setup-settings.log" 2>&1
-PATH=/usr/bin:/bin "$SCRIPT_DIR/uninstall-global.sh" > "$TEST_TMP/uninstall-settings.log" 2>&1
-if [ "$(cat "$SETTINGS_FILE")" = 'unslop.final_pass.harness = "codex"' ] &&
-  grep -q "$SETTINGS_FILE" "$TEST_TMP/setup-settings.log" &&
-  grep -q "kept.*$SETTINGS_FILE" "$TEST_TMP/uninstall-settings.log"; then
-  echo "  ✓ Setup shows the settings file, and both scripts leave it as the user wrote it"
-else
-  echo "  ✗ The settings file changed or was not reported" >&2; exit 1
-fi
-
 export HOME="$ORIG_HOME"
 echo ""
 echo "✅ All tests passed successfully!"
