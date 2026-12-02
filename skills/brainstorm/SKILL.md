@@ -35,7 +35,7 @@ Create a new folder in the operating system's temporary directory, outside any r
 Participants are the harnesses or models the user names; otherwise three of the installed ones. The caller may add its own answer only if it writes it before reading any other.
 
 - **Herdr App active** (per [`herdr`](../herdr/SKILL.md#1-preconditions)): one collected run per participant in its own tab, per [`herdr`](../herdr/SKILL.md#3-open-a-tab-or-space-with-an-agent), each told to read the brief and write its answer to `<folder>/<participant>/answer.md`.
-- **Otherwise, headless**: all at once in the background, from the folder the question is about, one [headless run](#headless-run) per participant with `<prompt>` "Read <folder>/brief.md and answer it." and `<out>` `<folder>/<participant>/answer.md`, each participant's folder created before its run, a 10-minute bound, and a model flag only when the user names a model.
+- **Otherwise, headless**: all at once in the background, from the folder the question is about, one [headless run](#headless-run) per participant with `<prompt>` "Read <folder>/brief.md and answer it." and `<out>` `<folder>/<participant>/answer.md`, each participant's folder created before its run, a 10-minute bound, and model and effort flags only when the user names them.
 - **No harness CLI**, or the user prefers it: one subagent per participant, briefed with the same file, answering once.
 
 Wait for every run to end before reading any answer. A run that fails or produces nothing is reported with its error; the others still count.
@@ -44,16 +44,16 @@ Wait for every run to end before reading any answer. A run that fails or produce
 
 Any skill that runs a task in another harness without interaction uses this table and these rules:
 
-| Harness (id) | Command | Model flag |
-| :--- | :--- | :--- |
-| Claude Code (`claude`) | `claude -p "<prompt>" > <out>` | `--model` |
-| Codex (`codex`) | `codex exec --skip-git-repo-check --ephemeral -s read-only -o <out> "<prompt>"` | `-m` |
-| Cursor (`cursor`) | `cursor-agent -p --trust --output-format text "<prompt>" > <out>` | `--model` |
-| Antigravity (`agy`) | `agy -p "<prompt>" > <out>` | `--model` |
+| Harness (id) | Command | Model flag | Effort flag |
+| :--- | :--- | :--- | :--- |
+| Claude Code (`claude`) | `claude -p "<prompt>" > <out>` | `--model` | `--effort` |
+| Codex (`codex`) | `codex exec --skip-git-repo-check --ephemeral -s read-only -o <out> "<prompt>"` | `-m` | `-c model_reasoning_effort=<level>` |
+| Cursor (`cursor`) | `cursor-agent -p --trust --output-format text "<prompt>" > <out>` | `--model` | in the model name: `'<model>[effort=<level>]'` |
+| Antigravity (`agy`) | `agy -p "<prompt>" > <out>` | `--model` | in the model name: the `(<Level>)` variant listed by `agy models` |
 
-- **No re-delegation**: the run has the same skills and settings as the caller, so it could start another run. Prefix the command with `AI_SKILLS_DELEGATED=1`, and end `<prompt>` with "Do this yourself; do not hand it to another harness."
 - **Shell**: run the CLI through `<user's shell> -ic` when it is a shell alias or function.
 - **Input and time**: close standard input, and bound the run with the time the calling skill sets, as the command tool's timeout or with `timeout <seconds>` where that command exists.
+- **Model and effort**: when the CLI rejects the named model or effort, take the matching entry from its model list (`models` or `--list-models`) and retry once.
 - **Failure**: a run that is not installed, blocked by a sandbox, permission prompt, or missing network access, timed out, or empty has failed; report which of these it was.
 - **Side effects**: after the run, check that the project's `git status` is unchanged and report any change to the user.
 

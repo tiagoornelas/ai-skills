@@ -6,7 +6,8 @@ description: >-
   vocabulary, formulaic contrasts, staged reveals, and mannered phrasing,
   preserving authentic voice, point of view, and context. Triggered for emails,
   articles, blog posts, documents, scripts, and professional communications
-  when the user asks to unslop, humanize, or make text sound natural; for
+  when the user asks to unslop, humanize, or make text sound natural, or
+  for a text written by another harness, model, or effort level; for
   every message drafted for the user to send to another person (chat or
   direct messages, replies, emails), even inside a larger answer; by
   technical-writing for every document it governs; and by pr-code-review and
@@ -37,8 +38,17 @@ A craft-oriented stylistic review, **never a mechanical checklist of rigid prohi
 
 1. **Understand**: purpose, target audience, intended voice, language, and verified facts. When the user will send the text to someone else, the audience is that recipient: keep what answers their message and drop conclusions that only answered the user's own questions.
 2. **Draft or revise** with clarity and point of view. Favor cohesive paragraphs when prose needs fluidity; use lists strictly when they assist the reader in comparing items or taking action.
-3. **Final pass** through the Section 3 review criteria. Rewrite strictly where text feels automated, bloated, or unnatural. The [user settings](../ai-assisted-software-development/references/user-settings.md) `unslop.final_pass.harness` (default `self`) and `unslop.final_pass.model` (default `default`) choose who runs it: `self` is you; a harness id runs it in that harness, following this skill, per that reference. With `unslop.final_pass.texts` (default `all`) set to `messages`, only a text the user will send to another person (the step 1 audience) goes to that harness; you run the pass on any other text.
+3. **Final pass** through the Section 3 review criteria. Rewrite strictly where text feels automated, bloated, or unnatural.
 4. **Deliver** the polished text. Explain edits only if requested by the user or if a significant editorial decision warrants disclosure.
+
+### Written by Another Harness or Model
+
+When the user asks for the text to come from another harness, model, or effort level, that run writes it from scratch, so the wording is entirely its own. Never send it a draft, an outline in your phrasing, or sample sentences of yours: a model asked to rewrite keeps the structure and choices of the text it receives. A text the user gave you to revise goes in the brief as the source.
+
+1. **Understand** as in step 1, then write `brief.md` in a new folder in the system's temporary directory. The run has none of this conversation, so the brief carries everything step 1 gathered: what the text is for, who reads it and the message it answers (quoted when there is one), the user's relationship to that reader, language and register, the tone the user asked for, every fact and decision the text must state, what to leave out, and length and format. It ends by asking for the text written following the `unslop` skill, with nothing else in the reply.
+2. **Run** a [headless run](../brainstorm/SKILL.md#headless-run) of the named harness from that folder, with the model and effort flags the user named, a 3-minute bound, and `<prompt>` "Read <folder>/brief.md and write the text it asks for."
+3. **Check** the output: keep only the text, without shell or harness messages; correct a fact it changed or invented, and leave every other word as the run wrote it.
+4. **Deliver** it, naming the harness and model that wrote it. When the run failed, say which failure it was and write the text yourself through steps 2 to 4 above.
 
 ---
 
@@ -97,4 +107,4 @@ A craft-oriented stylistic review, **never a mechanical checklist of rigid prohi
 - [ ] Every term the reader has not met, including a definite noun pointing back to something the text never named in those words, is described before or instead of being named; no AI vocabulary, metaphor nouns, or synonym cycling remains.
 - [ ] Communicative prose has zero em-dashes or en-dashes; headings and bullet leads are direct noun labels in sentence case; no "the X that Y" teasers, importance announcements, staged reveals, or announce-then-answer preambles remain.
 - [ ] The text opens with the situation, and every sentence after the first states how it follows from the one before; numbers carry their reference point.
-- [ ] Delivered ready-to-use without commentary, unless specifically requested.
+- [ ] Delivered ready-to-use without commentary, unless specifically requested; a text the user asked from another harness or model was written by that run from a brief, never from a draft of yours.
