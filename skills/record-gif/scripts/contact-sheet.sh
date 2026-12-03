@@ -19,7 +19,8 @@ while [ $# -gt 0 ]; do
   esac
 done
 [ ${#times[@]} -gt 0 ] || usage
-command -v ffmpeg >/dev/null || { echo "ffmpeg is required: brew install ffmpeg" >&2; exit 2; }
+[ "$cols" -ge 1 ] 2>/dev/null || usage
+command -v ffmpeg >/dev/null || { echo "ffmpeg is required: install ffmpeg" >&2; exit 2; }
 
 inputs=()
 for t in "${times[@]}"; do
@@ -51,5 +52,7 @@ if [ ${#times[@]} -eq 1 ]; then
 else
   filter="${grid}${labels}xstack=inputs=${#times[@]}:layout=${positions}:fill=white"
 fi
+rm -f "$out"
 ffmpeg -v error -y "${inputs[@]}" -filter_complex "$filter" -frames:v 1 "$out"
+[ -s "$out" ] || { echo "no frame at one of the seconds given: each must be inside the video" >&2; exit 1; }
 echo "$out"

@@ -75,12 +75,36 @@ class RecordGifScriptsTests(unittest.TestCase):
         self.assertIn("oops", result.stderr)
         self.assertFalse(gif.exists())
 
+    def test_segments_that_skip_time_are_rejected_unless_a_cut_is_allowed(self) -> None:
+        gif = self.root / "cut.gif"
+        rejected = run(MAKE_GIF, self.video, gif, "--segments", "0-1,4-end")
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn("4-end", rejected.stderr)
+        self.assertFalse(gif.exists())
+
+        allowed = run(MAKE_GIF, self.video, gif, "--segments", "0-1,4-end", "--allow-cut")
+        self.assertEqual(allowed.returncode, 0, allowed.stderr)
+        self.assertAlmostEqual(probe(gif)["duration"], 1 + 2, delta=0.25)
+
+    def test_segments_with_no_length_or_no_speed_are_rejected(self) -> None:
+        for segment in ("0-1@0", "3-1"):
+            with self.subTest(segment=segment):
+                result = run(MAKE_GIF, self.video, self.root / "invalid.gif", "--segments", segment)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn(segment, result.stderr)
+
     def test_contact_sheet_lays_frames_out_in_a_grid(self) -> None:
         sheet = self.root / "sheet.png"
         result = run(CONTACT_SHEET, self.video, sheet, "0.5", "1.5", "2.5", "3.5", "4.5", "--cols", "3")
         self.assertEqual(result.returncode, 0, result.stderr)
         info = probe(sheet)
         self.assertEqual((info["width"], info["height"]), (3 * 400, 2 * 300))
+
+    def test_contact_sheet_fails_when_a_second_is_past_the_end(self) -> None:
+        sheet = self.root / "late.png"
+        result = run(CONTACT_SHEET, self.video, sheet, "1", "9")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertFalse(sheet.exists())
 
 
 if __name__ == "__main__":
