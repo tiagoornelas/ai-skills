@@ -95,7 +95,7 @@ Test what the system **does** with external inputs (e.g., parsing, validating, a
 - **Explore edge cases**: empty inputs, zero, negative numbers, invalid payloads, and boundary limits.
 - **Every bug begins with a reproducing test** ([test-driven-development.md](references/test-driven-development.md)).
 - **Fresh fixture per test**: no shared mutable state; execution order never matters.
-- **One behavior per test**: descriptive name stating scenario and expected outcome; fast and deterministic.
+- **One behavior per test**: its name states the scenario and expected outcome, and its assertion messages say what each check proves, never a docstring or comment unless a repository rule requires one; fast and deterministic.
 
 ---
 
