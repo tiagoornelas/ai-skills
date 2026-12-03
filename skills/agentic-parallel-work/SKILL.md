@@ -73,7 +73,7 @@ user ── writer A ── worktrees ── PR(s)        writer B ── worktr
 | Reading, searching, exploring, or a second opinion that would bloat the writer's context | A subagent |
 | Another delivery that can merge without waiting for one in flight | Another session or tab, with its own worktrees |
 | Another delivery that builds on one not merged yet | Another session or tab, stacked on that delivery's branch per [branch-and-worktrees.md](references/branch-and-worktrees.md#2-base-branch) |
-| A heavy local job: a full test suite, type check, build, dependency install, or a commit whose hook runs one | Alone on the machine, per [Limits](#5-limits) |
+| A heavy local job: a full test suite, type check, build, dependency install, browser or end-to-end run, or a commit whose hook runs one | Alone on the machine, at the smallest scope that settles the fact, per [Limits](#5-limits) |
 | Several independent opinions on one question | [`brainstorm`](../brainstorm/SKILL.md): independent runs, each writing its own answer; the caller compares them; no debate between them |
 
 A large, isolated part of a delivery (a whole frontend built against a mock) may become a second delivery stacked on the first; the contract between them is a decision to ratify in the first, and a change to it restacks the second.
@@ -81,7 +81,12 @@ A large, isolated part of a delivery (a whole frontend built against a mock) may
 ## 5. Limits
 
 - **In flight**: 2 to 4 deliveries being built at once; start with 2. A delivery waiting for the user's ratification is no longer in flight, and nothing limits how many wait: each arrives complete, proven, and with its decisions ordered by cost to reverse, so the user reviews them in any batch.
-- **One heavy local job at a time**: every session and subagent shares the machine's memory, and a test runner left to its defaults takes a worker per core. Run heavy jobs one after another, across repositories and subagents, never one in the background while another starts; a command the harness moved to the background counts until it exits.
+- **The user's machine is shared**: the user keeps working on it while every session and subagent shares its cores and memory, so each local run costs in proportion to what it must settle:
+  - **The smallest run that settles it**: the tests, specs, and checks the change touches; for types, the checker's incremental mode or the editor's diagnostics. A full suite CI runs on the commit is proven by that run once it finishes: wait for it, never repeat it locally; run a suite by hand only for a commit no CI covers. A result already obtained on the same commit is reused; only a run that fails intermittently is repeated, on its smallest scope (one test or file), a number of times fixed before starting.
+  - **One build per commit**: build once and point every run on that commit at that build, through the project's scripts that run against an existing build when it has them.
+  - **One heavy job at a time**: a full suite, type check, build, dependency install, browser or end-to-end run, or a commit whose hook runs one. A test runner left to its defaults takes a worker per core. Run heavy jobs one after another, across repositories and subagents, never one in the background while another starts; a command the harness moved to the background counts until it exits. The server a run drives is part of that run, and an idle server or watcher is not a heavy job.
+  - **Conditions are reproduced in the code, never on the machine**: slowness, contention, timeouts, faults, volume, and ordering are reproduced at a seam, per [debugging.md](../coding/references/debugging.md#1-find-the-root-cause). Never generate CPU or memory load, fill the disk, flood a service, or alter the network or clock of the user's machine; when only the real condition shows the fault, ask the user where to run it.
+  - **Nothing left running**: stop the servers, browsers, containers, watchers, and background jobs you started once whoever needs them is done: you, or the user when you started it for them to see.
 - **Two deliveries never touch the same contract or file at once**: the second stacks on the first, or both become one sequential delivery.
 - **Independent review**: at most 2 rounds per delivery. Only 🔴 findings and 🟡 findings that change behavior block; other 🟡 and every 🟢 go to a follow-up list for the user, recorded in the issue when there is one, never into a new round. After round 2, open blocking findings go to the user as pending, never as approval.
 
