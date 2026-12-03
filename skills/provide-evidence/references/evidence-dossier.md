@@ -43,7 +43,7 @@ A bare result ("✅ tested", "reviewed", "no risk", "tests pass") is ❌, whatev
 
 ### Visual Proof
 
-When the change has a user interface or a behavior a user can see, line (f) includes screenshots (or a recording) of the attested commit, taken with [`browser-test`](../../browser-test/SKILL.md), organized by **context**: one flow or screen the human recognizes (`export-report`, `login-error`).
+When the change has a user interface or a behavior a user can see, line (f) includes screenshots (or a recording) of the attested commit, taken with [`browser-test`](../../browser-test/SKILL.md), or a gif made with [`record-gif`](../../record-gif/SKILL.md) when the user asks for one, organized by **context**: one flow or screen the human recognizes (`export-report`, `login-error`).
 
 ```text
 .git/evidence/<commit>/
