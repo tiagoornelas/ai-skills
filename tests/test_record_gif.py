@@ -52,6 +52,14 @@ class RecordGifScriptsTests(unittest.TestCase):
         self.assertAlmostEqual(info["duration"], 1 + 4 / 4 + 1, delta=0.25)
         self.assertEqual((info["width"], info["height"]), (400, 300))
 
+    def test_gif_reports_where_each_segment_starts_in_the_gif(self) -> None:
+        gif = self.root / "timeline.gif"
+        result = run(MAKE_GIF, self.video, gif, "--segments", "0-1,1-5@4,5-end")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("0-1 starts at 0.00s", result.stdout)
+        self.assertIn("1-5@4 starts at 1.00s", result.stdout)
+        self.assertIn("5-end starts at 2.00s", result.stdout)
+
     def test_gif_is_scaled_to_the_requested_width_keeping_the_aspect(self) -> None:
         gif = self.root / "scaled.gif"
         result = run(MAKE_GIF, self.video, gif, "--width", "200")

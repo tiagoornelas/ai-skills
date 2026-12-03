@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-  echo "usage: contact-sheet.sh <video> <out.png> <second>... [--cols N]" >&2
+  echo "usage: contact-sheet.sh <video-or-gif> <out.png> <second>... [--cols N]" >&2
   echo "  Grabs one frame at each second given and lays them out left to right, top to bottom." >&2
   exit 2
 }
