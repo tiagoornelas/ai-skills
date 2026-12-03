@@ -40,7 +40,7 @@ async page => {
 }
 ```
 
-- Start the recording after the page is ready, so the gif opens on the screen of the point, not on a load.
+- Load the page in the scene, after the CLI `resize`, and start the recording once it is ready, so the gif opens on the screen of the point at the full size, not on a load.
 - Act the way a user does (the app's own send button or key), wait on what the viewer sees (`getByText`, `getByRole`), never on fixed sleeps, and pause after each key moment long enough to read it: about 2 s, plus 1 s per extra line of text.
 - The returned seconds count from the start of the recording, which matches the video's time closely; confirm the cuts on the contact sheet.
 

@@ -39,7 +39,7 @@ A gif works when a viewer sees the point at a glance, in a chat or a pull reques
 ## 3. Record
 
 - Follow [`browser-test`](../browser-test/SKILL.md) for the tool, the session, and safety. Record only with Playwright's own Chromium, never with another browser installed on the machine, so the recording never runs in the user's own browser or profile.
-- Open the session on the app's URL, then `playwright-cli -s=<session> resize <W> <H>` before the scene runs: a viewport set inside the scene leaves a gray band in the video.
+- Open the session, then `playwright-cli -s=<session> resize <W> <H>`; the scene then loads the page (`goto`) before it starts recording. A viewport set inside the scene, or a recording started on a page loaded before the resize, leaves a gray band in the video.
 - Write the scene as a file and run it with `playwright-cli -s=<session> run-code --filename=<scene.js>`, following [scene-script.md](references/scene-script.md): it records at the same size, types at a human pace, and returns the time of each key moment. Save the command's output to a file: the moments are under its `### Result` heading.
 - **Honest touch-ups only**: hide only marks that the environment the gif represents does not show (a staging badge in a gif of the production experience), and tell the user what you hid. Never alter the behavior the point is about.
 
