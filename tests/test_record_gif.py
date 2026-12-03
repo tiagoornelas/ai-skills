@@ -1,5 +1,4 @@
 #!/usr/bin/env python3
-"""Behavior tests for the scripts of skills/record-gif."""
 
 import json
 import shutil
