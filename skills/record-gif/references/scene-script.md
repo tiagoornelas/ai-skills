@@ -27,10 +27,10 @@ async page => {
 
   const box = page.getByRole('textbox', { name: 'Message' });
   await box.pressSequentially('A question a real user would type', { delay: 45 });
-  await box.press('Enter'); mark('sent');
+  await page.getByRole('button', { name: 'Send' }).click(); mark('sent');
 
   await page.getByText('Short reply').waitFor(); mark('short_reply');
-  await page.waitForTimeout(3000); mark('short_reply_read');
+  await page.waitForTimeout(2000); mark('short_reply_read');
 
   await page.getByText('Full answer').waitFor({ timeout: 40000 }); mark('full_answer');
   await page.waitForTimeout(2500); mark('end');
@@ -41,7 +41,7 @@ async page => {
 ```
 
 - Start the recording after the page is ready, so the gif opens on the screen of the point, not on a load.
-- Wait on what the viewer sees (`getByText`, `getByRole`), never on fixed sleeps, and pause after each key moment long enough to read it: about 1 s per line of text.
+- Act the way a user does (the app's own send button or key), wait on what the viewer sees (`getByText`, `getByRole`), never on fixed sleeps, and pause after each key moment long enough to read it: about 2 s, plus 1 s per extra line of text.
 - The returned seconds count from the start of the recording, which matches the video's time closely; confirm the cuts on the contact sheet.
 
 ## 2. Label a Sped-Up Wait
