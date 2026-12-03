@@ -1,0 +1,1 @@
+branch: origin/master..HEAD clean. Phase 1: no linters or tests touch skills text. Phase 2 ledger: AGENTS.md (English, six-item checklists unchanged), prompt-engineering Success Validation; no violation. Phase 5: cold read and 9 behavior scenarios by a fresh agent; 8 findings fixed before commit.
