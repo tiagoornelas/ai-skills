@@ -2,9 +2,10 @@
 name: browser-test
 description: >-
   Drives a real browser through the Playwright CLI (`playwright-cli`) to test
-  and verify web behavior: checks a UI change in the running app, reproduces
-  a frontend bug, inspects console errors and network requests, captures
-  screenshots as evidence, or runs the project's own Playwright test suite.
+  and verify web behavior: checks a UI change in the running app or in a
+  local HTML file such as a prototype or mockup, reproduces a frontend bug,
+  inspects console errors and network requests, captures screenshots as
+  evidence, or runs the project's own Playwright test suite.
   Runs headless by default and opens a visible (headed) browser only when the
   user explicitly asks to watch it. Triggered when the user or a workflow
   needs to test, verify, or reproduce something in a web page.

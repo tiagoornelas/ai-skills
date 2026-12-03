@@ -11,7 +11,7 @@ description: >-
   the user. Produces no permanent artifacts and belongs to no fixed flow.
   Triggered when the user asks to be grilled, questioned, or stress-tested, or
   when another skill needs to conduct an interactive interview.
-argument-hint: "[plan, decision, or idea to stress-test — by default, current topic]"
+argument-hint: "[plan, decision, or idea to stress-test, as Decided: … / Open: … — by default, current topic]"
 ---
 
 # Grill Me
@@ -26,6 +26,8 @@ An interview designed to **rigorously test reasoning before acting**, on behavio
 
 Confirm in a single line what is being stress-tested. Without an explicit argument, use what is currently under discussion in the conversation; if ambiguous, ask. When a prompt combines a research or synthesis request with `/grill-me`, deliver the synthesis and align on shared terminology before opening the first decision round.
 
+Then list, one line each, the decisions already settled: what the user stated in the conversation, the Decided part of the arguments, and every behavior shown by a prototype variant the user chose. They enter the tree as resolved nodes, and the first frontier holds only what they leave open.
+
 If the topic is too broad for a single session (multiple independent streams, each with its own decision tree), state that and propose starting with one stream. Sessions spanning hundreds of questions almost invariably reflect scope overload, and inquiry quality degrades as context windows fill.
 
 ---
@@ -36,9 +38,9 @@ Model the topic as a **decision tree**: each decision branches into dependent ch
 
 - The **frontier** is the set of decisions whose prerequisites are already resolved: the questions that can be asked **now**, without guessing unmade choices.
 - A **round** presents the entire active frontier at once. Two questions never share a round if one depends on the other: the dependent question waits for a subsequent round.
-- Every user answer **reshapes the tree**: resolved choices push the frontier outward and unlock downstream questions. Recalculate the frontier after every round; the next round is computed dynamically, never pre-scripted.
+- Every user answer **reshapes the tree**: resolved choices push the frontier outward and unlock downstream questions. Read every message the user sent since the last round as one answer: each condition, new branch, or request it adds (a fact to check, a skill to run) enters the next round, and when two replies conflict, say which one you applied. Recalculate the frontier after every round; the next round is computed dynamically, never pre-scripted.
 
-The frontier is an exercise in judgment, not a mathematical graph. If an answer reveals that another question in the same round should have been phrased differently, state that and reopen the branch in the following round.
+The frontier is an exercise in judgment, not a mathematical graph. A resolved node reopens only when a later answer or fact conflicts with it: name the conflict and the earlier answer it touches, and reopen the branch in the following round.
 
 To stress-test rather than merely clarify, actively hunt for branches the user omitted: implicit assumptions, failure modes, edge cases, cost of reversal, secondary stakeholders, and what happens if the foundational premise is flawed.
 
@@ -51,7 +53,7 @@ Every question follows this exact block structure, separated by `---`, written i
 ```markdown
 ⚖️ **Q1** · **<Question Title>**
 
-<Strictly the necessary context to decide, as concise as possible>
+<Only the context needed to decide, in product terms; for a question about timing, state, or an earlier answer, the scenario as the user sees it on screen, step by step>
 
 - **A)** <option>
 - **B)** <option>
@@ -68,7 +70,7 @@ Every question follows this exact block structure, separated by `---`, written i
 ➡️ <recommended answer, in a single sentence>
 ```
 
-- **Options in a list**, one per line, lettered. If a question lacks discrete options, ask open-endedly: never invent arbitrary lettered choices.
+- **Options in a list**, one per line, lettered. If a question lacks discrete options, ask open-endedly: never invent arbitrary lettered choices. For an edge case, include the option that prevents it from happening, when one exists, beside the options that handle it.
 - **One recommendation per question**, with a single bold letter immediately following `➡️`, followed by **one sentence justifying the choice**. Deeper rationale belongs in the question context above.
 - **Letters are the user's shorthand vocabulary**: the user must be able to respond to an entire round with `Q1 A, Q2 C, Q3 no, because...`.
 - If the user requests **one question at a time**, adopt that mode for the rest of the session while preserving the block format.
@@ -94,7 +96,7 @@ When a frontier question depends on a factual premise:
 
 ## 5. Questions Conversation Cannot Resolve
 
-"A long single-page form or a three-step wizard?", "What should this interaction look like?", and "Does this complex state machine hold up?" are questions that **cannot be resolved purely in conversation**: they require concrete interactive feedback. When one surfaces, **pause the interview**. Build a disposable artifact using the [`prototype`](../prototype/SKILL.md) skill, inspect it collaboratively with the user, then return to the interview and record the answer in a single sentence. The resolution enters the tree as a settled decision, and interviewing resumes.
+"A long single-page form or a three-step wizard?", "What should this interaction look like?", and "Does this complex state machine hold up?" are questions that **cannot be resolved purely in conversation**: they require concrete interactive feedback. When one surfaces, **pause the interview**. Build a disposable artifact using the [`prototype`](../prototype/SKILL.md) skill, inspect it collaboratively with the user, then return to the interview. Every behavior the chosen variant shows (its exits, focus, keyboard, what resets) enters the tree as a settled decision, and interviewing resumes.
 
 Debating such a question in prose bloats the session: the agent rephrases, the user guesses, and speculative scope grows.
 
@@ -106,7 +108,7 @@ The primary failure mode is the user passively agreeing with every recommendatio
 
 - **"I don't know" is a valid answer.** Record it as an open decision and propose a resolution path (prototyping, targeted research, consulting an external expert).
 - **Weak answers demand polite pushback**: if an answer contradicts an earlier choice, ignores a concrete risk, or rubber-stamps a recommendation on a high-consequence choice without reasoning, challenge it in a sentence and re-examine that branch.
-- **Chained approvals on high-impact decisions**: remind the user once that the session's value lies in challenging premises that feel off. Do not repeat this reminder every round.
+- **Chained approvals on open, high-impact decisions**: when the user accepts every such recommendation without adding a condition or a reason, remind them once that the session's value lies in challenging premises that feel off. Do not repeat this reminder every round.
 - **The user controls scope**: they can drill down, skip branches, shift altitude, or conclude at any moment. Follow their lead.
 
 ---
@@ -125,7 +127,7 @@ When invoked by another skill, conclude by returning confirmed decisions back to
 
 ## 8. Success Validation
 
-- [ ] Topic confirmed in a single sentence; scope fits within a single session (or partitioned).
+- [ ] Topic confirmed in a single sentence and settled decisions listed as resolved, none asked again unless a named conflict reopened it; scope fits within a single session (or partitioned).
 - [ ] Questions delivered in rounds, each covering the active frontier with zero intra-round dependencies, later rounds asking what earlier ones unlocked.
 - [ ] Every question adheres to the Section 3 format, featuring exactly one recommendation.
 - [ ] Zero environment-discoverable facts asked of the user; zero user decisions answered autonomously by the agent.
