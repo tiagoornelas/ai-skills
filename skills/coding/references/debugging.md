@@ -14,6 +14,7 @@
 ## 1. Find the Root Cause
 
 - **Reproduce first**, as an automated test when the project allows it ([test-driven-development.md](../../testing/references/test-driven-development.md), Section 3).
+- **Reproduce a condition by shrinking its margin.** When a failure depends on the environment (slowness, contention, timeouts, faults, volume, ordering), recreate the condition at a seam in the code: lower the timeout or limit, fake the clock, swap a dependency for a slow or failing double, shrink the batch or pool, force the interleaving. The reproduction is then deterministic, cheap, and becomes the failing test; recreating the condition on the machine is neither, and stays out per [the shared machine](../../agentic-parallel-work/SKILL.md#5-limits).
 - **Instrument instead of guessing.** Read the actual error and the actual state as the code runs; add logging or a probe when state is unclear.
 - **Ask "why" at each step** until the answer is a wrong decision in the code, not a consequence of an earlier one.
 - **Ask whether the triggering state is legitimate.** If the system may be in that state, the code that broke on it is the root cause and handling the state there is the fix. If the state should never exist, a check where it broke hides the bug: find what produced the state. Guards, retries, swallowed errors, clamped values, and discarded state are the usual ways to hide a bug.

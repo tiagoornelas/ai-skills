@@ -62,4 +62,4 @@ git diff <merge-base> <side-A> | grep -E '^-' | <extract identifiers>
 git diff <merge-base> <side-B> | grep -E '^\+' | grep -E '<symbol>'
 ```
 
-Post-merge verification: run build, type checks, and complete test suites from both branches. In dynamically typed languages, write or run a targeted integration test exercising the ⚠️ semantic boundary.
+Post-merge verification: run build, type checks, and the tests covering the conflicted files; the complete suites run in CI on the pushed result. In dynamically typed languages, write or run a targeted integration test exercising the ⚠️ semantic boundary.
