@@ -49,7 +49,7 @@ If the inquiry is too broad for a single session ("What should the whole app loo
 
 Open the file for the user or provide the absolute path. The critical milestones are reactions like *"Wait, that shouldn't be permitted"* or *"Ah, I assumed X would behave differently"*: these uncover **conceptual flaws in the idea**, which is the sole purpose of the prototype. If the user requests new actions, scenarios, or variants, append them. Prototypes evolve rapidly.
 
-When invoked by another skill (such as an interview in [`grill-me`](../grill-me/SKILL.md)), return the resolution to it in a single sentence.
+When invoked by another skill (such as an interview in [`grill-me`](../grill-me/SKILL.md)), return the resolution to it: the chosen variant and every behavior it shows, each a settled decision.
 
 ---
 
