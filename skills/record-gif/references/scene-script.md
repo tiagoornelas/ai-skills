@@ -17,7 +17,7 @@
 
 ```js
 async page => {
-  const W = 800, H = 600, out = '/abs/path/raw.webm';
+  const W = 800, H = 600, out = '/abs/path/to/scratchpad/raw.webm';
   const t0 = Date.now(), moments = {};
   const mark = name => { moments[name] = (Date.now() - t0) / 1000; };
 
@@ -46,12 +46,12 @@ async page => {
 
 ## 2. Label a Sped-Up Wait
 
-Show the label while the wait lasts and remove it when the wait ends; then speed up exactly that stretch in `make-gif.sh`. The label rides in the video, so no text filter is needed in ffmpeg.
+Show the label while the wait lasts and remove it when the wait ends; then speed up exactly that stretch in `make-gif.sh`. The label says that time runs faster, not by how much, so it stays true whatever speed the edit picks. The label rides in the video, so no text filter is needed in ffmpeg.
 
 ```js
 const label = await page.screencast.showOverlay(
   '<div style="position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:6px;' +
-  'background:rgba(0,0,0,.7);color:#fff;font:600 14px system-ui">⏩ 4×</div>');
+  'background:rgba(0,0,0,.7);color:#fff;font:600 14px system-ui">⏩ sped up</div>');
 mark('wait');
 await page.getByText('Full answer').waitFor({ timeout: 40000 });
 await label.dispose(); mark('full_answer');
@@ -74,7 +74,13 @@ await page.addInitScript(() => {
 
 ## 4. Simulated Backend
 
-Script only what the point needs, keep the frontend real, and match timing to real measurements (a median from logs or metrics) when timing is part of the point.
+Script only what the point needs, keep the frontend real, and match timing to real measurements (a median from logs or metrics) when timing is part of the point. Before `goto`, abort every outside request the stand-in does not answer, so the real frontend never reaches a real service (a token refresh, analytics, a write):
+
+```js
+await page.route(url => !url.href.startsWith('http://127.0.0.1:'), route => route.abort());
+```
+
+Let through any host the page needs only to look right, such as a font host. Register this route first: Playwright runs the most recently registered matching route, so the specific routes below still answer.
 
 - **Whole responses, with a delay**: intercept in the scene, before `goto`:
 
@@ -85,7 +91,7 @@ Script only what the point needs, keep the frontend real, and match timing to re
   });
   ```
 
-- **A stream whose events arrive over time** (server-sent events, chunked text): `route.fulfill` sends the body at once, so serve the frontend build from a small local server that writes each event after its own delay, and point the build's API base at it. Block every other outside request in the scene (`page.route` with `route.abort()`), so nothing real is called.
+- **A stream whose events arrive over time** (server-sent events, chunked text): `route.fulfill` sends the body at once, so serve the frontend build from a small local server that writes each event after its own delay, and point the build's API base at it.
 - Stop the server when the recording is done.
 
 ## 5. Log In by Hand
