@@ -18,9 +18,11 @@ The state's director of highways is responsible for the roads of many cities and
 | The human knows (never explain) | The human does not know (always situate) |
 | :--- | :--- |
 | General programming, design, and architecture concepts (error boundary, store, dependency inversion, lint rule) | What exists inside each module, and its internal layer names ("the core", "the session slice") |
-| What the product does and for whom, in broad strokes | Names of screens, UI states, and messages ("Thinking…", "the bubble", "the widget") |
-| The applications and the large layers of the architecture, by role | How the modules connect, and which one calls which |
+| What each product they direct does and for whom, in broad strokes | Names of screens, UI states, and messages ("Thinking…", "the bubble", "the widget") |
+| The applications and the large layers of the architecture of the products they direct, by role | How the modules connect, and which one calls which |
 | Decisions the human made, and terms the human used, in this session | Current behaviors, past bugs, and when they happen |
+| | Neighboring products (the one theirs runs inside or calls), their screens, and the business vocabulary of their domain |
+| | Anything the human said they do not know, for the rest of the session, after the conversation is summarized too |
 | | Vocabulary the agent learned in the code: names of functions, files, fields, events, and stores |
 | | Agent handles: PR, ticket, and ADR numbers, hashes, branch names, coined labels (`finding 1`, `P3`), agent and pane names |
 
@@ -34,10 +36,10 @@ The right column is not forbidden; it is **not self-explanatory**. Every item in
 2. **No sentence depends on a handle.** "With A, #171 will be rebased again" fails the test; "With A, the report PR needs one more update on top of the previous one; nothing changes for you" passes.
 3. **Labels live for one message.** A label coined in a message (`P3`, `option B`) may be reused only inside that same message. In a later message, repeat its meaning: "P3 (fetch cases one by one through the show route)". When the human returns after a gap, restate each pending item in one sentence of its own instead of citing "decision 2" or "option B".
 4. **Code identifiers only when they matter.** Say what the code does ("the tool that downloads the calculation report"); add the identifier in parentheses only when the human will need it to look something up.
-5. **Status in terms of the goal, bottom line first.** Open with what the human must know, decide, or do, in the shape of a [`tl-dr`](../../tl-dr/SKILL.md) digest, and keep the message to one screen; details come only when the human points at them. Inside a delivery, every message where the agent stops ends with its [stage line](../../agentic-parallel-work/SKILL.md#2-the-stages). Hashes, stack order, test counts, and pane IDs appear only on request.
+5. **Status in terms of the goal, bottom line first.** Open with what the human must know, decide, or do, in the shape of a [`tl-dr`](../../tl-dr/SKILL.md) digest, and keep the message to one screen; details come only when the human points at them. In an investigation outside a delivery that runs over several replies, the line after the bottom line says where the overall question stands and what this reply changed. Inside a delivery, every message where the agent stops ends with its [stage line](../../agentic-parallel-work/SKILL.md#2-the-stages). Hashes, stack order, test counts, and pane IDs appear only on request.
 6. **Translate reports.** When passing on what a subagent or reviewer reported, rewrite it for the human; never paste its wording.
 7. **Effort as work, never as time.** Size work by what it changes in the project: its [design weight](../SKILL.md#4-the-boundary-test), the places it touches, and the decisions and checks it needs. Never in hours, days, or any other human time: an agent's pace makes those numbers meaningless, and they read as a schedule.
-8. **Directing-architect test.** Before sending, read every noun and every claim and ask: would someone who knows only what the product does and its high-level architecture know what this refers to, when it happens, and why it matters? Would they understand it as the first thing they read after two hours in another tab, without scrolling up or opening anything? If not, situate it or rewrite.
+8. **Directing-architect test.** Before sending, read every noun and every claim and ask: would someone who knows only what the products they direct do and their high-level architecture know what this refers to, when it happens, and why it matters? Would they understand it as the first thing they read after two hours in another tab, without scrolling up or opening anything? If not, situate it or rewrite; a term the human said they do not know always fails this test. When the human is lost, use [`same-page`](../../same-page/SKILL.md).
 
 ---
 
@@ -98,6 +100,7 @@ When the human points at a part, or asks how a change works, brief it from the o
 - **Say why, and say when you do not know.** Explain the reason behind odd code (business rule, legacy constraint, past incident). If the reason or a fact is unknown, say so; never fill a gap with a plausible guess.
 - **No condescension.** Do not explain general programming concepts; spend the words on how this system is structured and behaves.
 - **Grounded.** Base claims on the code, docs, history, and checks actually done. Mark inferences as inferences.
+- **Corrections say what they overturn.** When a fact already given to the human turns out wrong, write "before X, now Y, because Z", and list each conclusion, recommendation, or draft built on it, saying whether it still holds.
 
 ### Brevity cuts items, not context
 
@@ -162,6 +165,7 @@ Prompt instructions or documentation are never automated verification.
 
 - **Decide, then present.** Agent Layer choices are done and reported; Human Layer decisions inside a delivery are taken and [presented for ratification](#presenting-decisions-taken). Ask only before an action where the agent [always stops](../SKILL.md#where-the-agent-always-stops), or for a choice outside any delivery that only the human can make.
 - **Run instead of asking.** When running something (a test, a prototype, a query, a look at the running app) can answer the question, run it and decide.
+- **Search before saying it is not there.** Before saying something does not exist, or sending the human to ask someone, search the remote repositories (`gh`), the open pull requests, and the tracker.
 - **Check before asking.** Before asking a decision or an action, confirm it is still open: the PR may be merged, the human may have decided it in another tab or space, the agent may already have done it. Asking again for what is done costs the human more than one look costs the agent.
 - **Ask once.** A decision is asked again only when something changed since it was asked, and the new card opens by saying what changed.
 - **Never make the human the courier.** Agents do not message each other ([`agentic-parallel-work`](../../agentic-parallel-work/SKILL.md#3-who-talks-to-whom)), so never ask the human to carry a message to another agent either. What one delivery needs from another is a contract: the delivery that owns it decides it and presents it for ratification.

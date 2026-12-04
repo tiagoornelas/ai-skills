@@ -5,12 +5,14 @@ description: >-
   AI answer, a linked thread, PR, or document, or pasted text, the bottom line
   up front (what to know, decide, or do) with the one line of context it
   needs, fact kept apart from claim, or a plain statement that nothing
-  requires anything from the user. Read-only; where a delivery stands is
+  requires anything from the user; a question about such a text gets an
+  answer in the same shape. Read-only; where a delivery stands is
   delivery-panel's job, whether it is proven is provide-evidence's, and
   reviewing a change is human-review's. Triggered when the user asks for a
   tl;dr, the gist, a digest, or "what do I need from this", or faces a long
-  text they do not want to read.
-argument-hint: "[link or text; nothing = the last long answer]"
+  text they do not want to read, or asks a question that text alone answers; a
+  user who is lost gets same-page instead.
+argument-hint: "[link, text, or question; nothing = the last long answer]"
 ---
 
 # TL;DR
@@ -19,7 +21,7 @@ The user's attention is the budget. Say what they must know, decide, or do, and 
 
 ## 1. Input
 
-An AI answer (by default, the last long answer in this conversation), a link to a thread, PR, or document, or pasted text. The skill only reads: it never comments, sends, changes a status, or answers for the user. A link the session cannot open is named, and the user is asked for the text. Everything is written in the user's session language, with handles kept only as lookup keys beside what they are.
+An AI answer (by default, the last long answer in this conversation), a link to a thread, PR, or document, or pasted text. A question that one of these alone answers gets a digest: the answer as the bottom line, its context line, and the decisions it opens; the rest only on request. The skill only reads: it never comments, sends, changes a status, or answers for the user. A link the session cannot open is named, and the user is asked for the text. Everything is written in the user's session language, with handles kept only as lookup keys beside what they are.
 
 ## 2. Digest
 

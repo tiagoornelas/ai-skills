@@ -25,7 +25,8 @@ An open question with several defensible answers: a design direction, an approac
 Create a new folder in the operating system's temporary directory, outside any repository, and write `brief.md` there, the same file for every participant; each participant's answer goes to its own `<folder>/<participant>/answer.md`:
 
 - The question, and what a good answer lets the user decide.
-- Every fact a participant needs, since it has none of this conversation: what each handle means, absolute paths of the files to read, constraints, and what is already ruled out.
+- Every fact a participant needs, since it has none of this conversation: what each handle means, absolute paths of the files to read, constraints, and what is already ruled out. Check each fact against its source or mark it "not verified": every participant inherits a wrong premise.
+- The work already in flight on the subject: open pull requests, branches, and issues.
 - The problem, never the caller's own leaning: a brief that hints at an answer gets that answer back.
 - The answer's shape: recommendation first, then reasons, risks, confidence, and what would change its mind.
 - Read-only: participants change no file outside their own answer, and read only `brief.md` and the files it names, never opening other files in this folder.
@@ -55,16 +56,17 @@ Any skill that runs a task in another harness without interaction uses this tabl
 - **Input and time**: close standard input, and bound the run with the time the calling skill sets, as the command tool's timeout or with `timeout <seconds>` where that command exists.
 - **Model and effort**: when the CLI rejects the named model or effort, take the matching entry from its model list (`models` or `--list-models`) and retry once.
 - **Failure**: a run that is not installed, blocked by a sandbox, permission prompt, or missing network access, timed out, or empty has failed; report which of these it was.
+- **Read-only runs** (a headless brainstorm participant; a Herdr tab participant must still write its answer file): Claude Code adds `--tools "Read,Grep,Glob" --add-dir <folder of the files it reads>`, which limits its tools whatever the user's settings allow; Codex is already read-only; Antigravity adds `--sandbox --mode plan`; Cursor has no read-only flag here. For Antigravity and Cursor the prompt also ends with "Write nothing to disk; your final reply is the answer.", and the side-effect check below catches what slips through.
 - **Side effects**: after the run, check that the project's `git status` is unchanged and report any change to the user.
 
 ## 4. Synthesize
 
-Read every answer, then write in the user's session language, bottom line first:
+Read every answer, then write in the user's session language, bottom line first, translating the participants' code vocabulary per [Translate reports](../ai-assisted-software-development/references/human-facing-communication.md#2-naming-rules):
 
 - **Recommendation**, with the reason, and the one condition that would change it.
 - **Convergences**: points two or more participants reached on their own. Agreement is a signal, not proof: the models share much of their training.
 - **Divergences**: who holds what, and what would settle each one: a fact to check (check it when cheap) or the user's choice (a decision card).
-- **Unique ideas** worth keeping, each with its participant.
+- **Unique ideas** that change the recommendation or open a decision, each with its participant; drop the rest.
 - **Participants**: who answered, who failed, and the folder with the answer files.
 
 A claim that drives the recommendation is verified first, or marked as not verified. A second round runs only when the user asks: a new brief built from the open divergences, still without anyone's answers.
