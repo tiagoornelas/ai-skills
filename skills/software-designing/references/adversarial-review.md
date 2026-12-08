@@ -39,9 +39,11 @@ load the references the lenses link when they apply.
    would choose, considering the whole system, not only the files named above.
 2. Open the proposal: <absolute path to the proposal file>.
 3. Attack it:
-   - Scope: is there a simpler design at a broader scope (changing a
-     neighboring module, a contract, or the decomposition) that the proposal
-     avoided by staying local?
+   - Scope, both ways: is there a simpler design at a broader scope
+     (changing a neighboring module, a contract, or the decomposition) that
+     the proposal avoided by staying local? Which decisions the human said
+     they are not confident about does it settle although the goal does not
+     need them now, and which deferred decisions does the goal need now?
    - Your direction: where it differs from the proposal, which is better on
      the rubric, and why?
    - Lenses and red flags the proposal fails.

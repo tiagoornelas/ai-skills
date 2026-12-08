@@ -9,7 +9,7 @@
 - When establishing or reviewing **dependency direction** between modules.
 - When business logic requires external capabilities (databases, message queues, HTTP endpoints, system clocks, third-party APIs).
 - When architecting system boundaries and separating core domain logic from infrastructure plumbing.
-- Under pressure to commit prematurely to database engines, frameworks, or cloud topologies.
+- Under pressure to commit prematurely to database engines, frameworks, or cloud topologies, or to a choice the human is not confident about.
 
 ---
 
@@ -56,7 +56,14 @@ PostgresPersistence ──implements──┘
 
 ### Deferring Decisions
 
-- With ports established, technical decisions (database engine, framework, cloud vendor, service boundaries) can be **deferred** until sufficient operational data exists. Development begins with the simplest lightweight implementation that satisfies the contract.
+- With ports established, a choice can be **deferred**: a technical one (database engine, framework, cloud vendor, service boundaries) until operational data exists, or one the human is not confident about (where a record goes, which vendor or rule applies) until they are. Defer only a choice costly to reverse once the rest is built on it; a cheap one, or one a run or the official documentation can answer, is decided now.
+- A deferral holds only when all of these hold; otherwise the choice is needed now:
+  - **The goal works end to end meanwhile**: state what users get while the adapter is provisional (for example, every record durable and retrievable by a named person), usable and lawful from go-live.
+  - **The provisional adapter relaxes only the choice, never a guarantee**: it fulfills the whole contract, and security, personal data, retention, durability, idempotency, and legal obligations hold as for the definitive one.
+  - **The contract already carries what any plausible definitive choice needs from the rest** (data captured at entry, consent, identifiers), so the parts built as definitive stay definitive.
+  - **The reopen condition is observable**: a date, a volume, or a named person's decision, never "when we know more".
+- A port over a deferred choice is a genuine policy/detail boundary (Section 6): the provisional adapter and the test double already implement it.
+- The deferral is a provisional `!` item of the [change card](../../ai-assisted-software-development/references/change-card.md), presented with its reopen condition and follow-up task; the adapter's name marks it, per [naming.md](../../coding/references/naming.md).
 - Infrastructure decisions made prematurely before understanding use cases contaminate domain models and incur heavy downstream costs.
 
 ---

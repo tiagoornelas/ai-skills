@@ -196,6 +196,8 @@ A Human Layer decision the agent took inside a delivery ([decided by the agent, 
 ⚖️ <what the agent decided, in system terms> · <why, naming the principle or the evidence; "low confidence" when the evidence is thin> · <cost to reverse after merge>
 ```
 
+A provisional `!` item's line also carries its reopen condition and the follow-up task proposed through [`report-work`](../../report-work/SKILL.md), ratified together; a declined task leaves the deferral standing on its reopen condition alone, as recorded in the PR's Decisions.
+
 The options not taken stay out. When the human points at a decision, give its context, the options weighed, and the evidence, per [Explaining a change](#explaining-a-change).
 
 ### Several decisions
