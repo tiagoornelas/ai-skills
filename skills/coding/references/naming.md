@@ -23,6 +23,7 @@
 - **Problem and solution domain**: use business domain terms for business logic, and standard computer science terminology (`queue`, `visitor`, `cache`) for technical infrastructure.
 - **Meaningful context without redundancy**: `state` alone is ambiguous; inside an `Address` entity, `state` is clear. Do not prefix every variable with the enclosing module or project name.
 - **Grammatical form**: classes and types are nouns; functions are verbs; booleans are predicates (`isActive`, `hasItems`).
+- **Provisional adapters**: an implementation the design made provisional behind a port ([deferring decisions](../../software-designing/references/dependency-direction.md#deferring-decisions)) starts its name with `Provisional` (`ProvisionalFileInvoiceStore`), so a search finds every one and a reader sees it is temporary without a comment; the definitive adapter replaces and deletes it.
 
 Repository conventions (prefixes, casing, naming language) take precedence over these rules.
 
