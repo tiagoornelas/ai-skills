@@ -8,7 +8,9 @@ description: >-
   condition, or stop). Use when defining what to build, prioritizing open
   work, challenging a costly capability, or assessing whether a smaller or
   different solution better serves the objective, including when a design
-  keeps returning decisions the user is not confident enough to settle.
+  keeps returning decisions the user is not confident enough to settle
+  (software-designing isolates those behind a port; this skill weighs
+  whether they are worth doing now).
 argument-hint: "[idea, plan, task, PR, or scope question]"
 ---
 
