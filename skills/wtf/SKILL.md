@@ -1,5 +1,5 @@
 ---
-name: same-page
+name: wtf
 description: >-
   Puts the user and the agent on the same page: starting from what the user
   already knows, explains only the steps between that and the decision or
@@ -12,7 +12,7 @@ description: >-
 argument-hint: "[what to understand; by default the decision or question at hand]"
 ---
 
-# Same Page
+# WTF
 
 The user directs; the agent knows the details. This skill moves the user from what they already know to what the decision at hand needs, in the fewest turns, so they can follow the agent's reasoning and decide. Every sentence moves them one step closer to that, or it is cut.
 

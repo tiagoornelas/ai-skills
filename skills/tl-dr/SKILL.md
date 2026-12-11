@@ -11,7 +11,7 @@ description: >-
   reviewing a change is human-review's. Triggered when the user asks for a
   tl;dr, the gist, a digest, or "what do I need from this", or faces a long
   text they do not want to read, or asks a question that text alone answers; a
-  user who is lost gets same-page instead.
+  user who is lost gets wtf instead.
 argument-hint: "[link, text, or question; nothing = the last long answer]"
 ---
 
