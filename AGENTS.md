@@ -19,7 +19,7 @@ This repository centralizes:
 
 - **Single Source of Truth (SSOT)**: each rule lives in exactly one place. Working rules live in [`global/AGENTS.md`](global/AGENTS.md); rules shared across skills live in a skill reference and are linked via relative paths (e.g., `../ai-assisted-software-development/references/`). Harness-specific files (`CLAUDE.md`, `GEMINI.md`) point to the primary file via symlinks.
 - **Harness Agnosticism**: instructions and skills are portable, avoiding hard dependencies on a single engine when direct equivalents exist (e.g., subagent tooling).
-- **Self-contained Skills**: a skill never depends on this `AGENTS.md` nor on repository paths (`skills/...`); when installed globally, it runs in another project's directory. Links between skills are relative to the skills folder (`../<skill>/`).
+- **Self-contained Skills**: a skill depends only on skills of this repository, never on one installed from elsewhere, on this `AGENTS.md`, or on repository paths (`skills/...`); when installed globally, it runs in another project's directory. Links between skills are relative to the skills folder (`../<skill>/`). A command-line tool a skill drives is listed in the README's [External Tools](README.md#-external-tools), and the skill reads the documentation that ships with the tool, not a separately installed skill for it.
 - **Global instructions reference skills by name**, not by path: the file is installed in different locations across harnesses.
 - **Language Standard**: all permanent assets (skills, scripts, documentation, commits) are strictly authored in English; see [`docs/rules/language.md`](docs/rules/language.md). Agents interact in the user's session language.
 
