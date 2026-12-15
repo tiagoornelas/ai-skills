@@ -14,7 +14,7 @@ argument-hint: "[URL or flow to test, and 'headed' to watch it]"
 
 # Browser Test
 
-Drives a browser with `playwright-cli` to answer one question: does this page behave as expected? This skill owns the policy (mode, session, artifacts, safety); the CLI's own skill owns the syntax.
+Drives a browser with `playwright-cli` to answer one question: does this page behave as expected? This skill owns the policy (mode, session, artifacts, safety); the documentation bundled with the CLI owns the syntax.
 
 ## 1. Preconditions
 
@@ -25,7 +25,7 @@ Drives a browser with `playwright-cli` to answer one question: does this page be
   playwright-cli install-browser chromium
   ```
 
-- Treat the installed CLI as the syntax authority: load the official `playwright-cli` skill unless already in context. When the harness does not list it, read the `SKILL.md` whose path `playwright-cli --help` prints on its `Agent skill:` line.
+- Treat the installed CLI as the syntax authority: read the `SKILL.md` whose path `playwright-cli --help` prints on its `Agent skill:` line, relative to the directory the command ran in.
 - If `open` fails because the browser executable is not found, propose `playwright-cli install-browser chromium` and run it only with the user's approval.
 - When the target is a local app, drive an instance the user named for the test or one you start the way the project documents; any other running instance counts as in use. Ready means usable, not a process that answers: migrations and seed data done, the page you need loads.
 - Before driving it, check the instance is worth driving: the build or version you mean to test, a port your session started or the user named, and a valid login. Never drive an instance in use; start your own when the project allows a second one, or ask.
