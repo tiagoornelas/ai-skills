@@ -200,6 +200,36 @@ else
   echo "  ✗ --all failed to create directories for all harnesses" >&2; exit 1
 fi
 
+echo "Test 8: Setup keeps a link that points to another repository and replaces one to another checkout of this one..."
+OTHER_REPO="$TEST_TMP/other-repo"
+OTHER_CHECKOUT="$TEST_TMP/other-checkout"
+mkdir -p "$OTHER_REPO/skills/work/commit" "$OTHER_CHECKOUT/skills/coding" "$OTHER_CHECKOUT/scripts"
+touch "$OTHER_CHECKOUT/scripts/setup-global.sh"
+ln -sfn "$OTHER_REPO/skills/work/commit" "$HOME/.cursor/skills/commit"
+ln -sfn "$OTHER_CHECKOUT/skills/coding" "$HOME/.cursor/skills/coding"
+ln -sfn "$TEST_TMP/deleted-repo/skills/testing" "$HOME/.cursor/skills/testing"
+PATH=/usr/bin:/bin "$SCRIPT_DIR/setup-global.sh" --skills-only > "$TEST_TMP/setup-foreign.log" 2>&1
+
+if [ "$(readlink "$HOME/.cursor/skills/commit")" = "$OTHER_REPO/skills/work/commit" ] &&
+  grep -qF "$OTHER_REPO/skills/work/commit" "$TEST_TMP/setup-foreign.log"; then
+  echo "  ✓ The other repository's link kept and reported"
+else
+  echo "  ✗ Setup replaced another repository's link or did not report it" >&2; exit 1
+fi
+
+if [ "$(readlink "$HOME/.claude/skills/commit")" = "$REPO_ROOT/skills/commit" ]; then
+  echo "  ✓ The same skill still linked in the harness where its name is free"
+else
+  echo "  ✗ A link kept in one harness blocked the skill in another" >&2; exit 1
+fi
+
+if [ "$(readlink "$HOME/.cursor/skills/coding")" = "$REPO_ROOT/skills/coding" ] &&
+  [ "$(readlink "$HOME/.cursor/skills/testing")" = "$REPO_ROOT/skills/testing" ]; then
+  echo "  ✓ Links to another checkout of this repository and broken links replaced"
+else
+  echo "  ✗ Setup kept a link to another checkout of this repository or a broken link" >&2; exit 1
+fi
+
 export HOME="$ORIG_HOME"
 echo ""
 echo "✅ All tests passed successfully!"
