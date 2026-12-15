@@ -95,6 +95,7 @@ done
 echo ""
 echo "🔗 Linking skills from ai-skills/skills/..."
 
+found=0
 count=0
 for skill_path in "$SKILLS_DIR"/*; do
   [ -e "$skill_path" ] || continue
@@ -107,10 +108,20 @@ for skill_path in "$SKILLS_DIR"/*; do
 
   if [ -d "$skill_path" ]; then
     echo "  -> Linking skill: $skill_name"
+    found=$((found + 1))
+    linked="no"
     for target in "${ACTIVE_SKILL_DIRS[@]}"; do
-      safe_link "$skill_path" "${target#*:}/$skill_name" "${target%%:*}"
+      link="${target#*:}/$skill_name"
+      if is_link_to_another_repository "$link"; then
+        echo "     [kept] $link points to another repository: $(readlink "$link")"
+        continue
+      fi
+      safe_link "$skill_path" "$link" "${target%%:*}"
+      linked="yes"
     done
-    count=$((count + 1))
+    if [ "$linked" = "yes" ]; then
+      count=$((count + 1))
+    fi
   fi
 done
 
@@ -119,7 +130,7 @@ for target in "${ACTIVE_SKILL_DIRS[@]}"; do
   prune_dangling_links "${target#*:}" "$SKILLS_DIR"
 done
 
-if [ "$count" -eq 0 ]; then
+if [ "$found" -eq 0 ]; then
   echo "  (No skills found in $SKILLS_DIR yet. When adding new skill folders, run this script again to link them automatically)."
 else
   echo "  ✓ Successfully linked $count skill(s)!"

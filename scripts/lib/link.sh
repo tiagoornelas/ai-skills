@@ -74,6 +74,13 @@ safe_link() {
   ln -sfn "$src" "$dest"
 }
 
+is_link_to_another_repository() {
+  local link="$1" checkout
+  [ -L "$link" ] && [ -e "$link" ] || return 1
+  checkout="$(cd -P "$link" 2>/dev/null && cd ../.. && pwd)" || return 0
+  [ ! -e "$checkout/scripts/setup-global.sh" ]
+}
+
 # prune_dangling_links <directory> <source-prefix>
 # Removes broken symlinks pointing to <source-prefix>
 # (e.g., skills removed or renamed in the repository).
