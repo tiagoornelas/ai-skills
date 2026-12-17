@@ -36,6 +36,8 @@ Always pass `--json` to inspection and manipulation commands for deterministic m
 | List folders and hierarchy | `roostr folder list` |
 | Check background scheduler daemon status | `roostr daemon status` |
 
+For a `background` job, `success` in `roostr history` means that the process was dispatched, not that it finished well. Confirm the result in its log, named in `details` and kept in `~/.local/state/roostr/logs/`, or in what the job changes.
+
 Parse IDs, schedules, harnesses, and target configurations directly from JSON output.
 
 ## 3. Creating and Managing Routines
@@ -92,7 +94,7 @@ Execute a routine immediately without waiting for its scheduled time:
 Agents acting as coordinators or reviewers ([`improve-skills`](../improve-skills/SKILL.md), [`improve-tests`](../improve-tests/SKILL.md), [`improve-product`](../improve-product/SKILL.md)):
 - **Proposing routines**: When a repetitive workflow, morning triage, daily health check, or one-time follow-up (delayed verification, scheduled reminder) is identified, propose creating a Roostr job rather than relying on manual triggering.
 - **Specifying prompt & skills**: Scheduled prompts can invoke skills directly (e.g., `/improve-architecture ...`, `/human-review ...`).
-- **Human approval**: Never create or modify persistent scheduled jobs without presenting the routine (name, schedule, harness, target workspace, and prompt) to the user for explicit approval.
+- **Human approval**: Never create or modify persistent scheduled jobs without presenting the routine (name, schedule, harness, target workspace, prompt, and, when it recurs and runs a model, its consumption) to the user for explicit approval. Consumption is the measured duration and cost of one run and the total of the new schedule, from the job's own records or, without them, from one run the user agrees to. Weigh it in what limits the user: the quota of a plan, or money when they pay per use.
 
 ---
 
@@ -103,4 +105,4 @@ Agents acting as coordinators or reviewers ([`improve-skills`](../improve-skills
 - [ ] Routine targets (`herdr`, `terminal`, `background`) and harness parameters match the user's environment and setup.
 - [ ] Scheduled prompts use clear, self-contained instructions or skill invocations.
 - [ ] No persistent job was created, modified, or deleted without the user's approval.
-- [ ] Successful creation, status change, or run execution was verified via `roostr job show`, `roostr job list`, or `roostr history`.
+- [ ] Successful creation, status change, or run execution was verified via `roostr job show`, `roostr job list`, or `roostr history`, and the result of a `background` run in its log or in what it changed.
