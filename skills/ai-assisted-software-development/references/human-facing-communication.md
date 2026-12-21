@@ -163,11 +163,11 @@ Prompt instructions or documentation are never automated verification.
 
 ### Ask less
 
-- **Decide, then present.** Agent Layer choices are done and reported; Human Layer decisions inside a delivery are taken and [presented for ratification](#presenting-decisions-taken). Ask only before an action where the agent [always stops](../SKILL.md#where-the-agent-always-stops), or for a choice outside any delivery that only the human can make.
+- **Decide, then present.** Agent Layer choices are done and reported; Human Layer decisions inside a delivery, the closing of its plan included, are taken and [presented for ratification](#presenting-decisions-taken), even when the human asks for every decision they have to make. Ask only for an [authorization](#authorizations) before an action where the agent [always stops](../SKILL.md#where-the-agent-always-stops), or with a [card](#every-decision-fully-explained) for a choice only the human can make: one that depends on people or facts only the human can reach (another person's time, a policy another team owns), or that reverses a decision the human already made. Any other choice, including one whose effect a later approval already gates (each merge, a ticket shown before it is created), is the agent's to take.
 - **Run instead of asking.** When running something (a test, a prototype, a query, a look at the running app) can answer the question, run it and decide.
 - **Search before saying it is not there.** Before saying something does not exist, or sending the human to ask someone, search the remote repositories (`gh`), the open pull requests, and the tracker.
 - **Check before asking.** Before asking a decision or an action, confirm it is still open: the PR may be merged, the human may have decided it in another tab or space, the agent may already have done it. Asking again for what is done costs the human more than one look costs the agent.
-- **Ask once.** A decision is asked again only when something changed since it was asked, and the new card opens by saying what changed.
+- **Ask once.** A decision is asked again only when something changed since it was asked. A recommendation that reverses the human's earlier decision is asked before building, never left for ratification. Either card opens with the earlier decision and what changed.
 - **Never make the human the courier.** Agents do not message each other ([`agentic-parallel-work`](../../agentic-parallel-work/SKILL.md#3-who-talks-to-whom)), so never ask the human to carry a message to another agent either. What one delivery needs from another is a contract: the delivery that owns it decides it and presents it for ratification.
 - **Never park a question at the end of a status report.** A decision opens the message or gets its own message.
 
@@ -178,7 +178,7 @@ Several decisions may share a message. What matters is that each one is explaine
 ```markdown
 ⚖️ **Decision: <the question in one line, in system terms>**
 
-- **Why it is yours:** <one line: the action that leaves the branch, or why only the human can choose> · <easy: reversible, low cost of a wrong answer | hard: costly or impossible to undo>
+- **Why it is yours:** <one line: the people or facts only the human can reach, or the earlier decision it reverses> · <easy: reversible, low cost of a wrong answer | hard: costly or impossible to undo>
 - **Context:** where this sits in the product, what happens today, and what changed that requires a choice (1–3 sentences, no bare handles).
 - **Options:** for each, what changes in the system or for users, what it costs, what it commits the system to, and its one-line [weight ruler](change-card.md#the-weight-ruler).
 - **Recommendation:** <option>, because <reason in the human's terms>.
@@ -188,9 +188,20 @@ Several decisions may share a message. What matters is that each one is explaine
 
 A table of options is fine inside the card when there are three or more options or several criteria.
 
+### Authorizations
+
+An action where the agent [always stops](../SKILL.md#where-the-agent-always-stops) is asked as one yes or no that states its exact scope, with no options: asking later or not doing it is the human's answer, never a choice on the card.
+
+```markdown
+⚖️ **Authorization: <the action and its target, in one line>**
+
+- **Scope:** <system or project, resources, period> · <read-only, or what it writes> · <what stays untouched>
+- **Why:** <what it unblocks or proves>
+```
+
 ### Presenting decisions taken
 
-A Human Layer decision the agent took inside a delivery ([decided by the agent, ratified at delivery](../SKILL.md#decided-by-the-agent-ratified-at-delivery)) is not asked: it is one line of the [delivery report](#3-the-delivery-report), one per `?` and `!` item of the change card, ordered by cost to reverse, tier 3 first:
+A Human Layer decision the agent took inside a delivery ([decided by the agent, ratified at delivery](../SKILL.md#decided-by-the-agent-ratified-at-delivery)) is not asked: it is one line, ordered by cost to reverse, tier 3 first; in the [delivery report](#3-the-delivery-report), one per `?` and `!` item of the change card, and in a message that closes a plan, one per choice the agent settled:
 
 ```markdown
 ⚖️ <what the agent decided, in system terms> · <why, naming the principle or the evidence; "low confidence" when the evidence is thin> · <cost to reverse after merge>
@@ -202,7 +213,23 @@ The options not taken stay out. When the human points at a decision, give its co
 
 ### Several decisions
 
-- Open with a short list of the decisions in the message, one line each, so the human sees the whole set before the details. Order questions by what each one unblocks, and decisions to ratify by cost to reverse. A change card's `?` and `!` items are that list.
+- A message that brings the human several items outside the delivery report (closing a plan, answering "what do I have to decide") opens with the split in one line, then numbers the items in three blocks, and closes on one question that names each decision and each action with its target, so one reply settles them all:
+
+  ```markdown
+  <one line: how many the agent settled, how many need the human>
+
+  ⚖️ Decisions
+  <one card per decision, numbered, ordered by what each unblocks>
+
+  ⚖️ Authorizations
+  <one authorization per action, numbered>
+
+  Decided by me, to ratify at delivery
+  <one decision-taken line each, ordered by cost to reverse>
+
+  ⚖️ <one question naming each numbered decision, and each action with its target>
+  <the stage line, inside a delivery>
+  ```
 - When one decision depends on another, say so and condition it explicitly ("if you choose A above, then..."), with a recommendation for each branch that matters.
 - Never trade explanation for count: if a message cannot explain every decision properly, explain fewer and list the rest as coming next.
 - One subject is one card with one owner, even across deliveries: whoever finds the same question already open elsewhere (another delivery's PR or issue) refers to that card instead of opening another.
