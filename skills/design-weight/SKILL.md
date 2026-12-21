@@ -8,7 +8,9 @@ description: >-
   exists, before anything is built. Triggered when the user asks how big a
   change is, whether it fits the current architecture, whether it knocks
   down a wall or pivots the architecture, or for a solution of a weight they
-  describe in their own words ("something light", "even if it is heavy").
+  describe in their own words ("something light", "even if it is heavy");
+  and before the agent itself proposes a change or task above local weight
+  (a new mechanism, a contract, or another team's work).
 argument-hint: "[proposal or change to weigh — by default the last one discussed]"
 ---
 

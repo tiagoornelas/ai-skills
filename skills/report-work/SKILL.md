@@ -63,6 +63,7 @@ Before drafting, clarify:
 - **One task = one verifiable outcome** that makes standalone sense to whoever reads it in the issue tracker. Slice by **delivered capability**, not by file, layer, or commit.
 - Minor commits for the same outcome merge into one task; a commit delivering two distinct capabilities splits into two tasks.
 - **Unfinished work discovered during implementation** (technical debt, discovered bug, next step) becomes a task with *To Do* status: this is the primary value of doing work before reporting.
+- **Work the agent proposes on its own**, beyond what was done and what the user asked for, is marked as the agent's proposal, and the premise in its context is verified in the code, docs, or history before it becomes a title.
 - Do not create tasks for mechanical hygiene without standalone value (linting, variable renames) unless requested. That belongs inside the task that motivated it.
 
 ### Step 5: Structure Hierarchy and Relationships (When Meaningful)

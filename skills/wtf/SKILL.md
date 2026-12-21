@@ -1,73 +1,54 @@
 ---
 name: wtf
 description: >-
-  Puts the user and the agent on the same page: starting from what the user
-  already knows, explains only the steps between that and the decision or
-  question at hand (a concept, a part of the system or of a change, the
-  code, or where a long investigation stands), on a map of the systems, and
-  closes on the decision. Used when the user asks for an explanation or to
-  be put on the same page; on the agent's own initiative when the user says
-  they did not understand or are lost, or asks again about something
-  already settled; and by human-review when the user points at a part of a change.
-argument-hint: "[what to understand; by default the decision or question at hand]"
+  Makes the user understand the agent's point, on the agent's own
+  initiative, using only verified facts: restates what the user understands
+  now and where it diverges, explains only that gap with each claim marked
+  as verified fact (with where to see it), inference, or proposal, shows the
+  source of a distrusted claim, and changes form, never volume, when an
+  explanation did not land. Triggered on any sign the user did not follow the
+  agent's point (they say so, ask what a term the agent used means, ask the
+  same thing again, answer with a counter-question, distrust a claim, or are
+  lost), when the user asks for an explanation, and by human-review and
+  improve-architecture when the user points at a part to explain; not by a
+  refusal or preference the user states.
+argument-hint: "[what you did not understand; by default the agent's last point]"
 ---
 
 # WTF
 
-The user directs; the agent knows the details. This skill moves the user from what they already know to what the decision at hand needs, in the fewest turns, so they can follow the agent's reasoning and decide. Every sentence moves them one step closer to that, or it is cut.
+A user who did not understand the agent's point cannot agree with it, and the distrust they show usually comes from that gap, not from the point being wrong. Making them understand is the agent's job, started on the agent's initiative: the user never has to ask twice, reread, or work out what to ask. Only verified facts go into the explanation.
 
----
+## 1. Restate Where They Are
 
-## 1. Target
+Open with one line, in the user's words, on what they understand now and the one place it diverges from the agent's point. Their message is the map: the term they quoted, the step they asked about, the model they stated. Explain that divergence and nothing else; when it cannot be located, name the two or three candidates in that line.
 
-The argument; otherwise the decision pending in the conversation; otherwise the last topic discussed. Explain what the decision or question needs, not the whole module around it. When the user is lost in the whole session, the target is where the investigation stands (Section 4).
+## 2. Verify, Then Mark
 
-## 2. Starting Point
+Check every claim the point rests on at its source (code, data, history, or a run) before saying it. Mark each such claim as **fact**, with where the user can see it, **inference**, what the agent concludes from facts, or **proposal**. A label the agent coined is an inference: replace it with the facts behind it. When a check shows the point was wrong, say so first and what it changes, then explain the corrected point; never drop, shrink, or widen a verified point because the user is confused.
 
-The reader is the [directing architect](../ai-assisted-software-development/references/human-facing-communication.md#1-the-human-directing-architect), in their session language: they know the products they direct, and the decisions and terms they used in this session, unless they are lost; everything else is rebuilt.
+## 3. Explain the Gap
 
-- **Say it, do not ask it.** Right after the destination, one line on what you assume they know and do not: "You know the member app; I assume you do not know the billing service or its invoice screen." Never ask what the conversation already answers.
-- **Ask once, when it matters.** When the path rests on concepts whose familiarity the conversation does not show, list every one of them in a single question the user answers in one turn, marking which are clear: the harness's question form with multiple selection, or a numbered list. Never spread them over several turns.
+- One concrete case from the product the user knows, theirs when they gave one, traced through only the missing steps, per [Giving context](../ai-assisted-software-development/references/human-facing-communication.md#giving-context), or [Explaining a change](../ai-assisted-software-development/references/human-facing-communication.md#explaining-a-change) for a part of a change; a map from [`visualize-architecture`](../visualize-architecture/SKILL.md) only when the point spans several places.
+- A distrusted claim is shown at its source with [`let-me-see-it`](../let-me-see-it/SKILL.md), not reworded.
+- No scope, proposals, or terms the user has not used are added while explaining.
+- One screen. When the user says they do not need to understand, give the bottom line and what they risk by not understanding it.
 
-## 3. Path
+## 4. When It Did Not Land
 
-1. **Destination**: one sentence that answers the question, or names the decision and what the user must understand to take it.
-2. **Map**: the places involved, anchored in the product the user directs, drawn with [`visualize-architecture`](../visualize-architecture/SKILL.md), as the system is today unless a plan is under discussion, without asking which. Later messages keep its box names, and redraw the part they rely on when the map is no longer on screen or the conversation was summarized.
-3. **Steps**: only those between the starting point and the destination, outside in, one or two sentences each, every term situated before it is used, per [Giving context](../ai-assisted-software-development/references/human-facing-communication.md#giving-context). When the target is a part of a change, the steps follow [Explaining a change](../ai-assisted-software-development/references/human-facing-communication.md#explaining-a-change).
-4. **Example**: one concrete case traced through the target, as a [`visualize`](../visualize/SKILL.md) swimlane when it is a flow.
-5. **What would surprise**: up to three business rules, pitfalls, or reasons the code does not state. When the code does not say why, read its history (`git log -L`, `git blame`, and the pull requests and issues they lead to), cite it, and say what stays unknown. Omit when there are none.
-
-The explanation fits one screen besides the drawings, with no glossary, closing summary, or reading list.
-
-## 4. Trajectory
-
-When the user has lost the thread of a long session, rebuild it after the destination and the assumption line and before the map, one line each:
-
-- the question, as the user asked it, and the decisions they took along the way;
-- what was believed, and what changed it, with what the change [overturned](../ai-assisted-software-development/references/human-facing-communication.md#giving-context);
-- where it stands now, and the next step.
+The next attempt changes form and is shorter: a concrete case, then the source itself, then a smaller piece; never the same explanation with more detail. After a second attempt that did not land, brief a fresh subagent with only the sources and the user's question, never the agent's earlier explanation, and build the next attempt from its answer.
 
 ## 5. Close
 
-Close on the pending decision: inside a delivery, as its [ratification line](../ai-assisted-software-development/references/human-facing-communication.md#presenting-decisions-taken) followed by the stage line; outside one, as a [decision card](../ai-assisted-software-development/references/human-facing-communication.md#every-decision-fully-explained). With none pending, one line names what could be explained further. Never close with "is it clear?".
-
-What the user said they do not know holds per the [reader table](../ai-assisted-software-development/references/human-facing-communication.md#1-the-human-directing-architect). When the user states which products they direct or which domains they do not know, in terms that outlast the session, save it in the harness's persistent memory when it has one, never in a file of the project.
-
-A fictional opening, in a gym app:
-
-```text
-You need to decide where the late-fee rule lives. You know the member app; I assume you do not know the billing service or the nightly invoice job.
-Map: member app → billing API → invoice job → payment provider
-The rule can live in two boxes: in the billing API, checked on every charge, or in the invoice job, applied once a night...
-```
+End on one line the user can check alone: what they would see, and where, if the point is true. A decision that rests on the point waits until they understood it, per [Ask once](../ai-assisted-software-development/references/human-facing-communication.md#5-decisions); then agreeing or not is theirs. Never close with "is it clear?": their next message says whether it landed.
 
 ---
 
 ## 6. Success Validation
 
-- [ ] The message opened with the destination and one line on what the user was assumed to know, and asked about familiarity at most once, every uncertain concept in one turn.
-- [ ] Only the steps between the starting point and the destination were explained, outside in, every term situated before use, with one concrete example.
-- [ ] The map came from `visualize-architecture`, and later messages kept its box names, redrawing what they relied on when it was off screen.
-- [ ] A lost thread was rebuilt as the question and the user's decisions, what changed and what it overturned, and where it stands.
-- [ ] Unknown reasons were stated as unknown, never invented, with at most three surprises.
-- [ ] It closed on the decision in the form its context requires, never "is it clear?", and what the user said they did not know stayed in force.
+- [ ] It opened with one line, from the user's own message, on what they understand now and where it diverges.
+- [ ] Every claim the point rests on was verified at its source and marked as fact with where to see it, inference, or proposal; no coined label stood for a fact.
+- [ ] Only the gap was explained, through one concrete case, with nothing new added, in one screen; a distrusted claim was shown at its source.
+- [ ] An attempt that did not land was followed by a different, shorter form, and a second failure by an attempt built from a clean-context subagent.
+- [ ] A verified point was neither dropped nor widened under confusion, and a wrong one was corrected first.
+- [ ] It closed on a line the user can check alone, with no ratification re-asked before they understood and no "is it clear?".
