@@ -40,7 +40,7 @@ The human is the **human directing architect**: the owner of this layer's decisi
 
 ### Where the Agent Always Stops
 
-A decision costs nothing to change before merge; an action whose effect leaves the branch does, and so does work past a limit the user set. Before any of these, the agent stops and asks with a [decision card](references/human-facing-communication.md#every-decision-fully-explained), and an approval covers only the action it named:
+A decision costs nothing to change before merge; an action whose effect leaves the branch does, and so does work past a limit the user set. Before any of these, the agent stops and asks: an action as an [authorization](references/human-facing-communication.md#authorizations) that states its exact scope, work past a limit with the message its skill gives. An approval covers only the action it named:
 
 - merging, deploying, or publishing (packages, releases, artifacts);
 - writing to shared or production data, including running a migration against a database that is not disposable (moving an existing non-epic task's status with [`report-work`](../report-work/SKILL.md) is not one: it is done and reported);
@@ -133,7 +133,7 @@ Before a delivery is presented or its PR opened, check that the objective, the a
 ## 7. Success Validation
 
 - [ ] Every Human Layer decision the agent took was classified by both questions of the boundary test, recorded with its reason and evidence, and presented at delivery for ratification, tier 3 first; nothing merged before the human ratified or changed it.
-- [ ] The agent stopped mid-delivery only before an action whose effect leaves the branch, asking with a decision card.
+- [ ] The agent stopped mid-delivery only to ask a scoped authorization before an action whose effect leaves the branch, or a card for a choice only the human can make.
 - [ ] Every split plan and delivery carried its [change card](references/change-card.md), and every delivery its six-line [evidence dossier](../provide-evidence/references/evidence-dossier.md), with lines (c)–(f) attested by an independent reviewer.
 - [ ] Objective and acceptance criteria were in the issue (or, without one, the conversation); decisions and their ratification were in the issue or the conversation; no PR description, registry, or status file served as their source.
 - [ ] No local or unversioned paths were exposed in shared artifacts.
