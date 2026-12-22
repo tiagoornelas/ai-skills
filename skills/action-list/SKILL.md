@@ -27,7 +27,7 @@ Each line is short enough to scan and complete enough to act on without asking. 
 
 ## 2. Write
 
-The message holds, in this order:
+Every word of the message, the ruler's labels, the legend, and the divider included, is in the user's session language. It holds, in this order:
 
 1. **The goal** in one line, with the total of actions and the number of the stop.
 2. **The ruler**, in a text block: a bar 48 characters wide, filled with `█` up to the stop in proportion to the number of actions and `░` after it. The scale above it numbers the first action, the stop, and the last; when the stop is the first action, its number goes at the stop and the left edge has none, and a one-action list shows a single number. Below it, a bracket under each stretch says who acts there, and `▲` at the stop says what is handed over or awaited. A label wider than its stretch goes on a line below, never stretching the bar. No emojis here: they break the alignment.
