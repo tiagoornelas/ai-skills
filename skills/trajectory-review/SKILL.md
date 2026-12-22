@@ -1,15 +1,16 @@
 ---
 name: trajectory-review
 description: >-
-  Audits an AI agent session's execution trajectory—either mid-session when
-  distrusting ongoing work or post-mortem—by extracting deterministic telemetry
-  from the transcript and delegating a read-only review to a fresh clean-context
-  subagent. Evaluates reliability, context drift, verification gaps, lucky
-  passes, tool loops, and root causes across four axes (agent/model,
-  prompts/skills, environment/tools, and human steering), handing off prompt
-  improvements to improve-skills without editing files. Triggered when the user
-  asks to review or audit a session trajectory, check whether an ongoing session
-  is still trustworthy, or diagnose why a session went off track.
+  Audits how an AI agent session ran, usually after it ended, by extracting
+  deterministic telemetry from the transcript and delegating a read-only
+  review to a fresh clean-context subagent. Evaluates reliability, context
+  drift, verification gaps, lucky passes, tool loops, and root causes across
+  four axes (agent/model, prompts/skills, environment/tools, and human
+  steering), handing off prompt improvements to improve-skills without editing
+  files. Triggered when the user asks to review or audit a session trajectory
+  or diagnose why a session went off track, and by i-dont-trust-you as its
+  check of how a live session ran. A user who lost confidence in ongoing work
+  gets i-dont-trust-you instead.
 argument-hint: "[session-id or transcript path] [mid-session|post-mortem]"
 ---
 
@@ -20,7 +21,7 @@ Read-only audit of how an agent session actually ran, separate from what the age
 ## 1. Set Mode and Locate the Transcript
 
 Determine **mode** from the user's request:
-- `mid-session` when reviewing an active session to decide whether to trust, verify, or restart.
+- `mid-session` when auditing an active session, as [`i-dont-trust-you`](../i-dont-trust-you/SKILL.md) does.
 - `post-mortem` when auditing a finished or past session for root causes and learning.
 
 Locate the target transcript without reading the body of any unrelated session:
@@ -53,7 +54,7 @@ An active session that may be drifting must never grade itself. Fall back to run
 
 ## 4. Present the Report
 
-Present the auditor's report verbatim in the user's session language. Prepend a caveat only when `telemetry_available: false` (capping verdict confidence) or when the audit ran without a clean-context subagent.
+Present the auditor's report verbatim in the user's session language; when `i-dont-trust-you` called it, that skill says what to show. Prepend a caveat only when `telemetry_available: false` (capping verdict confidence) or when the audit ran without a clean-context subagent.
 
 ## References
 
