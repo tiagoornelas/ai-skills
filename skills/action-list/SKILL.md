@@ -56,8 +56,8 @@ A fictitious message:
 **Goal:** take payments at pay.example.com. There are 8 actions, and **I go alone up to 3**.
 
 ```text
- 1                 3                             8
- ├─────────────────┼─────────────────────────────┤
+ 1                 3                            8
+ ├─────────────────┼────────────────────────────┤
  ██████████████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
  └── I go alone ──┘▲└─ in turns: you, Ana, me ──┘
                    │
