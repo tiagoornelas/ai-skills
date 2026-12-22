@@ -8,10 +8,10 @@ description: >-
   lost, stops everything, returns to the last point the user trusted, has a
   fresh agent trace what was done back to the sources and the user's
   decisions, and rebuilds one deviation at a time. Triggered when the user
-  doubts or disputes a claim, says they lost confidence or control of the
-  work, asks whether an ongoing session can still be trusted, or considers
-  discarding it. A question or another model about a
-  point the user did not follow gets i-dont-get-it.
+  doubts a claim the agent stated as fact, says they lost confidence or
+  control of the work, asks whether an ongoing session can still be trusted,
+  or considers discarding it. A question or another model about a point the
+  user did not follow gets i-dont-get-it.
 argument-hint: "[what you doubt; by default the agent's last claim or the whole work, whichever your words point to]"
 ---
 
@@ -37,7 +37,7 @@ When the user also did not understand the claim, do this first, then explain wha
 
 ### 1. Stop and Say What Is Live
 
-Pause every writer, subagent that writes, and scheduled action this work started, and every request for approval. Then say, keeping this first reply to one screen, what reached production or other people, what exists only as a draft, and what was paused. Name an error already known, with its effect; one plain sentence of admission is enough.
+Pause every writer, subagent that writes, and local scheduled action this work started, and drop every pending request for approval. What runs in production or a shared system is changed only with the user's authorization: when it is about to act or is causing harm, ask for that one stop in this reply, with its exact scope, and say it is still running until they answer. Then say, keeping this first reply to one screen, what reached production or other people, what exists only as a draft, and what was paused. Name an error already known, with its effect; one plain sentence of admission is enough.
 
 ### 2. Return to the Last Trusted Point
 
@@ -55,10 +55,10 @@ Run two read-only checks in parallel, each by a fresh subagent briefed per [suba
 Save the first auditor's ledger untouched, in a file the user can open, one row per item:
 
 ```text
-<source> → <what the user decided> → <what was done> → <follows | deviates | never asked | unproven> → <link>
+<source> → <what the user decided> → <what was done> → <follows | deviates | never asked | unproven> → <effect and repair, unless it follows> → <link>
 ```
 
-Show every row that deviates, was never asked, or is unproven in the auditor's words, each with its effect and its repair, and count the rows that follow, with the link to the file. Then give the second check's red flags, also in its words, and where the two disagree. The user picks any row, and the agent takes them to its source with `let-me-see-it`: a row the agent picks proves little.
+Show every row that deviates, was never asked, or is unproven in the auditor's words, its source link included, and count the rows that follow, with the link to the file. Then give the second check's verdict and red flags, also in its words, and where the two disagree. The user picks any row, and the agent takes them to its source with `let-me-see-it`: a row the agent picks proves little.
 
 ### 5. Rebuild One Piece at a Time
 
@@ -74,7 +74,7 @@ While the goal is open, start each reply with one line: what is released, what i
 
 ## Success Validation
 
-- [ ] The scope matched the doubt: one claim held only what rested on it; lost confidence in the work stopped every writer, scheduled action, and approval request, with what is live stated.
+- [ ] The scope matched the doubt: one claim held only what rested on it; lost confidence in the work stopped every writer, local schedule, and pending approval request, with what is live stated and production touched only on authorization.
 - [ ] The doubted work was treated as unproven, checked by a fresh subagent from raw sources without the agent's reasoning, and every reversal named its evidence.
 - [ ] The last trusted point was named, and everything after it was reopened, approvals included, with nothing undone silently.
 - [ ] The auditor's ledger was delivered as written, problems first with effect and repair, and the user chose which rows to check.
