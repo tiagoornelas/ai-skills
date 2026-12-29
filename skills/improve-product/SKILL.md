@@ -23,7 +23,7 @@ Inspect what exists right now before proposing anything:
 
 - **Product and codebase**: README, product docs, user-facing routes, screens, or CLI commands, and recent `git log` (around the last 20 commits).
 - **Existing backlog and past decisions**: open and closed issues and pull requests (via `gh` or available tracker tools) so you do not re-propose work already tracked or recently rejected.
-- **Real usage and feedback data**: telemetry, error logs, analytics, or feedback files already accessible in the repository or environment. When no usage data exists, state that gap explicitly instead of inventing user quotes or assumed pains.
+- **Real usage and feedback data**: telemetry, error logs, analytics, or feedback files already accessible in the repository or environment. Before basing a proposal on this data, check in it which role really performs each step, cross the candidate variables to rule out confounders, and compare recent cohorts only with mature ones at the same age. When no usage data exists, state that gap explicitly instead of inventing user quotes or assumed pains.
 - **External benchmark**: run targeted web searches on direct competitors or category references when external comparison adds concrete evidence.
 
 ---

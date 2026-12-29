@@ -24,8 +24,9 @@ Find this session's own transcript; never read past the first message of another
 | Claude Code | `~/.claude/projects/<working directory path, with separators turned into "-">/<session>.jsonl` |
 | Codex | `~/.codex/sessions/<year>/<month>/<day>/*.jsonl` |
 | Cursor | the `agent-transcripts/` directory the system prompt names |
+| Antigravity (its CLI, or inside Orca) | `<app data directory>/brain/<conversation-id>/.system_generated/logs/transcript.jsonl`, the app data directory being the one the system prompt names or `~/.gemini/antigravity-*/` |
 
-List the newest files there and read only the first user message of each to find the one that matches this session's opening prompt. When none matches or the harness keeps no transcript, write a tight digest of the session instead: the goal, each correction the user made, each detour, and the skills used.
+List the newest files there and read only the first user message of each to find the one that matches this session's opening prompt. When the shell is denied access (`Operation not permitted`), read them with the harness's file-reading tool. When none matches or the harness keeps no transcript, write a tight digest of the session instead: the goal, each correction the user made, each detour, and the skills used.
 
 ## 2. Review in Parallel
 
