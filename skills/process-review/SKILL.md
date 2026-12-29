@@ -68,7 +68,7 @@ A read-only teardown for any operational, engineering, or business process, whet
 
 ## 3. Present the Result
 
-The five steps are an analysis lens, not the shape of the answer. Write for someone who runs the process and has never seen this skill: short, visual, in the user's session language and the vocabulary of their business. Keep the step numbers and this skill's own terms (readiness gate, add-back signal, boldness calibration, 10x compression) out of it.
+The five steps are an analysis lens, not the shape of the answer. Write for someone who runs the process and has never seen this skill: visual, in the user's session language and the vocabulary of their business, and at most 350 words, diagram included. Explain the changes that matter most and name the rest in one line, offering the detail. Keep the step numbers and this skill's own terms (readiness gate, add-back signal, boldness calibration, 10x compression) out of it.
 
 1. **Bottom line**: what to change first and what that gains.
 2. **Before and after**: the flow today and the proposed one, with the waits marked, drawn with [`visualize`](../visualize/SKILL.md) when handoffs across places change (or a compact step list for a single-place flow).
@@ -76,7 +76,7 @@ The five steps are an analysis lens, not the shape of the answer. Write for some
    - **Cut**: rules and steps that leave and, for a risky cut, the sign that it should come back.
    - **Simplify**: what gets easier and which waits disappear.
    - **Automate**: what to do now with the lightest mechanism, and what waits and for what.
-4. **To confirm**: only the missing owners, unverified rules, inferred steps, and unmeasured timings that could change a recommendation.
+4. **To confirm**: at most three missing owners, unverified rules, inferred steps, or unmeasured timings, those most likely to change a recommendation.
 
 ---
 
@@ -92,5 +92,5 @@ Dropping policies, changing team handoffs, and building automations are Human La
 - [ ] Steps 1 through 5 ran in strict order; each step operated only on the previous step's output, and only cheap, reversible changes inside existing software skipped the manual proof.
 - [ ] Every non-physical requirement was traced to a named owner or verified legal or contractual source, or flagged as unowned; no anonymous department rule was accepted at face value.
 - [ ] Deletions were judged against end-user outcome, calibrated for boldness (~10% add-back bar), and paired with add-back signals for risky cuts; Step 4 attacked wait time before active work.
-- [ ] The answer reads in the vocabulary of the business, shows the before and after, and carries none of this skill's step numbers or terms.
+- [ ] The answer fits in 350 words, reads in the vocabulary of the business, shows the before and after, and carries none of this skill's step numbers or terms.
 - [ ] No files, processes, automations, or tasks were modified before explicit user approval.
