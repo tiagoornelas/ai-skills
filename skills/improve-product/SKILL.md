@@ -23,7 +23,7 @@ Inspect what exists right now before proposing anything:
 
 - **Product and codebase**: README, product docs, user-facing routes, screens, or CLI commands, and recent `git log` (around the last 20 commits).
 - **Existing backlog and past decisions**: open and closed issues and pull requests (via `gh` or available tracker tools) so you do not re-propose work already tracked or recently rejected.
-- **Real usage and feedback data**: telemetry, error logs, analytics, or feedback files already accessible in the repository or environment. When no usage data exists, state that gap explicitly instead of inventing user quotes or assumed pains.
+- **Real usage and feedback data**: telemetry, error logs, analytics, or feedback files already accessible in the repository or environment. Before basing a proposal on this data, check in it which role really performs each step, cross the candidate variables to rule out confounders, and compare recent cohorts only with mature ones at the same age. When no usage data exists, state that gap explicitly instead of inventing user quotes or assumed pains.
 - **External benchmark**: run targeted web searches on direct competitors or category references when external comparison adds concrete evidence.
 
 ---
@@ -74,7 +74,7 @@ When a product benefits from periodic read-only discovery, suggest scheduling a 
 ## Success Validation
 
 - [ ] Live product reality, recent history, existing issues or PRs, available usage data, and relevant benchmarks were inspected without creating or reading local state files.
-- [ ] Missing usage or feedback data was declared plainly, with zero invented user quotes or assumed pains.
+- [ ] Data behind a proposal was checked for real roles, confounders, and immature cohorts; missing usage or feedback data was declared plainly, with zero invented user quotes or assumed pains.
 - [ ] Proposals trace concrete gaps in real user flows, written in plain language without product-management jargon or numeric scores.
 - [ ] Every proposal includes its evidence source, full and leaner option when applicable, what to measure (with optional A/B experiment only where it fits), and its `design-weight` level.
 - [ ] The report lists 1 to 3 key data blind spots worth measuring and 1 to 2 tempting ideas cut on purpose.
