@@ -40,7 +40,7 @@ The human is the **human directing architect**: the owner of this layer's decisi
 
 ### Where the Agent Always Stops
 
-A decision costs nothing to change before merge; an action whose effect leaves the branch does, and so does work past a limit the user set. Before any of these, the agent stops and asks: an action as an [authorization](references/human-facing-communication.md#authorizations) that states its exact scope, work past a limit with the message its skill gives. An approval covers only the action it named:
+A decision costs nothing to change before merge; an action whose effect leaves the branch does, and so does work past a limit the user set. Before any of these, the agent stops and asks: an action as an [authorization](references/human-facing-communication.md#2-authorizations) that states its exact scope, work past a limit with the message its skill gives. An approval covers only the action it named:
 
 - merging, deploying, or publishing (packages, releases, artifacts);
 - writing to shared or production data, including running a migration against a database that is not disposable (moving an existing non-epic task's status with [`report-work`](../report-work/SKILL.md) is not one: it is done and reported);

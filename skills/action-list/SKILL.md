@@ -38,7 +38,7 @@ Every word of the message, the ruler's labels, the legend, and the divider inclu
 
 The ruler appears whatever the size of the list. When the agent can do nothing alone, the stop is 0: the bar is all `░`, `▲` sits at its left edge, and the divider opens the list. When it can do everything, the bar is all `█` and there is no `▲` or divider. In both, the scale numbers only the first and last actions, and the goal line says it in words.
 
-Who acts uses the emojis of [Emojis as Signals](../ai-assisted-software-development/references/human-facing-communication.md#4-emojis-as-signals) (🤖 ⚖️ 👀 💪 ⏳ ⏸️), plus 👤 for a named person outside the session who will act; ⏸️ stays for waiting on time or on a party with no named owner.
+Who acts uses status emojis (🤖 ⚖️ 👀 💪 ⏳ ⏸️), plus 👤 for a named person outside the session who will act; ⏸️ stays for waiting on time or on a party with no named owner.
 
 Each line:
 

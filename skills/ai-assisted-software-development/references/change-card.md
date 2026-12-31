@@ -32,7 +32,7 @@ The places of the system are the branches: the repository, or in a single reposi
 
 **Weight line**: before the last line, the one-line [weight ruler](#the-weight-ruler) of the whole change.
 
-**Last line**: `⚖️ <N> to ratify`, or `nothing to ratify`. Each `?` and `!` leaf, and each rule change, opens one [decision to ratify](human-facing-communication.md#presenting-decisions-taken), ordered by cost to reverse.
+**Last line**: `⚖️ <N> to ratify`, or `nothing to ratify`. Each `?` and `!` leaf, and each rule change, opens one [decision to ratify](human-facing-communication.md#1-presenting-decisions-taken-ratification), ordered by cost to reverse.
 
 Every word is in the human's session language. Inside the tree, only one-column marks; no emoji.
 
