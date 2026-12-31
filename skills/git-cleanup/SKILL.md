@@ -2,13 +2,12 @@
 name: git-cleanup
 description: >-
   Cleans up the local repository: syncs the default branch with the remote,
-  lists every local branch and worktree (noting Herdr App agents that use it)
-  with a short summary of its work, removes on its own what it recommends
-  removing (closed or merged pull requests and stale work), keeps what still
-  matters (open pull request, recent work without a pull request, uncommitted
-  changes, or an open Herdr pane), then reports both and offers to restore a
-  removed item or remove a kept one. Triggered
-  when the user asks to clean, prune, or tidy local branches or worktrees.
+  lists every local branch and worktree with a short summary of its work,
+  removes on its own what it recommends removing (closed or merged pull
+  requests and stale work), keeps what still matters (open pull request, recent
+  work without a pull request, or uncommitted changes), then reports both and
+  offers to restore a removed item or remove a kept one. Triggered when the
+  user asks to clean, prune, or tidy local branches or worktrees.
 argument-hint: "[recent-work window in days, default 14]"
 ---
 
@@ -28,7 +27,6 @@ Worktrees follow [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md): a
 - Record the **calling session's location**: the worktree it runs in (`git rev-parse --show-toplevel`) and its branch (`git branch --show-current`). They can be cleaned like any other row; section 5 explains how.
 - Resolve the remote (`origin` unless the repository only has another one) and the **default branch** from `git symbolic-ref --short refs/remotes/<remote>/HEAD`, stripping the `<remote>/` prefix (fall back to `main`, then `master`).
 - Check whether the GitHub CLI is authenticated (`gh auth status`). Without it, pull request state cannot be detected: say so, and keep every branch that has commits not in the default branch (status **PR unknown**).
-- When the Herdr App is active per [`herdr`](../herdr/SKILL.md#1-preconditions), record `$HC_TERMINAL_ID` as the session's own terminal, with its pane, tab, and space from `herdr-app ls`. When absent, operate as standard Git/GH CLI.
 
 ---
 
@@ -56,9 +54,6 @@ Gather everything up front, in as few calls as possible:
 | Pull requests in every state | `gh pr list --state all --limit 500 --json number,title,state,headRefName,headRefOid` |
 | Commits not in the default branch | `git log --oneline <remote>/<default>..<branch>` |
 | Commits not on the remote (`pushed` / `local only`) | `git rev-list --count <remote>/<branch>..<branch>` against the same-named remote branch; when the fetch of section 2 left no `<remote>/<branch>`, every commit not in the default branch is `local only`. |
-| Herdr App spaces, tabs, panes & terminals (when the Herdr App is active) | `herdr-app ls`, `hc ls`, `hc get <terminal>` |
-
-When the Herdr App is active, correlate **every** Git worktree path with live terminals from `hc ls`. A terminal uses a worktree as [`herdr`](../herdr/SKILL.md#2-read-the-state) defines it. Record terminal address and name, its pane, tab, and space (from `herdr-app ls`), its program (`foreground.argv`), and `status.state`. Worktrees created by the Herdr App's own worktree feature live under `~/.herdr/worktrees/<repo>/<branch>` and are shown as their own space; they are still plain Git worktrees. When every terminal of such a space uses the worktree, record that space too: removing the checkout leaves the space open, so its closing (`herdr-app do space.close --id <space> --confirmed true`) is shown with the row and done with its panes (section 7).
 
 ### 3.1. Which Pull Request Belongs to the Branch?
 
@@ -102,7 +97,6 @@ The pull request state is the main signal: an open PR keeps the work, a closed P
 | **Commits after merged PR** | The branch's PR is merged, but the tip has commits after it (3.1). Show their count and whether they are `pushed` or `local only` (section 3). |
 | **PR unknown** | `gh` is unavailable and the branch has commits not in the default branch. |
 | **Uncommitted changes** | The worktree has staged, unstaged, or untracked files. They cannot be recovered after removal. |
-| **Open Herdr pane** | A Herdr App terminal uses this worktree, including the session's own. Removing it would close the pane or pull the directory from under its agent. |
 | **Default branch** | The default branch and the main worktree. Never removable, even on request. |
 
 **Clean** everything else, including recent work whose PR is closed, split by risk so the report shows what was removed:
@@ -130,7 +124,7 @@ Never run `git reset`, `git clean`, `git push --delete`, or any command on the r
 
 ## 6. Report and Offer
 
-Show what was removed and what was kept, splitting the kept rows in two: **kept for safety** holds rows whose work is done (merged, closed PR, or stale) and that stayed only because of an idle or finished Herdr pane or uncommitted changes, so the user can likely close them; **kept** holds the rest. Use **continuous numbering** so the user can refer to rows by number. Each row is two lines in a fixed order, never a space-aligned table: the number, branch, and work; then, indented, its status (or what holds or keeps it), worktree, and last commit, with the labels in the user's session language and an absent field written out ("no worktree"):
+Show what was removed and what was kept, splitting the kept rows in two: **kept for safety** holds rows whose work is done (merged, closed PR, or stale) and that stayed only because of uncommitted changes, so the user can likely close them; **kept** holds the rest. Use **continuous numbering** so the user can refer to rows by number. Each row is two lines in a fixed order, never a space-aligned table: the number, branch, and work; then, indented, its status (or what holds or keeps it), worktree, and last commit, with the labels in the user's session language and an absent field written out ("no worktree"):
 
 ```text
 Default branch master: updated 3 commits (fast-forward) ✓
@@ -146,19 +140,16 @@ REMOVED
      🧹 prunable · worktree: ../worktrees/app-tmp · last commit: 2026-06-11
 
 KEPT FOR SAFETY (likely closable)
-  5. fix/date-parse — Date parsing in reports
-     Herdr pane (idle) · merged #44 · worktree: ../worktrees/app-date-fix [herdr:t4 "fix"] · last commit: 2026-10-12
-     closing loses: the pane
-  6. chore/tmp-notes — Scratch notes for the API
+  5. chore/tmp-notes — Scratch notes for the API
      2 uncommitted files · closed #31 · worktree: ../worktrees/app-notes · last commit: 2026-08-02
      closing loses: notes.md, todo.md
 
 KEPT
-  7. fix/null-avatar — Avatar fallback for null
+  6. fix/null-avatar — Avatar fallback for null
      open PR #57 · no worktree · last commit: 2026-09-01
-  8. feat/chips-input — Chips below the input
+  7. feat/chips-input — Chips below the input
      merged #49, +4 commits · no worktree · last commit: 2026-10-14
-  9. master — default branch
+  8. master — default branch
      worktree: main · last commit: 2026-10-14
 
 Restore:
@@ -166,10 +157,9 @@ Restore:
   …
 ```
 
-- A row kept for safety names what holds it and what closing it loses (the pane, or the uncommitted files by name).
+- A row kept for safety names what holds it and what closing it loses (the uncommitted files by name).
 - Every failure appears with its reason.
 - A commit count names what it was compared with: commits not in the default branch are unmerged work, never `local only`. Only the remote check of section 3 may mark commits `local only` with ⚠️, and an open-PR row shows push status only when its tip differs from the PR's `headRefOid`.
-- A kept worktree used by Herdr App terminals shows each terminal's address and tab name, `../path [herdr:<terminal> "<tab>"]`, with its agent state and the PR state the row would have otherwise.
 - The **restore block** holds `git branch <name> <sha>` per removed branch, and `git worktree add <path> <branch>` per removed worktree; a branch stays restorable while its commits are in the reflog (typically 30 to 90 days).
 
 End with two questions: restore any removed row, and remove any kept row.
@@ -181,8 +171,6 @@ End with two questions: restore any removed row, and remove any kept row.
 - **Restore**: run the row's restore commands. A prunable entry is not restored.
 - **Remove a kept row**, as section 5 does, on the user's answer:
   - State first what is lost when the row has uncommitted changes (unrecoverable; removed with `--force`), unmerged commits, or commits after a merged PR.
-  - An open Herdr pane is closed with `herdr-app do pane.close --pane <pane-id>` only when the answer names the pane closing; a `working` or `blocked` agent needs its own explicit yes. Recheck `hc ls` right before closing.
-  - The session's own terminal is never closed by the session: hand the user `herdr-app do pane.close --pane <pane-id>`, `git worktree remove <path>`, and `git -C <main> branch -d|-D <branch>` to run from another checkout after ending it.
   - The default branch and the main worktree are never removed, even on request.
 - A row can be handled partially: worktree only, or branch only (a branch checked out in a linked worktree needs that worktree removed first).
 
@@ -193,6 +181,6 @@ End with two questions: restore any removed row, and remove any kept row.
 - [ ] The default branch was fetched and fast-forwarded (or the reason it could not be is reported); history was never rewritten, and nothing on the remote was modified.
 - [ ] Every local branch and worktree appeared in exactly one group with a short work summary; each branch was matched to its PR by head name or `pr-<N>`, and the PR state drove the classification.
 - [ ] Keep reasons were limited to the table's list; closed PRs were cleaned even with recent commits; closed-unmerged, stale, and detached rows showed what was removed.
-- [ ] Only Clean rows were removed without asking, never with `--force` and never closing a Herdr pane; the default branch and the main worktree were never removed.
+- [ ] Only Clean rows were removed without asking, never with `--force`; the default branch and the main worktree were never removed.
 - [ ] A branch in use by the main worktree was switched away only from a clean worktree, and the session left a worktree before removing it.
-- [ ] The report listed every removal, every kept row with its reason, every failure, and a restore command per removed branch and worktree, kept-for-safety rows apart from the rest, then asked what to restore and what else to remove; a pane closed later had its explicit yes (working agents separately), and the `herdr` terminal CLI was never used.
+- [ ] The report listed every removal, every kept row with its reason, every failure, and a restore command per removed branch and worktree, kept-for-safety rows apart from the rest, then asked what to restore and what else to remove.

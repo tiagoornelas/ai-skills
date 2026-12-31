@@ -103,7 +103,7 @@ More agents are not more throughput. The rules for running agents in parallel co
 
 | Source | What was adopted | Where it appears |
 | :--- | :--- | :--- |
-| **BLUF** (bottom line up front), from military writing; [Matt Ström-Awn, *Bottom Line Up Front: write to make decisions faster*](https://mattstromawn.com/writing/bluf/) | The first sentence says what the reader must know, decide, or do, as a concrete action, not a description of the text. The criterion is relevance to the reader, not compression. | `tl-dr` digests, `brainstorm` syntheses. |
+| **BLUF** (bottom line up front), from military writing; [Matt Ström-Awn, *Bottom Line Up Front: write to make decisions faster*](https://mattstromawn.com/writing/bluf/) | The first sentence says what the reader must know, decide, or do, as a concrete action, not a description of the text. The criterion is relevance to the reader, not compression. | `tl-dr` digests. |
 | **Bryan A. Garner**, [*Should the bottom line be up front? Only with context*](https://www.abajournal.com/columns/article/should-the-bottom-line-be-up-front-only-with-context-says-bryan-garner) (ABA Journal) | A bottom line without one line of context skips the delicate part: **add the condition or risk that would change the action**. | The context line of a `tl-dr` digest. |
 
 
@@ -127,12 +127,9 @@ Skills ported from external references, and rules from them absorbed into existi
 
 | Skill | Reference | Original | What changed |
 | :--- | :--- | :--- | :--- |
-| `design-patterns` | [Refactoring Guru](https://refactoring.guru) | [Design Patterns catalog](https://refactoring.guru/design-patterns/catalog) | **Transposition & Adaptation.** Classic patterns catalog transcribed to native on-demand skill format, filtered strictly through the Law of Parsimony and modern language idioms. |
+| `design-patterns` | [Refactoring Guru](https://refactoring.guru) | [Design Patterns catalog](https://refactoring.guru/design-patterns/catalog) | **Adaptation.** Concise selection index governed by the Law of Parsimony and modern language alternatives, without reproducing pattern explanations. |
 | `grill-me` | [Matt Pocock's skills](https://github.com/mattpocock/skills) | [`grilling`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grilling/SKILL.md), [`grill-me`](https://github.com/mattpocock/skills/blob/main/skills/productivity/grill-me/SKILL.md) | **Transposition.** His two skills merged into one, in this repository's format. |
-| `handoff` | [Matt Pocock's skills](https://github.com/mattpocock/skills) | [`handoff`](https://github.com/mattpocock/skills/blob/main/skills/productivity/handoff/SKILL.md) | **Transposition, plus additions:** when a handoff is justified, and verified facts kept apart from assumptions. |
-| `improve-architecture` | [Matt Pocock’s skills](https://github.com/mattpocock/skills) | [Improve codebase architecture](https://www.aihero.dev/skills-improve-codebase-architecture) | **Inspiration.** Opportunity discovery uses this repository’s design principles, destination-aware visualization, and optional continuation into authorized implementation. |
 | `prototype` | [Matt Pocock's skills](https://github.com/mattpocock/skills) | [`prototype`](https://github.com/mattpocock/skills/blob/main/skills/engineering/prototype/SKILL.md) | **Adaptation.** The UI branch builds a standalone mockup outside the repository, with the project's design system, instead of variants on an app route. |
-| `improve-skills` | [pstack by Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack) | [`reflect`](https://github.com/cursor/plugins/tree/main/pstack/skills/reflect) | **Adaptation.** Reads only this session's transcript, and approved edits land as deliveries; items a check can enforce become a check built as a delivery. MIT; see the skill's `NOTICE.md`. |
 | `technical-writing` | [pstack by Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack) | [`technical-writing`](https://github.com/cursor/plugins/tree/main/pstack/skills/technical-writing) | **Transposition, plus additions:** subtract before you add, and the boundary with `prompt-engineering`, `commit`, and `pull-request`. MIT; see the skill's `NOTICE.md`. |
 | `ui-designing` | [Anthropic's skills](https://github.com/anthropics/skills) | [`frontend-design`](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md) | **Adaptation.** Its design craft becomes a reference, with an existing design system as the brief; adds flows to create a design system, refactor a whole application, and refactor a screen with before-and-after evidence. Apache 2.0; see the skill's `NOTICE.md`. |
 | `unslop` | [pstack by Lauren Tan](https://github.com/cursor/plugins/tree/main/pstack) | [`unslop`](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop) | **Merge.** Its patterns joined this repository's earlier `humanize-writing`, with coined terms without context as the first criterion. MIT; see the skill's `NOTICE.md`. |
@@ -148,12 +145,8 @@ Most skills need nothing beyond the harness. A few drive command-line tools, whi
 | Tool | Used by | Required for |
 | :--- | :--- | :--- |
 | [Git](https://git-scm.com/) | `agentic-parallel-work`, `commit`, `git-cleanup`, `pr-code-review`, `provide-evidence`, `report-work`, `resolve-branch-conflict` | Reading history and diffs, creating branches and commits. |
-| [GitHub CLI](https://cli.github.com/) (`gh`) | `git-cleanup`, `pr-code-review`, `pull-request`, `pr-review-react`, `provide-evidence`, `report-work`, `resolve-branch-conflict`, `tl-dr`, `delivery-panel`, `improve-product` (optional) | Reading and writing pull requests, reviews, and comments. Run `gh auth login` first. |
-| [Herdr App](https://herdr.dev/) (`herdr-app` and `hc`) | `herdr`, used by `handoff`, `brainstorm`, `delivery-panel`, and `git-cleanup` (optional) | Opening tabs and spaces with an agent of any harness, reading the live state of agents, and noting which agents use a worktree before cleaning it. Requires the Herdr App (desktop app with herdr-core); the older Herdr terminal multiplexer (`herdr` CLI) is not supported. |
-| [Roostr](https://github.com/tiagoornelas/roostr) (`roostr`) | `roostr`, used by `improve-skills`, `improve-tests`, and `improve-product` (optional) | Scheduling autonomous routines and software factory alarms for local AI coding agents across Herdr workspaces, dedicated terminals, or background executions. Installed via `uv tool install roostr` or local build. |
-| [FFmpeg](https://ffmpeg.org/) (`ffmpeg`, `ffprobe`) | `record-gif` | Cutting a recording, speeding up its waits, and turning it into a gif. Install with `brew install ffmpeg` or the system's package manager. |
-| Harness CLIs (`claude`, `codex`, `cursor-agent`, `agy`) | `brainstorm` (optional) | Asking other models headless; without them, `brainstorm` uses subagents. |
-| [Playwright CLI](https://playwright.dev/docs/getting-started-cli) (`playwright-cli`) | `browser-test`, `record-gif` | Driving a browser, headless by default, to test and verify web pages and to record them. Install with `npm install -g @playwright/cli@latest`, then `playwright-cli install-browser chromium`. |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | `git-cleanup`, `pr-code-review`, `pull-request`, `pr-review-react`, `provide-evidence`, `report-work`, `resolve-branch-conflict`, `tl-dr`, `delivery-panel` | Reading and writing pull requests, reviews, and comments. Run `gh auth login` first. |
+| [Playwright CLI](https://playwright.dev/docs/getting-started-cli) (`playwright-cli`) | `browser-test` | Driving a browser, headless by default, to test and verify web pages. Install with `npm install -g @playwright/cli@latest`, then `playwright-cli install-browser chromium`. |
 
 Issue trackers (Jira, GitHub Issues, Linear) are mentioned only as places to reference or file work: the skills use whatever access the harness already has and never require a specific integration.
 
@@ -181,14 +174,6 @@ Issue trackers (Jira, GitHub Issues, Linear) are mentioned only as places to ref
 
 Because everything is symlinked, a `git pull` instantly updates skills and instructions across all harnesses. Re-run the script only when skills are added or removed.
 
-#### Checking the harnesses
-
-```bash
-./scripts/check-harnesses.sh [--skill <name>]
-```
-
-Asks each installed harness CLI (`claude`, `codex`, `agy`, `cursor-agent`) one short headless question from an empty folder, and prints whether its context holds the global instructions and whether it sees a skill (`agentic-parallel-work` by default). It changes no configuration and costs one short model call per harness.
-
 #### Uninstalling
 
 ```bash
@@ -199,15 +184,6 @@ Asks each installed harness CLI (`claude`, `codex`, `agy`, `cursor-agent`) one s
 2. Leaves `~/.ai-skills-backup/` alone and tells you it is there. Use `--restore` to move what setup replaced back to where it was. The most recent backup of each path wins, and a path already in use is never overwritten.
 
 Use `--skills-only` to keep the global instructions, and `--dry-run` to see what would change without changing anything. Run it from the same clone that ran setup: links are recognized by where they point, and copies by matching its content.
-
-### In a specific project
-
-```bash
-./scripts/link-project.sh /path/to/project
-```
-
-1. Creates a baseline `AGENTS.md` if one doesn't exist, and points `CLAUDE.md` and `GEMINI.md` to it.
-2. Points `.claude/skills` and `.agents/skills` to `skills/`. If the project already has its own skills, they are preserved and skills from this repo are symlinked individually without overwriting homonyms.
 
 
 ## ✍️ Creating a Skill

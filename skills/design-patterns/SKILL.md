@@ -1,94 +1,81 @@
 ---
 name: design-patterns
 description: >-
-  Guides the selection and application of classic design patterns from the
-  Refactoring Guru catalog under strict parsimony: prioritizes simpler language
-  primitives, functions, and direct composition, applying patterns only when
-  justified by a concrete variation axis. Loaded by software-designing and
-  coding when a design or refactoring involves object structures, creation
-  workflows, or behavioral interactions.
+  Guides the selection and application of classic design patterns under strict
+  parsimony: prioritizes simpler language primitives, functions, and direct
+  composition, applying patterns only when justified by a concrete variation
+  axis. Loaded by software-designing and coding when a design or refactoring
+  involves object structures, creation workflows, or behavioral interactions.
 ---
 
 # Design Patterns
 
-A curated catalog of classic design patterns based on the [Refactoring Guru](https://refactoring.guru/design-patterns/catalog) catalog, governed by the **Law of Parsimony**.
+Governs when to reach for classic design patterns and when a simpler language primitive is enough.
 
 ---
 
-## 1. Core Principle: The Law of Parsimony
+## 1. The Parsimony Gate
 
-> **Patterns are remedies for specific structural tensions, not goals in themselves.** Applying a pattern without a concrete variation axis introduces accidental complexity, indirection, and cognitive bloat (*patternitis*).
+Patterns solve specific structural tensions; applying one without a concrete variation axis adds indirection without value. Before introducing any pattern:
 
-Before introducing any pattern, the agent and developer must pass through the **Parsimony Gate**:
-
-1. **Identify the concrete variation axis**: What exact change or extension is currently difficult or error-prone? If this cannot be stated in one clear sentence, **reject the pattern**.
-2. **Exhaust modern language primitives first**: Can first-class functions, closures, plain objects/records, modules, algebraic data types, or built-in language protocols solve this cleanly? If yes, **use the primitive, not the pattern**.
-3. **Refactor towards patterns, do not design preemptively**: Prefer starting with direct, simple code. Introduce a pattern only when structural tension emerges repeatedly in passing code.
-
-See [references/parsimony-and-heuristics.md](references/parsimony-and-heuristics.md) for deep analysis of overengineering and modern alternatives.
+1. **Name the variation axis**: state in one sentence what change or extension is currently hard or error-prone. If none exists, reject the pattern.
+2. **Exhaust language primitives first**: prefer functions, closures, plain records, modules, algebraic data types, or built-in protocols whenever they solve the tension cleanly.
+3. **Refactor toward patterns**: start with direct code and introduce a pattern when structural tension appears in working code, not preemptively.
 
 ---
 
-## 2. Selection Matrix
+## 2. Pattern Reference Index
 
-### Creational Patterns
-Use when object creation logic leaks knowledge across boundaries, or construction of complex graphs becomes repetitive and fragile.
+### Creational
 
-| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative | Reference |
-| :--- | :--- | :--- | :--- |
-| Callers need objects without coupling to concrete classes | **Factory Method** | Pure factory function or direct constructor | [factory-method.md](references/factory-method.md) |
-| System needs families of related products without depending on concrete classes | **Abstract Factory** | Configuration object of factory functions or modules | [abstract-factory.md](references/abstract-factory.md) |
-| Constructing complex objects requires a long constructor parameter list or step-by-step setup | **Builder** | Parameter object, options bag, or named arguments | [builder.md](references/builder.md) |
-| Object creation is expensive and new instances duplicate existing ones | **Prototype** | Shallow/deep clone function or copy method | [prototype.md](references/prototype.md) |
-| Exactly one instance of a class must exist with global access | **Singleton** | Module-level constant or dependency injection | [singleton.md](references/singleton.md) |
+| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative |
+| :--- | :--- | :--- |
+| Callers need objects without coupling to concrete types | **Factory Method** | Pure factory function or direct constructor |
+| Families of related products must vary together | **Abstract Factory** | Config record of factory functions or modules |
+| Complex construction requires many steps or options | **Builder** | Options object or named arguments |
+| Creating fresh instances duplicates expensive setup | **Prototype** | Shallow/deep clone function |
+| One shared instance needed across the app | **Singleton** | Module-level constant or dependency injection |
 
-### Structural Patterns
-Use when composing classes and objects into larger structures while keeping relationships flexible and interfaces deep.
+### Structural
 
-| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative | Reference |
-| :--- | :--- | :--- | :--- |
-| Incompatible interfaces between calling code and an external dependency or service | **Adapter** | Thin wrapper function or mapping function | [adapter.md](references/adapter.md) |
-| Orthogonal dimensions of variation (e.g., abstractions and platforms) multiplying classes | **Bridge** | Passing platform implementation callback or strategy | [bridge.md](references/bridge.md) |
-| Tree structures where clients must treat individual objects and compositions uniformly | **Composite** | Recursive data structures or algebraic data types | [composite.md](references/composite.md) |
-| Dynamically adding responsibilities to objects without class inheritance explosion | **Decorator** | Function composition or pipeline wrappers | [decorator.md](references/decorator.md) |
-| Complex subsystem requires a simple, unified public boundary | **Facade** | Single entry-point module exposing high-level functions | [facade.md](references/facade.md) |
-| Massive number of fine-grained objects causing excessive memory usage | **Flyweight** | Shared immutable lookup table or interning cache | [flyweight.md](references/flyweight.md) |
-| Controlling access, lazy loading, caching, or logging for a sensitive resource | **Proxy** | Interceptor function, wrapper closure, or language Proxy | [proxy.md](references/proxy.md) |
+| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative |
+| :--- | :--- | :--- |
+| Calling code and external service have incompatible interfaces | **Adapter** | Thin wrapper or mapping function |
+| Orthogonal variation dimensions multiply classes | **Bridge** | Pass implementation callback or strategy |
+| Clients must treat single items and trees uniformly | **Composite** | Recursive data structure or algebraic data type |
+| Responsibilities must layer dynamically without subclass explosion | **Decorator** | Function composition or middleware pipeline |
+| Complex subsystem needs a simple public entry point | **Facade** | Single module exposing high-level functions |
+| Many fine-grained objects cause high memory use | **Flyweight** | Shared immutable lookup table or interning cache |
+| Resource needs access control, lazy loading, caching, or logging | **Proxy** | Wrapper closure or language Proxy |
 
-### Behavioral Patterns
-Use when managing communication, algorithms, state, and responsibility distribution between objects.
+### Behavioral
 
-| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative | Reference |
-| :--- | :--- | :--- | :--- |
-| Request must pass through a dynamic sequence of handlers | **Chain of Responsibility** | Array/pipeline of filter functions (middleware) | [chain-of-responsibility.md](references/chain-of-responsibility.md) |
-| Operations need to be queued, logged, delayed, or undone as first-class values | **Command** | Zero-argument closures or thunks (`() => void`) | [command.md](references/command.md) |
-| Sequential traversal of complex data structures without exposing internal representation | **Iterator** | Built-in language iterators / generators (`for..of`, `yield`) | [iterator.md](references/iterator.md) |
-| Tight chaotic coupling between many collaborating components | **Mediator** | Event emitter or central coordinator controller | [mediator.md](references/mediator.md) |
-| Capturing and restoring an object's internal state without violating encapsulation | **Memento** | Immutable snapshots or serialized state | [memento.md](references/memento.md) |
-| One-to-many dependency where state changes notify interested subscribers | **Observer** | Event emitter, signal, or callback list | [observer.md](references/observer.md) |
-| Object behavior changes completely based on internal state transitions | **State** | State machine lookup table or discriminated union | [state.md](references/state.md) |
-| Multiple interchangeable variations of an algorithm needed at runtime | **Strategy** | Higher-order function passing the algorithm callback | [strategy.md](references/strategy.md) |
-| Invariant algorithm skeleton with specific customizable steps in subclasses | **Template Method** | Function receiving hooks/callbacks as parameters | [template-method.md](references/template-method.md) |
-| Adding operations to a stable object hierarchy without modifying its classes | **Visitor** | Pattern matching or function dispatch table | [visitor.md](references/visitor.md) |
+| Pressure / Symptom | Candidate Pattern | Simpler Language Alternative |
+| :--- | :--- | :--- |
+| Request passes through a dynamic sequence of handlers | **Chain of Responsibility** | Array/pipeline of middleware functions |
+| Operations must be queued, logged, delayed, or undone | **Command** | Closures or thunks (`() => void`) |
+| Sequential traversal without exposing internal layout | **Iterator** | Built-in iterators or generators |
+| Chaotic many-to-many coupling between collaborators | **Mediator** | Event emitter or coordinator function |
+| Snapshot and restore state without breaking encapsulation | **Memento** | Immutable snapshots or serialized state |
+| State changes notify multiple subscribers | **Observer** | Event emitter, signal, or callback list |
+| Behavior changes across distinct internal states | **State** | Transition table or discriminated union |
+| Interchangeable algorithms selected at runtime | **Strategy** | Higher-order function accepting a callback |
+| Fixed algorithm skeleton with customizable steps | **Template Method** | Function accepting hook callbacks |
+| New operations over a stable type hierarchy | **Visitor** | Pattern matching or dispatch table |
 
 ---
 
-## 3. Rules for Applying Patterns
+## 3. Rules When Applying a Pattern
 
-When a pattern passes the Parsimony Gate:
-1. **Design Deep Interfaces**: The pattern's presence must simplify life for callers, not leak its internal machinery. If applying a pattern causes callers to instantiate 5 companion classes, it is a shallow, failed design.
-2. **Respect Dependency Direction**: Interfaces of structural and behavioral patterns belong to the consumer or domain, not to infrastructure or vendor libraries (see [`software-designing`](../software-designing/SKILL.md)).
-3. **Keep Roles Focused**: Do not merge unrelated patterns into an unreadable hybrid.
-4. **Name Intent, Not Merely Pattern**: Prefer domain-meaningful names (e.g., `PaymentGateway` over `PaymentAdapter`, `RouteOptimizer` over `RouteStrategy`) unless the pattern name enhances obviousness for maintainers.
+1. **Keep interfaces deep**: the pattern must simplify callers, not force them to wire companion classes.
+2. **Respect dependency direction**: pattern interfaces belong to the domain or consumer, never to infrastructure or vendor libraries (see [`software-designing`](../software-designing/SKILL.md)).
+3. **Name intent, not only the pattern**: prefer domain names (`PaymentGateway`, `RouteOptimizer`) unless the pattern name clarifies the role.
 
 ---
 
-## 4. Success Validation
+## Success Validation
 
-A design pattern application is successful only when:
-
-- [ ] The **Parsimony Gate** was evaluated: a simpler language primitive (function, closure, module, built-in) was explicitly considered and proven inadequate.
-- [ ] A **concrete variation axis** or maintenance problem is identified and documented.
-- [ ] The consuming code's interface remains **deep and clean**—no plumbing or boilerplate leaked to callers.
-- [ ] **Dependency direction** is preserved (dependencies point towards business rules).
-- [ ] The pattern does not introduce needless classes when a single function suffices.
+- [ ] The Parsimony Gate ran: a simpler language primitive was evaluated before choosing a pattern.
+- [ ] A concrete variation axis justified the pattern.
+- [ ] Caller interfaces stayed deep without leaking internal wiring.
+- [ ] Dependency direction points toward business rules.

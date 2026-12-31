@@ -6,7 +6,7 @@ description: >-
   fakes, contract fixtures), mocking boundaries, what not to test, and
   risk-based TDD. Must be loaded before writing, reviewing, or refactoring
   automated tests in any project; referenced by coding, agent-self-review,
-  pr-code-review, and improve-tests.
+  and pr-code-review.
 ---
 
 # Testing

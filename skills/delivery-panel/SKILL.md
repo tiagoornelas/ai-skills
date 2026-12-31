@@ -34,7 +34,6 @@ A delivery is its issue, its PRs (one per repository, the same branch name), the
 | Proofs and PRs | The code host (`gh pr view`, `gh pr checks`) and the evidence notes on each PR head, read by [`provide-evidence`](../provide-evidence/SKILL.md)'s show rules; each PR written as a [PR line](../ai-assisted-software-development/references/change-card.md#4-pr-line). |
 | Stage | Derived from the sources above: no diff yet, building, PR without proof, proof ok and waiting for the user, merged. |
 | Threads | Unresolved review threads of each PR; chat or tracker threads the issue or PR links, or the user names. |
-| Agent sessions | When the Herdr App is active, the terminals using the delivery's worktrees and their state, per [`herdr`](../herdr/SKILL.md#2-read-the-state). |
 
 Every source is optional. One the session cannot reach becomes a `Skipped:` item saying which and why; nothing from it is guessed.
 
