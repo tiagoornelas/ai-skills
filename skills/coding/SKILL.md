@@ -44,7 +44,7 @@ Refactor before modifying code that is difficult to change, and after every pass
 | [`prompt-engineering`](../prompt-engineering/SKILL.md) | The change creates or edits text a model reads as instruction: prompts, agent instructions, skills, rule files, tool descriptions. Mandatory, even for a one-word change. |
 | [`design-patterns`](../design-patterns/SKILL.md) | Evaluating structural refactoring, object creation, or behavioral decoupling patterns under strict parsimony. |
 
-For material architectural opportunities encountered during normal work, follow the [proportional observation rule](../ai-assisted-software-development/SKILL.md#5-derived-operational-workflows); use [improve-architecture](../improve-architecture/SKILL.md) when a dedicated investigation is requested.
+For material architectural opportunities encountered during normal work, follow the [proportional observation rule](../ai-assisted-software-development/SKILL.md#5-derived-operational-workflows).
 
 ## Quality Gate
 Upon completing code changes, commit them with [`commit`](../commit/SKILL.md) and run [`agent-self-review`](../agent-self-review/SKILL.md) until a clean branch-mode verdict, then carry the delivery through [stage 4 of `agentic-parallel-work`](../agentic-parallel-work/SKILL.md#2-the-stages) without stopping: the draft PR with [`pull-request`](../pull-request/SKILL.md), [`provide-evidence`](../provide-evidence/SKILL.md) verify on the head, and the delivery report. A clean self-review is not a place to stop.
