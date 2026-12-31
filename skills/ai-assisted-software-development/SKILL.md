@@ -34,7 +34,7 @@ The human is the **human directing architect**: the owner of this layer's decisi
 
 ### Decided by the Agent, Ratified at Delivery
 
-- **The agent decides this layer's items inside a delivery**, following the human's principles ([`software-designing`](../software-designing/SKILL.md), including its arena and adversarial review), builds the chosen option, and proves it. At delivery, each decision is presented for the human to ratify or change; nothing merges before that.
+- **The agent decides this layer's items inside a delivery**, following the human's principles ([`software-designing`](../software-designing/SKILL.md), with arena and adversarial review for `boundary` and `architecture` weight), builds the chosen option, and proves it. At delivery, each decision is presented for the human to ratify or change; nothing merges before that.
 - **The agent works as if the human were away.** It never stops mid-delivery to ask a question it can settle itself, product and preference questions included: it decides, records the decision with its reason and evidence, marks low confidence when the evidence is thin, and continues. The human answers once, at delivery.
 - **A changed decision is rework, not failure**: the agent applies the human's choice, which counts as ratified, redoes any delivery stacked on it, and sends a new delivery report, re-proven, without being asked.
 
@@ -47,7 +47,7 @@ A decision costs nothing to change before merge; an action whose effect leaves t
 - sending anything outside: messages, emails, comments on others' issues or pull requests;
 - creating resources that cost money or that others use (cloud resources, secrets, queues);
 - rewriting the history of a shared branch, or deleting data;
-- building past the [design weight](#4-the-boundary-test) the user accepted for the work: an estimate they were given, or a weight they asked for in their own words; the message is in [`design-weight`](../design-weight/SKILL.md#4-when-the-weight-rises-while-building).
+- building past the [design weight](#4-the-boundary-test) the user accepted for the work (state the accepted weight, the new weight, why it rose, and the lighter alternative if one exists).
 
 Pushing the delivery's own branch and opening its draft pull requests stay inside the delivery; deploying to a validation environment others use is a deploy.
 
@@ -75,7 +75,7 @@ Whenever in doubt about which layer a decision belongs to, apply this test, both
 
 A change can pass the first question and still fail the second: a scheduled job that deletes production rows changes no contract, yet it is a new component the human must ratify.
 
-Each part of a change also sits on a level, by who notices it. The highest level any part reaches is the change's **design weight**, which [`design-weight`](../design-weight/SKILL.md) judges and draws:
+Each part of a change also sits on a level, by who notices it. The highest level any part reaches is the change's **design weight**, judged inside [`software-designing`](../software-designing/SKILL.md) and drawn with the [weight ruler](references/change-card.md#the-weight-ruler):
 
 | Level | Who notices | What it covers |
 | :--- | :--- | :--- |
@@ -102,13 +102,12 @@ A business rule that changes is reported beside the weight, not as a level. The 
 
 This theory guides complementary workflows and independently callable entry points:
 
-1. **[`agent-self-review`](../agent-self-review/SKILL.md)**: Executed autonomously by the agent. The agent inspects its own implementation (linter/types, DoD coverage, and tests), recursively fixing issues until approved.
-2. **[`human-review`](../human-review/SKILL.md)**: The user's on-demand guide to one change, own or third-party: what changed, where it lives (the change card), and what the user needs to understand or decide, with critical findings that carry a consequence; a part is explained in depth only when the user points at it.
-3. **[`simplify`](../simplify/SKILL.md)**: Independently callable entry point for the human to question requirements and cut scope. Reuses shared evidence; not a mandatory stage.
-4. **[Change card](references/change-card.md)**: the glanceable form of the tiers and of the decisions to ratify, printed at delivery, in a split plan, and on demand.
-5. **[`agentic-parallel-work`](../agentic-parallel-work/SKILL.md)** owns how agents work in parallel: the delivery as the unit, one writer, branches and worktrees, in-flight and review-round limits.
-6. **[`provide-evidence`](../provide-evidence/SKILL.md)** owns the evidence: every delivery carries the six-line [evidence dossier](../provide-evidence/references/evidence-dossier.md), each line with its claim, why it convinces, and its argument or proof, the last four attested by an independent reviewer.
-7. **[Proven findings](references/proven-findings.md)**: in every review, a finding that says the code misbehaves stands only on a run that shows it.
+1. **[`agent-self-review`](../agent-self-review/SKILL.md)**: Pillar 1 — autonomous branch quality gate (linting, project rules, DoD test coverage, and code quality below contracts), stamped as a local `self-review` git note.
+2. **[`provide-evidence`](../provide-evidence/SKILL.md)**: Pillar 2 — proves the exact delivered commit works against requirements and matches the change card (using an independent reviewer subagent for `boundary` and `architecture` changes), stamped as a local `evidence` git note.
+3. **[`delivery-panel`](../delivery-panel/SKILL.md)**: One-screen live view of a delivery (decisions, change card, design weight ruler, both verification pillars, and PR ruler).
+4. **[`simplify`](../simplify/SKILL.md)**: Independently callable entry point for the human to question requirements and cut scope.
+5. **[Change card](references/change-card.md)**: The glanceable form of tiers 2–3, design weight ruler, and PR ruler.
+6. **[Proven findings](references/proven-findings.md)**: In every review, a finding that says the code misbehaves stands only on a run that shows it.
 
 During ordinary work, briefly surface material architectural or scope opportunities already encountered, normally at delivery and earlier only if they compromise the current solution. Broad scans, deeper investigations, artifacts, and follow-up sessions stay on demand. An observation does not expand implementation scope or create a backlog.
 
@@ -134,7 +133,7 @@ Before a delivery is presented or its PR opened, check that the objective, the a
 
 - [ ] Every Human Layer decision the agent took was classified by both questions of the boundary test, recorded with its reason and evidence, and presented at delivery for ratification, tier 3 first; nothing merged before the human ratified or changed it.
 - [ ] The agent stopped mid-delivery only to ask a scoped authorization before an action whose effect leaves the branch, or a card for a choice only the human can make.
-- [ ] Every split plan and delivery carried its [change card](references/change-card.md), and every delivery its six-line [evidence dossier](../provide-evidence/references/evidence-dossier.md), with lines (c)–(f) attested by an independent reviewer.
+- [ ] Every split plan and delivery carried its [change card](references/change-card.md) with its design weight ruler, and every delivery passed both [`agent-self-review`](../agent-self-review/SKILL.md) and [`provide-evidence`](../provide-evidence/SKILL.md) on `HEAD`.
 - [ ] Objective and acceptance criteria were in the issue (or, without one, the conversation); decisions and their ratification were in the issue or the conversation; no PR description, registry, or status file served as their source.
 - [ ] No local or unversioned paths were exposed in shared artifacts.
 - [ ] Messages to the human passed the directing-architect test of [human-facing-communication.md](references/human-facing-communication.md): no internal term used before being situated, each delivery handed over as one [delivery report](references/human-facing-communication.md#3-the-delivery-report), no explanation handed back to the human, each decision presented for ratification or asked was self-contained, checked as still open before being asked, every 💪 came with why only the human can do it, and emojis were used only as status and attention markers.

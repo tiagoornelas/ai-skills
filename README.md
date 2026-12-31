@@ -48,24 +48,19 @@ graph TB
 
 ## 🔁 The Delivery Cycle
 
-Every delivery moves through the same seven stages, so you always know where it stands and who acts next:
+Every delivery moves through three moments, calibrated by **design weight** (`local` · `internal` · `boundary` · `architecture`):
 
 ```mermaid
 graph LR
-  U["1 · Understand<br/><i>objective and<br/>acceptance criteria</i>"] --> D["2 · Design<br/><i>alternatives and<br/>adversarial review</i>"]
-  D --> B["3 · Build<br/><i>tests first,<br/>self-review</i>"]
-  B --> P["4 · PR and proof<br/><i>independent reviewer<br/>proves each claim</i>"]
-  P -- "missing proof" --> B
-  P --> R["5 · Ratify<br/><i>you, in one reply</i>"]
-  R -- "change" --> B
-  R --> M["6 · Merge<br/><i>on your authorization</i>"]
-  M --> C["7 · Close<br/><i>issue, cleanup</i>"]
+  A["1 · Align & Design<br/><i>weight, scope cut,<br/>arena + adversarial for heavy</i>"] --> B["2 · Build & Verify<br/><i>code + tests, quality gate,<br/>real-commit proof</i>"]
+  B -- "gaps" --> B
+  B --> C["3 · Deliver & Merge<br/><i>PR, ratify decisions,<br/>merge on authorization</i>"]
+  C -- "change" --> B
 ```
 
-- **Before coding**, the agent designs the change. When a decision carries heavy weight, it designs **twice** and lets a fresh reviewer attack the result. It records each decision and keeps building: you ratify them once, at the end.
-- **During**, the agent writes tests first whenever an observable behavior and a way to test it exist, then reviews itself with an iteration budget and limit.
-- **Before you**, the delivery carries its evidence: each claim (behavior covered, tests passing, nothing new left unlisted, no rule or test weakened) comes with a proof you can open or re-run, for the exact commit being delivered. A reviewer with a clean context, not the agent that wrote the code, checks it. A claim without proof counts as not done.
-- **At ratification**, one message holds everything: a tree of what enters the system, the decisions, the proofs, and the PRs. You answer once.
+- **Before coding**, the agent assesses design weight and trims unnecessary scope. For `local` and `internal` changes, it proceeds straight to implementation. For `boundary` and `architecture` changes, it designs **twice** (arena) and lets a fresh reviewer attack the result, recording each decision for ratification at delivery.
+- **During**, the agent writes tests first whenever an observable behavior and a way to test it exist, then passes two distinct verification gates: **Pillar 1 — implementation and test quality** (`agent-self-review`) and **Pillar 2 — real proof on the delivered commit** (`provide-evidence`, using an independent reviewer subagent for `boundary` and `architecture` changes).
+- **At delivery**, one concise screen (`delivery-panel`) brings together the decisions to ratify, the change card with its design weight ruler, both verification pillars, and the PR ruler. You ratify and authorize the merge once.
 
 I use the same lenses for collaborating on other people's work: reviewing a peer's PR, responding to received reviews, and resolving conflicts between parallel branches without discarding either work.
 
@@ -82,18 +77,18 @@ Design and code judgments cite a named concept from the books in the table below
 | **Kent Beck**, *Test-Driven Development* | **Red → green → refactor.** A test that has never failed proves nothing. | Implementation. |
 | **Classical Testing School** (Vladimir Khorikov, *Unit Testing Principles, Practices, and Patterns*) | The unit of testing is an **observable behavior via public interface**. Internal collaborators run for real; test doubles only for things outside process control (network, system clock, LLMs). A test that breaks upon refactoring is a bad test. | Testing and test review. |
 | **Andrew Hunt and David Thomas**, *The Pragmatic Programmer* | DRY as a **single source of truth**: every piece of knowledge has one authoritative representation, and every other place reads, derives, or links to it. It applies to knowledge, not text. | `software-designing`, and every rule shared across skills. |
-| **David Parnas**, [*On the Criteria To Be Used in Decomposing Systems into Modules*](https://dl.acm.org/doi/10.1145/361598.361623), and **Jeff Bezos**, [one-way and two-way doors](https://fs.blog/reversible-irreversible-decisions/) | A module hides a design decision, so a change weighs by **who notices it**: nobody, the module, its neighbors, or the owner of a decision it reverses. The harder a decision is to reverse, the earlier its owner decides it. | The levels in the boundary test of `ai-assisted-software-development`, judged and drawn by `design-weight`. |
+| **David Parnas**, [*On the Criteria To Be Used in Decomposing Systems into Modules*](https://dl.acm.org/doi/10.1145/361598.361623), and **Jeff Bezos**, [one-way and two-way doors](https://fs.blog/reversible-irreversible-decisions/) | A module hides a design decision, so a change weighs by **who notices it**: nobody, the module, its neighbors, or the owner of a decision it reverses. The harder a decision is to reverse, the earlier its owner decides it. | The levels in the boundary test of `ai-assisted-software-development`, judged by `software-designing` and shown on the change card. |
 | **Jon McNeill**, *The Algorithm* (and Elon Musk's process, as reported in Walter Isaacson's *Elon Musk*) | Steps 1–3 in strict order, with the human in the loop: **question every requirement** (only laws of physics are fixed), **delete every possible part** (cut past comfort until ~10% risks returning), and **simplify what survives**. | `simplify`. |
 
 Where schools diverge, I state my position. For instance: between the tiny functions of *Clean Code* and the deep, cohesive functions of Ousterhout, my rule is to extract **when the extracted piece is independent**, avoiding extractions that merely scatter what should be read together.
 
 ### Agents in parallel
 
-More agents are not more throughput. The rules for running agents in parallel come from studies of multi-agent systems and from how practitioners run coding agents today; the full reasoning is in [`agentic-parallel-work`](skills/agentic-parallel-work/references/studies-and-practices.md).
+More agents are not more throughput. The rules for running agents in parallel come from studies of multi-agent systems and from how practitioners run coding agents today:
 
 | Source | What was adopted | Where it appears |
 | :--- | :--- | :--- |
-| **Anthropic**, [*How we built our multi-agent research system*](https://www.anthropic.com/engineering/built-multi-agent-research-system) | Agents cost about 4× the tokens of a chat and multi-agent systems about 15×; they pay off on breadth-first work with independent parts, not on tightly interdependent work. **Parallelize only what is independent.** | Splitting work, `agentic-parallel-work`. |
+| **Anthropic**, [*How we built our multi-agent research system*](https://www.anthropic.com/engineering/built-multi-agent-research-system) | Agents cost about 4× the tokens of a chat and multi-agent systems about 15×; they pay off on breadth-first work with independent parts, not on tightly interdependent work. **Parallelize only what is independent.** | One writer per delivery (`global/AGENTS.md`). |
 | **Google Research and MIT**, [*Towards a Science of Scaling Agent Systems*](https://arxiv.org/abs/2512.08296v3) | Multi-agent setups gained up to +80.8% on a decomposable task and lost up to −70% on sequential planning: **the architecture must match the task**. Its thresholds were revised between versions, so they are evidence, not laws. | One session per delivery; sequential work stays in one session. |
 | **UC Berkeley**, [*Why Do Multi-Agent LLM Systems Fail?*](https://arxiv.org/abs/2503.13657) (MAST) | About a third of multi-agent failures are **misalignment between agents**. | No conversation between agents. |
 | **Cognition**, [*Don't Build Multi-Agents*](https://cognition.ai/blog/dont-build-multi-agents) and [*Multi-Agents: What's Actually Working*](https://cognition.com/blog/multi-agents-working) | Parallel writers make conflicting implicit decisions: **single-threaded writes**, helpers that contribute intelligence, and a **clean-context reviewer**. | One writer per delivery; subagents answer once; the independent reviewer of `provide-evidence`. |
@@ -144,8 +139,8 @@ Most skills need nothing beyond the harness. A few drive command-line tools, whi
 
 | Tool | Used by | Required for |
 | :--- | :--- | :--- |
-| [Git](https://git-scm.com/) | `agentic-parallel-work`, `commit`, `git-cleanup`, `pr-code-review`, `provide-evidence`, `report-work`, `resolve-branch-conflict` | Reading history and diffs, creating branches and commits. |
-| [GitHub CLI](https://cli.github.com/) (`gh`) | `git-cleanup`, `pr-code-review`, `pull-request`, `pr-review-react`, `provide-evidence`, `report-work`, `resolve-branch-conflict`, `tl-dr`, `delivery-panel` | Reading and writing pull requests, reviews, and comments. Run `gh auth login` first. |
+| [Git](https://git-scm.com/) | `commit`, `pr-code-review`, `provide-evidence`, `report-work`, `resolve-branch-conflict` | Reading history and diffs, creating branches and commits. |
+| [GitHub CLI](https://cli.github.com/) (`gh`) | `pr-code-review`, `pull-request`, `pr-review-react`, `provide-evidence`, `report-work`, `resolve-branch-conflict`, `tl-dr`, `delivery-panel` | Reading and writing pull requests, reviews, and comments. Run `gh auth login` first. |
 | [Playwright CLI](https://playwright.dev/docs/getting-started-cli) (`playwright-cli`) | `browser-test` | Driving a browser, headless by default, to test and verify web pages. Install with `npm install -g @playwright/cli@latest`, then `playwright-cli install-browser chromium`. |
 
 Issue trackers (Jira, GitHub Issues, Linear) are mentioned only as places to reference or file work: the skills use whatever access the harness already has and never require a specific integration.

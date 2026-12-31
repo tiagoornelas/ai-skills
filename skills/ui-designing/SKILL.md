@@ -44,7 +44,7 @@ Before any choice:
 ## 4. Refactor the System
 
 1. Inventory the application and plan its deliveries per [refactoring.md](references/refactoring.md); each contract change it flags is a decision to ratify in the delivery that makes it.
-2. Run the deliveries one after another in this session, or in parallel only as [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md) allows, each as a screen refactor. A delivery of shared components or tokens is proven on the screens that use them.
+2. Run the deliveries one after another in this session, or in parallel only when independent (one writer per delivery, never touching the same files or contracts at once), each as a screen refactor. A delivery of shared components or tokens is proven on the screens that use them.
 
 ## 5. Refactor a Screen
 

@@ -7,8 +7,8 @@ description: >-
   needs, fact kept apart from claim, or a plain statement that nothing
   requires anything from the user; a question about such a text gets an
   answer in the same shape. Read-only; where a delivery stands is
-  delivery-panel's job, whether it is proven is provide-evidence's, and
-  reviewing a change is human-review's. Triggered when the user asks for a
+  delivery-panel's job, and whether it is proven is provide-evidence's.
+  Triggered when the user asks for a
   tl;dr, the gist, a digest, or "what do I need from this", or faces a long
   text they do not want to read, or asks a question that text alone answers.
 argument-hint: "[link, text, or question; nothing = the last long answer]"
