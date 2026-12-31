@@ -47,7 +47,7 @@ Refactor before modifying code that is difficult to change, and after every pass
 For material architectural opportunities encountered during normal work, follow the [proportional observation rule](../ai-assisted-software-development/SKILL.md#5-derived-operational-workflows).
 
 ## Quality Gate
-Upon completing code changes, commit them with [`commit`](../commit/SKILL.md) and run [`agent-self-review`](../agent-self-review/SKILL.md) until clean, then open the PR with [`pull-request`](../pull-request/SKILL.md), verify with [`provide-evidence`](../provide-evidence/SKILL.md), and present the delivery summary.
+Upon completing code changes, carry the delivery to completion without stopping: commit with [`commit`](../commit/SKILL.md), run [`agent-self-review`](../agent-self-review/SKILL.md) until clean, push and open the PR with [`pull-request`](../pull-request/SKILL.md), run [`provide-evidence`](../provide-evidence/SKILL.md) verify on `HEAD`, and present the [delivery report](../ai-assisted-software-development/references/human-facing-communication.md#3-the-delivery-report) ([`delivery-panel`](../delivery-panel/SKILL.md) layout). Green tests and a clean self-review are not stopping points; pushing the branch and opening the PR do not require permission.
 
 ---
 

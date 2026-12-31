@@ -60,7 +60,7 @@ repo-area
 
 1. Confirm [`agent-self-review`](../agent-self-review/SKILL.md) passed on `HEAD` and the body matches the actual diff.
 2. Push the branch (`git push -u origin <branch>`) and open the PR via `gh pr create --title "<title>" --body-file <file>` (use `--draft` when requested or before verification completes).
-3. Run [`provide-evidence`](../provide-evidence/SKILL.md) verify on `HEAD`, then present the delivery summary to the user.
+3. Run [`provide-evidence`](../provide-evidence/SKILL.md) verify on `HEAD`, then present the [delivery report](../ai-assisted-software-development/references/human-facing-communication.md#3-the-delivery-report) using the [`delivery-panel`](../delivery-panel/SKILL.md) layout.
 
 ---
 
