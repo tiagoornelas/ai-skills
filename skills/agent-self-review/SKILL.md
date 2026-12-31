@@ -52,7 +52,7 @@ Include uncommitted changes if any exist, and exclude pre-existing defects in un
 git notes --ref=self-review add -f -m "branch clean $(date -u +%Y-%m-%dT%H:%M:%SZ)" HEAD
 ```
 
-Never stamp a note when blocking issues remain or uncommitted changes exist.
+Never stamp a note when blocking issues remain or uncommitted changes exist. A clean self-review is not a stopping point: continue immediately to [`pull-request`](../pull-request/SKILL.md), [`provide-evidence`](../provide-evidence/SKILL.md), and the [delivery report](../ai-assisted-software-development/references/human-facing-communication.md#3-the-delivery-report).
 
 ---
 
