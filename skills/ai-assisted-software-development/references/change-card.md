@@ -83,28 +83,28 @@ A change that brings in nothing prints only the sentence on what does not change
 
 ## 4. PR Line
 
-Every PR is written the same way, in any message about the work: its steps in the order they happen, each with its mark; the first step that is not ✅ is where the PR stands.
+Every PR is written the same way, in any message about the work: its steps in the order they happen, each with its mark; the first step that is not ✅ is where the PR stands. Write every label, unit, and note in the user's session language (English by default), keeping standard industry terms (`commits`, `PR`, `CI`) as they are.
 
 ```text
-• <repo>#<number> — <short name>[ (<note>)]
-  <mark> CI ─ <mark> agent ─ <mark> format ─ <mark> proof ─ <mark> you[ ─ ✅ merged]
+• <repo>#<number> — <short name> · <N> files (+<added> -<removed>)[ (<note>)]
+  <mark> commits ─ <mark> PR ─ <mark> CI ─ <mark> agent ─ <mark> evidence[ ─ ✅ merged]
 ```
 
 - Two lines per PR, the trail indented under its name; never PRs aligned in space-padded columns.
-- **`<repo>`** is the repository name without its owner (`web-app#212`). **`<short name>`** is two to four words naming what the PR changes.
-- **Marks**: ✅ done · ⏳ running · ❌ failed · ⚠️ outdated (it covers an earlier commit) · ⬜ not yet · 👀 the human's turn.
-- **CI**: the worst state among its checks (a cancelled check is ❌); ⬜ when it has none. A conflict also marks CI ❌, with the note `conflict`, because the PR cannot merge as it is. **agent**: ✅ only for a clean branch-mode `agent-self-review` on the head. **format**: ✅ when the title and body follow [`pull-request`](../../pull-request/SKILL.md) (its title convention and language, its mandatory sections or the repository's own template, and no work status in the body), checked from `gh pr view <pr> --json title,body` when the line is written; ❌ with the note naming what is off. **proof**: ✅ only when all six [evidence](../../provide-evidence/references/evidence-dossier.md) lines are ✅ for the head. **you**: 👀 when the human owes the review or ratification, ✅ when approved, ❌ when changes were requested; never 👀 before the proof is ✅.
-- **Merged**: the trail ends in `✅ merged` and keeps the proof's own mark, so a PR merged with ⬜ or ⚠️ proof shows it.
-- **Note**, only when it matters, in a few words: `draft`, `conflict`, what failed, or what the outdated proof covers.
+- **`<repo>`** is the repository name without its owner (`web-app#212`). **`<short name>`** is two to four words naming what the PR changes. **`<N> files (+<added> -<removed>)`** is read from `gh pr view <pr> --json changedFiles,additions,deletions` (abbreviated naturally in the session language, e.g., `12 arq` in Portuguese).
+- **Marks**: ✅ done · ⏳ running · ❌ failed · ⚠️ outdated (it covers an earlier commit) · ⬜ not yet.
+- **commits**: ✅ when the PR's commits follow [`commit`](../../commit/SKILL.md) (Conventional Commits in the repository's language and free of local references), checked from `gh pr view <pr> --json commits` when the line is written; ❌ with the note naming what is off. **PR**: ✅ when the title and body follow [`pull-request`](../../pull-request/SKILL.md) (its title convention and language, its mandatory sections or the repository's own template, and no work status in the body), checked from `gh pr view <pr> --json title,body` when the line is written; ❌ with the note naming what is off. **CI**: the worst state among its checks (a cancelled check is ❌); ⬜ with `(no checks)` in the session language when it has none. A conflict also marks CI ❌, with the note `conflict`, because the PR cannot merge as it is. **agent**: ✅ only for a clean branch-mode `agent-self-review` on the head. **evidence**: ✅ only when all six [evidence](../../provide-evidence/references/evidence-dossier.md) lines are ✅ for the head.
+- **Merged**: the trail ends in `─ ✅ merged` and keeps the evidence's own mark, so a PR merged with ⬜ or ⚠️ evidence shows it.
+- **Note**, only when it matters, in a few words: `draft`, `conflict`, what failed, or what the outdated evidence covers.
 - A missing note on the head reads ⬜, never "not reviewed": its absence on this machine proves nothing.
 
 ```text
-• billing-api#88 — invoice PDF export
-  ⏳ CI ─ ⬜ agent ─ ✅ format ─ ⬜ proof ─ ⬜ you
-• web-app#212 — download PDF button
-  ✅ CI ─ ✅ agent ─ ✅ format ─ ✅ proof ─ 👀 you
-• infra#41 — invoice PDF bucket (proof covers an earlier commit)
-  ✅ CI ─ ✅ agent ─ ✅ format ─ ⚠️ proof ─ ⬜ you
+• billing-api#88 — invoice PDF export · 12 files (+340 -82) (draft)
+  ✅ commits ─ ✅ PR ─ ⬜ CI (no checks) ─ ✅ agent ─ ⬜ evidence
+• web-app#212 — download PDF button · 4 files (+95 -12)
+  ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ agent ─ ✅ evidence
+• infra#41 — invoice PDF bucket · 3 files (+48 -4) (evidence covers an earlier commit)
+  ✅ commits ─ ❌ PR ─ ✅ CI ─ ✅ agent ─ ⚠️ evidence
 ```
 
 ## 5. Success Validation

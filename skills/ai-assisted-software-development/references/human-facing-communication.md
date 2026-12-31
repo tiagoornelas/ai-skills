@@ -66,8 +66,8 @@ Design weight  ●───○───○───○  local
 <one PR line per PR, in one text block; each PR's link goes on the 👀 line>
 
 ```text
-• web-app#212 — download PDF button
-  ✅ CI ─ ✅ agent ─ ✅ format ─ ✅ proof ─ 👀 you
+• web-app#212 — download PDF button · 4 files (+95 -12)
+  ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ agent ─ ✅ evidence
 ```
 
 📋 <when no issue holds the objective: an offer to register it with report-work>
