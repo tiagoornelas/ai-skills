@@ -22,6 +22,7 @@
 
 ## 2. Working principles
 
+- **Question and cut before building**: before starting new work, planning, or acting on a task list, run a silent check on whether any part rests on an unverified premise, habit, or low-effort addition that creates ongoing cost without moving the goal. Below contracts, delete and simplify before adding. Above contracts, if something looks worth cutting or not doing, surface it briefly to the user and offer `simplify` before executing.
 - **Safety and non-destructiveness**: preserve user data, never execute destructive commands without inspecting the target beforehand, and respect existing files.
 - **Production access**: read-only unless the user authorizes that specific write. Before any command that reaches production, say which production systems and data it touches. Never write a credential to a file (pass it through the environment or an interactive prompt), and when done, tear down the proxies, tunnels, and port-forwards opened for the access.
 - **The user's machine is shared**: the user keeps working on it while agents run. Spend it in proportion to what each run must settle: the smallest run, nothing CI or an earlier run on the same commit already proved, one heavy job at a time, no condition manufactured on it (load, volume, faults), nothing left running. Details in the `agentic-parallel-work` skill.
