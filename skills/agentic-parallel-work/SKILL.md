@@ -46,8 +46,8 @@ Every delivery moves through the same seven stages, whoever acts in them, so the
 - **Every message where the writer stops carries** one [PR line](../ai-assisted-software-development/references/change-card.md#4-pr-line) per open PR **and ends with the stage line** (in the human's language):
 
   ```text
-  • web-app#212 — download PDF button (draft)
-    ✅ CI ─ ✅ agent ─ ✅ format ─ ⏳ proof ─ ⬜ you
+  • web-app#212 — download PDF button · 4 files (+95 -12) (draft)
+    ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ agent ─ ⏳ evidence
   Stage 4/7 · PR and proof · next: 🤖 independent reviewer
   ```
 - The delivery report's "ratify and merge" authorizes stages 6 and 7 together.

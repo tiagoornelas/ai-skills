@@ -78,10 +78,10 @@ PROGRESS
   • Next: 🤖 billing-api#88 runs its proof once infra#41 is green
 
 PRS
-  • billing-api#88 — invoice PDF export (draft)
-    ✅ CI ─ ✅ agent ─ ✅ format ─ ⬜ proof ─ ⬜ you
-  • web-app#212 — download PDF button
-    ✅ CI ─ ✅ agent ─ ✅ format ─ ✅ proof ─ 👀 you
+  • billing-api#88 — invoice PDF export · 12 files (+340 -82) (draft)
+    ✅ commits ─ ✅ PR ─ ⬜ CI (no checks) ─ ✅ agent ─ ⬜ evidence
+  • web-app#212 — download PDF button · 4 files (+95 -12)
+    ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ agent ─ ✅ evidence
 
 THREADS
   • team chat: support asked when PDFs ship (your move)
