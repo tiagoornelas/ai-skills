@@ -7,8 +7,8 @@
 ## 1. When It Is Printed
 
 - **In a design or split plan**: one card per delivery, from what it will add.
-- **At delivery**, inside the [delivery report](human-facing-communication.md#3-the-delivery-report). The PR body's What Changes section ([`pull-request`](../../pull-request/SKILL.md)) draws the same tree with the same kinds of leaves, written in words (Added, Changed, Removed, a departure explained), with no marks and no last line.
-- **On demand**, through [`human-review`](../../human-review/SKILL.md) or [`provide-evidence`](../../provide-evidence/SKILL.md).
+- **At delivery**, inside the [delivery report](human-facing-communication.md#3-the-delivery-report) and [`delivery-panel`](../../delivery-panel/SKILL.md). The PR body's What Changes section ([`pull-request`](../../pull-request/SKILL.md)) draws the same tree in words (Added, Changed, Removed) with no marks and no last line.
+- **On demand**, through [`delivery-panel`](../../delivery-panel/SKILL.md) or [`provide-evidence`](../../provide-evidence/SKILL.md).
 
 Between those moments, a message names the change in one line and does not repeat the card.
 
@@ -32,13 +32,13 @@ The places of the system are the branches: the repository, or in a single reposi
 
 **Weight line**: before the last line, the one-line [weight ruler](#the-weight-ruler) of the whole change.
 
-**Last line**: `⚖️ <N> to ratify`, or `nothing to ratify`. Each `?` and `!` leaf, and each rule change, opens one [decision to ratify](human-facing-communication.md#presenting-decisions-taken), ordered by cost to reverse.
+**Last line**: `⚖️ <N> to ratify`, or `nothing to ratify`. Each `?` and `!` leaf, and each rule change, opens one [decision to ratify](human-facing-communication.md#1-presenting-decisions-taken-ratification), ordered by cost to reverse.
 
 Every word is in the human's session language. Inside the tree, only one-column marks; no emoji.
 
 ### The Weight Ruler
 
-The ruler shows the change's design weight, the highest [level](../SKILL.md#4-the-boundary-test) any part reaches; [`design-weight`](../../design-weight/SKILL.md) judges it. Two forms, every word in the reader's language, labels realigned under their dots:
+The ruler shows the change's design weight, the highest [level](../SKILL.md#4-the-boundary-test) any part reaches, judged inside [`software-designing`](../../software-designing/SKILL.md). Two forms, every word in the reader's language, labels realigned under their dots:
 
 ```text
 Design weight  ●──────────○──────────○──────────○
@@ -49,7 +49,7 @@ Design weight  ●──────────○─────────�
 Design weight  ○───○───●───○  boundary
 ```
 
-The two-line form opens a direct call of `design-weight` and closes a pull request's What Changes. The one-line form goes where a report already shows what changes: the card's weight line, a skipped Design stage's reason, or a decision option. A report sent after an estimate, such as the card at delivery, adds it when the result differs: `boundary, estimated local`.
+The one-line form goes on the change card and inside `delivery-panel`; the two-line form is used when sizing design weight explicitly. A report sent after an estimate adds it when the result differs: `boundary, estimated local`.
 
 ## 3. Example
 
@@ -87,24 +87,23 @@ Every PR is written the same way, in any message about the work: its steps in th
 
 ```text
 • <repo>#<number> — <short name> · <N> files (+<added> -<removed>)[ (<note>)]
-  <mark> commits ─ <mark> PR ─ <mark> CI ─ <mark> agent ─ <mark> evidence[ ─ ✅ merged]
+  <mark> commits ─ <mark> PR ─ <mark> CI ─ <mark> quality ─ <mark> evidence[ ─ ✅ merged]
 ```
 
 - Two lines per PR, the trail indented under its name; never PRs aligned in space-padded columns.
 - **`<repo>`** is the repository name without its owner (`web-app#212`). **`<short name>`** is two to four words naming what the PR changes. **`<N> files (+<added> -<removed>)`** is read from `gh pr view <pr> --json changedFiles,additions,deletions` (abbreviated naturally in the session language, e.g., `12 arq` in Portuguese).
 - **Marks**: ✅ done · ⏳ running · ❌ failed · ⚠️ outdated (it covers an earlier commit) · ⬜ not yet.
-- **commits**: ✅ when the PR's commits follow [`commit`](../../commit/SKILL.md) (Conventional Commits in the repository's language and free of local references), checked from `gh pr view <pr> --json commits` when the line is written; ❌ with the note naming what is off. **PR**: ✅ when the title and body follow [`pull-request`](../../pull-request/SKILL.md) (its title convention and language, its mandatory sections or the repository's own template, and no work status in the body), checked from `gh pr view <pr> --json title,body` when the line is written; ❌ with the note naming what is off. **CI**: the worst state among its checks (a cancelled check is ❌); ⬜ with `(no checks)` in the session language when it has none. A conflict also marks CI ❌, with the note `conflict`, because the PR cannot merge as it is. **agent**: ✅ only for a clean branch-mode `agent-self-review` on the head. **evidence**: ✅ only when all six [evidence](../../provide-evidence/references/evidence-dossier.md) lines are ✅ for the head.
-- **Merged**: the trail ends in `─ ✅ merged` and keeps the evidence's own mark, so a PR merged with ⬜ or ⚠️ evidence shows it.
-- **Note**, only when it matters, in a few words: `draft`, `conflict`, what failed, or what the outdated evidence covers.
-- A missing note on the head reads ⬜, never "not reviewed": its absence on this machine proves nothing.
+- **commits**: ✅ when commits follow [`commit`](../../commit/SKILL.md), checked from `gh pr view <pr> --json commits`. **PR**: ✅ when title and body follow [`pull-request`](../../pull-request/SKILL.md), checked from `gh pr view <pr> --json title,body`. **CI**: worst state among checks (`⬜ (no checks)` when none; conflict marks CI ❌). **quality**: ✅ when a clean `self-review` git note exists on `HEAD`. **evidence**: ✅ when a current `evidence` git note exists on `HEAD`.
+- **Merged**: ends with `─ ✅ merged` and keeps the evidence mark.
+- A missing note on `HEAD` reads ⬜, never "not reviewed".
 
 ```text
 • billing-api#88 — invoice PDF export · 12 files (+340 -82) (draft)
-  ✅ commits ─ ✅ PR ─ ⬜ CI (no checks) ─ ✅ agent ─ ⬜ evidence
+  ✅ commits ─ ✅ PR ─ ⬜ CI (no checks) ─ ✅ quality ─ ⬜ evidence
 • web-app#212 — download PDF button · 4 files (+95 -12)
-  ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ agent ─ ✅ evidence
+  ✅ commits ─ ✅ PR ─ ✅ CI ─ ✅ quality ─ ✅ evidence
 • infra#41 — invoice PDF bucket · 3 files (+48 -4) (evidence covers an earlier commit)
-  ✅ commits ─ ❌ PR ─ ✅ CI ─ ✅ agent ─ ⚠️ evidence
+  ✅ commits ─ ❌ PR ─ ✅ CI ─ ✅ quality ─ ⚠️ evidence
 ```
 
 ## 5. Success Validation

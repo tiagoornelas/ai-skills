@@ -40,4 +40,3 @@
 
 - Batching and resuming data backfills: [database-and-migrations.md](database-and-migrations.md) (Section 2.3).
 - Redefining operations so failure is not an error: [define-errors-out-of-existence.md](../../software-designing/references/define-errors-out-of-existence.md).
-- Agents never sharing a writer: [`agentic-parallel-work`](../../agentic-parallel-work/SKILL.md).

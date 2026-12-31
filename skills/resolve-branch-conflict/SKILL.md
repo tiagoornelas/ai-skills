@@ -20,7 +20,7 @@ A merge conflict signals that two developers modified the same layer **without a
 >
 > When both sides are the agent's own work in one stack of deliveries (a stacked branch rebased onto the branch below it), the agent resolves every class itself, keeping the lower branch's decisions, and shows any changed decision on the change card to ratify. The classes below govern conflicts with someone else's work.
 
-Two deliveries in flight that collide are a sign they shared a file or contract, which [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md#5-limits) avoids; when they do collide, this skill resolves it. Uses [`visualize`](../visualize/SKILL.md) to diagram collisions, [`software-designing`](../software-designing/SKILL.md) when resolution touches architecture, and [`coding`](../coding/SKILL.md) for clean implementation. Catalog of conflict patterns and recipes resides in [`references/conflict-patterns.md`](references/conflict-patterns.md).
+When two branches collide on the same files or contracts, this skill resolves the clash while preserving both streams' intent. Uses [`visualize`](../visualize/SKILL.md) to diagram collisions, [`software-designing`](../software-designing/SKILL.md) when resolution touches architecture, and [`coding`](../coding/SKILL.md) for clean implementation. Catalog of conflict patterns and recipes resides in [`references/conflict-patterns.md`](references/conflict-patterns.md).
 
 ---
 
@@ -136,7 +136,7 @@ Rules of resolution:
 - [ ] Zero conflict markers remaining: `git diff --check` and search for `<<<<<<<`, `=======`, `>>>>>>>`.
 - [ ] Project build, linters, and type checkers pass.
 - [ ] **Tests from both sides pass**; zero tests loosened or removed to force a pass.
-- [ ] Every intent from Section 2 remains fulfilled: enumerate behaviors from *ours* and *theirs* and verification evidence ([Definition of Done legend](../ai-assisted-software-development/references/human-facing-communication.md#definition-of-done-legend)).
+- [ ] Every intent from Section 2 remains fulfilled: enumerate behaviors from *ours* and *theirs* with verification evidence.
 - [ ] Semantic conflict points ⚠️ verified through execution or tests.
 
 Verification failures return to Section 6, not to the user, unless requiring an architectural decision.

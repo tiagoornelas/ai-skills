@@ -1,6 +1,6 @@
 # Review Axes
 
-> **Central thesis**: a deeper review, run only when the user asks for systematic Agent Layer review, a full multi-axis review, or selected axes. It adds evidence beside the [`human-review`](../../human-review/SKILL.md) guide and the [`provide-evidence`](../../provide-evidence/SKILL.md) proof, never repeats them, and keeps each axis separate so a pass on one never masks a failure on another.
+> **Central thesis**: a deeper review, run only when the user asks for systematic Agent Layer review, a full multi-axis review, or selected axes. It complements the Human Layer overview and [`provide-evidence`](../../provide-evidence/SKILL.md) proof, keeping each axis separate so a pass on one never masks a failure on another.
 
 ---
 
@@ -11,9 +11,9 @@ Up to five axes run as **parallel subagents**, after the guide's assessment, whi
 | Axis | Origin | Core Question |
 | :--- | :--- | :--- |
 | 🔧 **Quality and Rules** | `agent-self-review` phases 1–2 | Does code pass project tooling and follow documented repository rules? |
-| ✅ **Behaviors and Tests** | `agent-self-review` phases 3–4 + the [Definition of Done legend](../../ai-assisted-software-development/references/human-facing-communication.md#definition-of-done-legend) | Does the change fulfill requirements, with each behavior verified by refactor-proof tests? |
-| 🏗️ **Architecture and Contracts** | `human-review` + `software-designing` references | Are modules, boundaries, dependency direction, and contracts architecturally sound? |
-| 🧹 **Code Quality** | `agent-self-review` phase 5 + `coding` references | Is newly added code below contracts clean, obvious, and maintainable? |
+| ✅ **Behaviors and Tests** | `agent-self-review` + [`testing`](../../testing/SKILL.md) | Does the change fulfill requirements, with each behavior verified by refactor-proof tests? |
+| 🏗️ **Architecture and Contracts** | [`software-designing`](../../software-designing/SKILL.md) references | Are modules, boundaries, dependency direction, and contracts architecturally sound? |
+| 🧹 **Code Quality** | `agent-self-review` + [`coding`](../../coding/SKILL.md) references | Is newly added code below contracts clean, obvious, and maintainable? |
 | 🗄️ **Database and Migrations** | `coding` references ([database-and-migrations.md](../../coding/references/database-and-migrations.md)) | Are queries efficient and schema migrations safe from table locks and downtime? |
 
 When Axis 🔧 is requested and will run test and lint tooling, create an isolated worktree of the PR code **without altering the user's working tree**:

@@ -2,9 +2,9 @@
 name: pr-code-review
 description: >-
   Reviews a pull request (a teammate's or the user's own; on GitHub, through
-  the gh CLI) or a diff from a fixed reference point, as a thin adapter over
-  two base skills: human-review for what changed, where it lives, and what the
-  user must decide, and provide-evidence for whether it is proven. Adds the
+  the gh CLI) or a diff from a fixed reference point: surfaces what changed,
+  where it lives (change card), what the user must decide, critical findings
+  with concrete consequences, and proof status via provide-evidence. Adds the
   pull-request mechanics: the comparison baseline, re-review of prior feedback
   against incremental commits, a recommended verdict, and accepted findings
   turned into humanized line comments ready to paste or publish on
@@ -16,7 +16,7 @@ argument-hint: "[PR number/URL, branch, SHA, or base ref] [--re-review]"
 
 # PR Code Review
 
-For reviewing a pull request (on GitHub, through `gh`) or any diff from a fixed base, whoever wrote it. The deliverable is **helping the user decide** the verdict and **the specific points they will comment on**. This skill owns only the pull-request mechanics; the review itself is [`human-review`](../human-review/SKILL.md) and the proof is [`provide-evidence`](../provide-evidence/SKILL.md). Nothing is modified: everything becomes a finding, and the user chooses what to comment on.
+For reviewing a pull request (on GitHub, through `gh`) or any diff from a fixed base, whoever wrote it. The deliverable is **helping the user decide** the verdict and **the specific points they will comment on**, combining Human Layer architecture judgment ([`software-designing`](../software-designing/SKILL.md)) with proof status ([`provide-evidence`](../provide-evidence/SKILL.md)). Nothing is modified: everything becomes a finding, and the user chooses what to comment on.
 
 ## 1. Establish the Comparison Baseline
 
@@ -60,8 +60,8 @@ When the user indicates a re-review (via `--re-review` flag or session prompt):
 
 ## 2. Review
 
-1. Apply [`human-review`](../human-review/SKILL.md) once to the baseline: one sentence on what changes for whom, the change card, the user's decisions, and only the findings with a consequence. Reuse that investigation for every follow-up.
-2. Show the proof with [`provide-evidence`](../provide-evidence/SKILL.md) (show, read-only): the PR line and its evidence lines as recorded, or that none exists.
+1. Evaluate the baseline on the Human Layer: one sentence on what changes for whom, the [change card](../ai-assisted-software-development/references/change-card.md), decisions to ratify, and only findings with a concrete consequence (architecture via [`software-designing`](../software-designing/SKILL.md) and value vs. maintenance cost). Reuse that investigation for every follow-up.
+2. Show the proof with [`provide-evidence`](../provide-evidence/SKILL.md) (show, read-only): the PR ruler and recorded evidence, or note that none exists.
 3. **Deeper review only on request.** Systematic Agent Layer review, a full multi-axis review, or selected axes follow [review-axes.md](references/review-axes.md), after and beside the guide's assessment, never instead of it.
 
 Disclose missing business context and what was not covered; ask only when it changes the recommendation. Never infer the expected requirements from the implementation alone.
@@ -111,8 +111,6 @@ Highest-risk axis: **<axis>** (<key finding in one line>)   ← only when the re
 ```
 
 Verdict rule: a critical defect, a material unresolved decision, or a failing proof → **Comment**, with the reason, and the comments the user marks as blocking say so in their first sentence; the others read as suggestions. Suggest **Request changes** only when the user asks for it: a formal change request on a teammate's PR weighs more than a blocking comment. Incomplete evidence → state the limitation and what remains to verify, never an automatic approval. **Approve** only within the reviewed scope when nothing material remains; a focused Human Layer review does not certify unreviewed Agent Layer quality. **The verdict belongs to the user**; accepted concessions are respected unless new evidence changes their premises. The summary and rationale are for discussion with the user, who may promote, demote, or discard findings; they are not a general PR review comment.
-
-When the PR was authored by the agent pipeline (the user's own work), tag each accepted Agent Layer finding with its escape cause per [escape-classification.md](../agent-self-review/references/escape-classification.md) and add the one-line tally to the summary.
 
 ---
 
@@ -165,7 +163,7 @@ Never publish automatically. If the user explicitly requests publication, displa
 ## 7. Success Validation
 
 - [ ] The diff was captured once and validated; the user's working tree stayed untouched.
-- [ ] The review came from `human-review` and the proof from `provide-evidence`, not re-derived here; deeper axes ran only on request.
+- [ ] The review covered the Human Layer (change card, decisions, consequential findings) and checked proof via `provide-evidence`; deeper axes ran only on request.
 - [ ] In re-review mode, every prior feedback item got a resolution status and only the incremental diff was evaluated.
 - [ ] Every finding had `file:line` and a severity badge; on the user's own work, accepted Agent Layer findings carry their escape cause and the summary its tally; the recommended verdict followed the verdict rule and the user decided.
 - [ ] Only accepted findings became humanized comments, with exact locations and no AI footers; no general review body unless requested.

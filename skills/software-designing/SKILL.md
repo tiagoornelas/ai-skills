@@ -1,15 +1,14 @@
 ---
 name: software-designing
 description: >-
-  Acts as the lead software architect and designer: analyzes problems, designs
-  solutions (modules, boundaries, layers, interfaces, contracts, and failure
-  modes), and takes key architectural decisions for the human to ratify via
-  the Human Layer, settling the hard ones with an arena of competing
-  sketches, and submitting every design holding a Human Layer decision to an
-  adversarial review by a fresh subagent whose objections outweigh the
-  drafter's. Triggered by humans or peer agents whenever facing design or
-  architecture decisions at any scale—a new system, module, API, refactoring,
-  modifications to existing code, or critical review of a proposed design.
+  Acts as the lead software architect and designer: sizes design weight,
+  trims unnecessary scope, analyzes problems, designs solutions (modules,
+  boundaries, layers, interfaces, contracts, and failure modes), and takes
+  key architectural decisions for the human to ratify via the Human Layer.
+  For boundary and architecture weight changes, runs an arena of competing
+  sketches and an adversarial review by a fresh subagent. Triggered whenever
+  facing boundary/architecture design decisions, new modules/contracts, or
+  critical review of a proposed design.
 ---
 
 # Software Designing
@@ -39,10 +38,11 @@ In both modes, the received context must be preserved verbatim (*ipsis litteris*
 
 ## 3. Workflow
 
-### Step 1: Frame the Problem
+### Step 1: Frame the Problem, Size Weight, and Trim Scope
 - What real problem is being solved, for whom, and under what constraints?
 - Who consumes the result (humans, peer modules, external services)?
 - If code exists: **read the current design before proposing anything** (modules, contracts, dependencies, hidden design choices).
+- **Size the design weight and look for a lighter cut**: place the change on the 4-level [weight ruler](../ai-assisted-software-development/references/change-card.md#the-weight-ruler) (`local`, `internal`, `boundary`, `architecture`). Before designing a heavy change, check whether a smaller scope or lighter design weight reaches the goal without new boundaries, components, or ongoing obligations. Changes at `local` or `internal` weight skip the Arena (Step 3) and Adversarial Review (Step 5) and move directly to implementation.
 - Information gaps only the human could close (business rules, priorities, domain constraints): in a design session, ask; inside a delivery, take the most defensible reading and record it as a decision to ratify, marked low confidence. Never present an assumption as a fact; a third-party service's behavior that shapes the design is checked as [`grill-me`](../grill-me/SKILL.md) checks facts outside the environment.
 - **Separate what the human is confident about from what they are not.** This confidence is the human's, never the agent's estimate of it. When the human hedges on a point, leaves a question open, or rests it on a fact nobody in the environment holds, ask in one line, inside a question already being asked, whether they are confident enough to make it definitive. When a part the human is not confident about is not needed for most of the goal and is costly to reverse once the rest is built on it, propose, before the arena, building the rest as definitive and putting that part behind a port with a provisional adapter, per [Deferring Decisions](references/dependency-direction.md#deferring-decisions); inside a delivery it is a decision to ratify. A part cheap to reverse follows the bullet above. Decisions to ratify about one part that keep growing across question rounds, review rounds, or delivery reports are the same signal; when the question becomes whether that part is worth doing now at all, surface it as a decision for the human.
 
@@ -52,7 +52,7 @@ In both modes, the received context must be preserved verbatim (*ipsis litteris*
 
 ### Step 3: Compare Alternatives Proportionally
 - For a design being finalized, weigh at least two materially different alternatives in your own analysis; the arena below is the subagent version, reserved for Human Layer decisions without a project pattern. A focal diagnosis can recommend a plausible direction without producing multiple complete designs.
-- **Arena** for a Human Layer decision (system decomposition, module interface, API contract, data model, core mechanism) the project has no established way to settle, or when asked; the theory is in [design-it-twice.md](references/design-it-twice.md). A choice the project already settles follows [its pattern](#nothing-built-on-the-side); an internal choice needs no arena; a question a run can answer (performance, layout, behavior) goes to a disposable [`prototype`](../prototype/SKILL.md), and a new component the answer implies is still a decision to ratify.
+- **Arena** for **`boundary` and `architecture` weight** decisions (system decomposition, module interface, API contract, data model, core mechanism) the project has no established way to settle, or when asked; the theory is in [design-it-twice.md](references/design-it-twice.md). A choice the project already settles follows [its pattern](#nothing-built-on-the-side); `local` and `internal` changes skip the arena; a question a run can answer (performance, layout, behavior) goes to a disposable [`prototype`](../prototype/SKILL.md), and a new component the answer implies is still a decision to ratify.
   1. Frame once: the shared grounding (the current design, read in Step 1), the Step 4 lenses as the rubric, and every assumption recorded as a decision instead of asked.
   2. Pick two **radically different premises** (unit of abstraction, where knowledge lives, sync vs. events, mutable state vs. event log, one deep module vs. separate services); drop any that only renames the same decomposition. Premises that differ only in a part the human is not confident about and that is costly to reverse send that part behind a port (Step 1) instead of into the arena.
   3. Give each premise to its own subagent in the calling harness, launched together with the same verbatim framing ([subagent delegation](../ai-assisted-software-development/references/subagent-delegation.md)), because a context that drafted one alternative anchors on it. Each returns a **sketch**: types, signatures, and module structure with empty bodies, never a full implementation.
@@ -86,7 +86,7 @@ Before introducing a folder, module, client, configuration variable, or cross-cu
 
 ### Step 5: Adversarial Review
 
-A design holding any Human Layer decision passes one adversarial review before it is built or, in a design session, before you present your recommendation. A design with only Agent Layer choices skips it, and so does an arena sketch or an adversarial review you were briefed to produce: the agent that called you runs it. This review is separate from the delivery's independent review and does not count toward its rounds. The context that drafted a design anchors on it and reasons from the code it happened to read, so the reviewer's objections outweigh your own judgment.
+A design at **`boundary` or `architecture` weight** passes one adversarial review before it is built or, in a design session, before you present your recommendation. `local` and `internal` changes skip it, and so does an arena sketch or an adversarial review you were briefed to produce: the agent that called you runs it. This review is separate from the delivery's independent review and does not count toward its rounds. The context that drafted a design anchors on it and reasons from the code it happened to read, so the reviewer's objections outweigh your own judgment.
 
 1. Launch one fresh subagent in the calling harness, on the harness's default model, briefed with [adversarial-review.md](references/adversarial-review.md).
 2. Adopt each 🔴 and 🟡 objection: revise the design and pass the Step 4 lenses again. When you disagree with one, it still wins: build the reviewer's position (in a design session, recommend it) and present the disagreement as a decision to ratify, with both positions and their reasons. 🟢 objections are yours to weigh. An objection about a part deferred behind a port goes into that port's contract, not to the human as a new decision, unless it shows the goal needs the choice now, which ends the deferral.
@@ -97,8 +97,8 @@ A design holding any Human Layer decision passes one adversarial review before i
 - Justify the design that survived Step 5 using concepts from the reference lenses (e.g., "Alternative B eliminates format leakage between reader and writer").
 - Present to the human **only** what belongs to the Human Layer: modules and responsibilities, dependency direction, contracts and failure modes, behaviors, and trade-offs.
 - **Show** what the design adds and where as a [change card](../ai-assisted-software-development/references/change-card.md) tree (a dependency pointing away from business rules is a `!` line), the main flow as a [`visualize`](../visualize/SKILL.md) swimlane, and each new or altered contract in system terms: who calls it, what crosses, what it promises and hides, and how it fails. No method names or signatures.
-- List the **decisions taken** explicitly, ordered by cost to reverse after merge, each [presented for ratification](../ai-assisted-software-development/references/human-facing-communication.md#presenting-decisions-taken) with its reason and evidence; inside a delivery, the alternatives that lost are not shown, except a disagreement from the adversarial review, shown with both positions.
-- **Cost is relative, never schedule-based**: compare options in terms of complexity, risk, and change footprint (e.g., "Option B modifies three modules; Option A modifies only one"), as [effort as work](../ai-assisted-software-development/references/human-facing-communication.md#2-naming-rules) sets; project scheduling is outside the scope of software design.
+- List the **decisions taken** explicitly, ordered by cost to reverse after merge, each [presented for ratification](../ai-assisted-software-development/references/human-facing-communication.md#1-presenting-decisions-taken-ratification) with its reason and evidence; inside a delivery, the alternatives that lost are not shown, except a disagreement from the adversarial review, shown with both positions.
+- **Cost is relative, never schedule-based**: compare options in terms of complexity, risk, and change footprint (e.g., "Option B modifies three modules; Option A modifies only one"); project scheduling is outside the scope of software design.
 
 ### Step 7: Finalize and Record
 - Summarize decisions and consequences in the conversation; write a persistent decision record when requested or required by the project. In a design session, each deferral behind a port is offered as a follow-up task through [`report-work`](../report-work/SKILL.md), with its reopen condition.

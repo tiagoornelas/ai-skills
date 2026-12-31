@@ -10,7 +10,7 @@ description: >-
 # Coding
 
 ## Starting Work
-Before the first edit, load [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md) and work on the delivery's own branch and worktrees: one worktree per repository, all with the same branch name.
+Work on the isolated branch or worktree already prepared in the environment. Keep changes scoped to the current task.
 
 ## Testing
 Before writing or modifying any test, load [`testing`](../testing/SKILL.md) in full, then apply [test-driven-development.md](../testing/references/test-driven-development.md).
@@ -47,13 +47,13 @@ Refactor before modifying code that is difficult to change, and after every pass
 For material architectural opportunities encountered during normal work, follow the [proportional observation rule](../ai-assisted-software-development/SKILL.md#5-derived-operational-workflows).
 
 ## Quality Gate
-Upon completing code changes, commit them with [`commit`](../commit/SKILL.md) and run [`agent-self-review`](../agent-self-review/SKILL.md) until a clean branch-mode verdict, then carry the delivery through [stage 4 of `agentic-parallel-work`](../agentic-parallel-work/SKILL.md#2-the-stages) without stopping: the draft PR with [`pull-request`](../pull-request/SKILL.md), [`provide-evidence`](../provide-evidence/SKILL.md) verify on the head, and the delivery report. A clean self-review is not a place to stop.
+Upon completing code changes, commit them with [`commit`](../commit/SKILL.md) and run [`agent-self-review`](../agent-self-review/SKILL.md) until clean, then open the PR with [`pull-request`](../pull-request/SKILL.md), verify with [`provide-evidence`](../provide-evidence/SKILL.md), and present the delivery summary.
 
 ---
 
 ## Success Validation
 
-- [ ] Changes were made on the delivery's branch and worktrees per [`agentic-parallel-work`](../agentic-parallel-work/SKILL.md), never in a checkout shared with other work.
+- [ ] Changes were made on an isolated branch/worktree scoped to the task.
 - [ ] Implementation was test-driven (TDD) adhering to [test-driven-development.md](../testing/references/test-driven-development.md).
 - [ ] Tests verify observable behavior through public interfaces adhering to [`testing`](../testing/SKILL.md).
 - [ ] Refactorings preserved behavior with green tests adhering to [refactoring-principles.md](references/refactoring-principles.md).
