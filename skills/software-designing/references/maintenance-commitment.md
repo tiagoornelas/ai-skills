@@ -20,7 +20,7 @@ Look beyond the module being simplified: consumers, integrations, compatibility,
 | :--- | :--- |
 | A correction requires someone to remember another correction. | Can one owner hold the shared decision and propagate its effects structurally? |
 | Consumers repeat setup, rules, or recovery protocols. | Can a deeper module absorb that knowledge behind a simpler contract? |
-| A small capability adds long-lived exceptions or coordination. | Is the marginal benefit worth the continuing obligation? See [scope-review](../../scope-review/SKILL.md). |
+| A small capability adds long-lived exceptions or coordination. | Is the marginal benefit worth the continuing obligation? |
 | A module becomes simpler while every caller gains work. | Compare total system complexity, not local line counts. |
 | An abstraction removes duplication but couples independent policies. | Preserve independent evolution; similar code does not necessarily represent shared knowledge. |
 

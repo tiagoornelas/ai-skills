@@ -36,7 +36,7 @@ Trace the product's core end-to-end flows—how a real user completes their actu
 - data or capabilities already in the product stay disconnected from the next step of the flow; or
 - product decisions are made in the dark because a key number is not measured yet.
 
-Filter out generic wishlists and ideas that are easy for AI to build but carry ongoing maintenance cost without clear user value, per [`scope-review`](../scope-review/SKILL.md).
+Filter out generic wishlists and ideas that are easy for AI to build but carry ongoing maintenance cost without clear user value.
 
 ---
 

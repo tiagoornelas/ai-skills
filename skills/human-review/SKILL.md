@@ -50,7 +50,7 @@ Omit the findings when there are none, and the decisions when there is nothing t
 
 ## 3. Stay Critical
 
-- Judge architecture with the relevant [`software-designing`](../software-designing/SKILL.md) lenses, and value with [`scope-review`](../scope-review/SKILL.md)'s three questions, inside the same investigation. Consider a healthier design before suggesting a cut.
+- Judge architecture with the relevant [`software-designing`](../software-designing/SKILL.md) lenses, and value (whether the change is worth its maintenance cost and what could be left out) inside the same investigation. Consider a healthier design before suggesting a cut.
 - Compare what the change claims (description, issue, docs, a presented card) with what it does, and name divergences.
 - Respect accepted concessions; reopen them only with new evidence, a higher cost, or a broken premise.
 - Name what is unverified. The proof line reports; whether the change is proven is `provide-evidence`'s job, never implied here. A favorable review is not an approval.
